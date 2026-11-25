@@ -1,0 +1,14 @@
+# A test PV whose alarm severity follows its state: 0 OK, 1 MINOR, 2 MAJOR, 3 INVALID.
+record(mbbo, "$(P)$(N)") {
+    field(DESC, "Alarm test PV $(N)")
+    field(ZRST, "OK")
+    field(ZRSV, "NO_ALARM")
+    field(ONST, "MINOR")
+    field(ONSV, "MINOR")
+    field(TWST, "MAJOR")
+    field(TWSV, "MAJOR")
+    field(THST, "INVALID")
+    field(THSV, "INVALID")
+    field(VAL, "0")
+    field(PINI, "YES")
+}
