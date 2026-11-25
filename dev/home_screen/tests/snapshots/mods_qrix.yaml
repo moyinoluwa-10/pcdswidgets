@@ -1,8 +1,9 @@
-# Snapshot of active QRIX_MODS devices from /reg/g/pcds/pyps/apps/hutch-python/device_config/db.json, taken 2026-11-05
+# Snapshot of active QRIX_MODS devices from /reg/g/pcds/pyps/apps/hutch-python/device_config/db.json, taken 2026-11-18
 # Regenerate with: python dev/home_screen/tools/export_happi_devices.py QRIX_MODS <this file>
 - name: lm1k2_atm_mp1_img1_bs1
   device_class: pcdsdevices.epics_motor.SmarActEncodedTipTilt
   prefix: LM1K2:ATM_MP1_IMG1_BS1
+  ioc_name: ioc-lm1k2-mcs2-02
   location_group: 3_lm1k2_atm
   functional_group: smaract
   documentation: ''
@@ -12,6 +13,7 @@
 - name: lm1k2_atm_mp1_mr5
   device_class: pcdsdevices.epics_motor.SmarActEncodedTipTilt
   prefix: LM1K2:ATM_MP1_MR5
+  ioc_name: ioc-lm1k2-mcs2-02
   location_group: 3_lm1k2_atm
   functional_group: smaract
   documentation: ''
@@ -21,6 +23,7 @@
 - name: lm1k2_atm_mp1_mr7
   device_class: pcdsdevices.epics_motor.SmarActEncodedTipTilt
   prefix: LM1K2:ATM_MP1_MR7
+  ioc_name: ioc-lm1k2-mcs2-02
   location_group: 3_lm1k2_atm
   functional_group: smaract
   documentation: ''
@@ -30,6 +33,7 @@
 - name: lm1k2_atm_mp1_wp1
   device_class: pcdsdevices.device_types.EllRotation
   prefix: LM1K2:ATM:ELL:1
+  ioc_name: ioc-lm1k2-atm-ell-01
   location_group: 3_lm1k2_atm
   functional_group: elliptecs
   documentation: ''
@@ -39,6 +43,7 @@
 - name: lm1k2_atm_mp1_wp2
   device_class: pcdsdevices.device_types.EllRotation
   prefix: LM1K2:ATM:ELL:1
+  ioc_name: ioc-lm1k2-atm-ell-01
   location_group: 3_lm1k2_atm
   functional_group: elliptecs
   documentation: ''
@@ -48,6 +53,7 @@
 - name: lm1k2_com_dp1_sp1
   device_class: pcdsdevices.device_types.QminiSpectrometer
   prefix: LM1K2:COM_DP1_SP1
+  ioc_name: ioc-lm1k2-com-spec-01
   location_group: 2_lm1k2_com
   functional_group: spectrometers
   documentation: ''
@@ -55,6 +61,7 @@
 - name: lm1k2_com_dp2_nf1
   device_class: pcdsdevices.areadetector.detectors.LasBasler
   prefix: 'LM1K2:COM_DP2_NF1:'
+  ioc_name: ioc-lm1k2-com-gige-nf-01
   location_group: 2_lm1k2_com
   functional_group: cameras
   documentation: ''
@@ -62,6 +69,7 @@
 - name: lm1k2_com_mp1_psm1
   device_class: pcdsdevices.device_types.EllLinear
   prefix: LM1K2:COM:ELL:1
+  ioc_name: ioc-lm1k2-com-ell-01
   location_group: 2_lm1k2_com
   functional_group: elliptecs
   documentation: ''
@@ -71,6 +79,7 @@
 - name: lm1k2_com_mp1_psm2
   device_class: pcdsdevices.device_types.EllLinear
   prefix: LM1K2:COM:ELL:1
+  ioc_name: ioc-lm1k2-com-ell-01
   location_group: 2_lm1k2_com
   functional_group: elliptecs
   documentation: ''
@@ -80,6 +89,7 @@
 - name: lm1k2_com_mp2_bs7
   device_class: pcdsdevices.epics_motor.SmarActTipTilt
   prefix: LM1K2:COM_MP2_BS7
+  ioc_name: ioc-lm1k2-mcs2-01
   location_group: 2_lm1k2_com
   functional_group: smaract
   documentation: ''
@@ -89,6 +99,7 @@
 - name: lm1k2_com_mp2_dly1
   device_class: pcdsdevices.epics_motor.SmarAct
   prefix: LM1K2:COM_MP2_DLY1
+  ioc_name: ioc-lm1k2-msc2-03
   location_group: 2_lm1k2_com
   functional_group: smaract
   documentation: ''
@@ -96,6 +107,7 @@
 - name: lm1k2_com_mp2_mr4
   device_class: pcdsdevices.epics_motor.SmarActTipTilt
   prefix: LM1K2:COM_MP2_MR4
+  ioc_name: ioc-lm1k2-mcs2-01
   location_group: 2_lm1k2_com
   functional_group: smaract
   documentation: ''
@@ -105,6 +117,7 @@
 - name: lm1k2_com_mp2_psm1
   device_class: pcdsdevices.device_types.EllLinear
   prefix: LM1K2:COM:ELL:1
+  ioc_name: ioc-lm1k2-com-ell-01
   location_group: 2_lm1k2_com
   functional_group: elliptecs
   documentation: ''
@@ -114,6 +127,7 @@
 - name: lm1k2_com_mp2_psm2
   device_class: pcdsdevices.device_types.EllLinear
   prefix: LM1K2:COM:ELL:1
+  ioc_name: ioc-lm1k2-com-ell-01
   location_group: 2_lm1k2_com
   functional_group: elliptecs
   documentation: ''
@@ -123,6 +137,7 @@
 - name: lm1k2_ejx_dp1_sp1
   device_class: pcdsdevices.device_types.QminiSpectrometer
   prefix: LM1K2:EJX_DP1_SP1
+  ioc_name: ioc-lm1k2-ejx-spec-01
   location_group: 5_lm1k2_ejx
   functional_group: spectrometers
   documentation: ''
@@ -130,6 +145,7 @@
 - name: lm1k2_ejx_dp2_ff1
   device_class: pcdsdevices.areadetector.detectors.LasBasler
   prefix: 'LM1K2:EJX_DP2_FF1:'
+  ioc_name: ioc-lm1k2-ejx-gige-ff-01
   location_group: 5_lm1k2_ejx
   functional_group: cameras
   documentation: ''
@@ -137,6 +153,7 @@
 - name: lm1k2_ejx_mp1_ls1_lm1
   device_class: pcdsdevices.epics_motor.SmarAct
   prefix: LM1K2:EJX_MP1_LS1_LM1
+  ioc_name: ioc-lm1k2-mcs2-02
   location_group: 5_lm1k2_ejx
   functional_group: smaract
   documentation: ''
@@ -144,6 +161,7 @@
 - name: lm1k2_ejx_mp1_ls1_lm2
   device_class: pcdsdevices.epics_motor.SmarAct
   prefix: LM1K2:EJX_MP1_LS1_LM2
+  ioc_name: ioc-lm1k2-mcs2-02
   location_group: 5_lm1k2_ejx
   functional_group: smaract
   documentation: ''
@@ -151,6 +169,7 @@
 - name: lm1k2_ejx_mp1_ls1_lm3
   device_class: pcdsdevices.epics_motor.SmarAct
   prefix: LM1K2:EJX_MP1_LS1_LM3
+  ioc_name: ioc-lm1k2-mcs2-02
   location_group: 5_lm1k2_ejx
   functional_group: smaract
   documentation: ''
@@ -158,6 +177,7 @@
 - name: lm1k2_ejx_mp1_mr3
   device_class: pcdsdevices.epics_motor.SmarActTipTilt
   prefix: LM1K2:EJX_MP1_MR3
+  ioc_name: ioc-lm1k2-mcs2-03
   location_group: 5_lm1k2_ejx
   functional_group: smaract
   documentation: MIR OPA EJX Telescope
@@ -167,6 +187,7 @@
 - name: lm1k2_ejx_mp1_mr3_lm1
   device_class: pcdsdevices.epics_motor.SmarAct
   prefix: LM1K2:EJX_MP1_MR3_LM1
+  ioc_name: ioc-lm1k2-mcs2-03
   location_group: 5_lm1k2_ejx
   functional_group: smaract
   documentation: MIR EJX Telescope
@@ -174,6 +195,7 @@
 - name: lm1k2_ejx_mp1_s41
   device_class: pcdsdevices.device_types.Ell9
   prefix: LM1K2:EJX:ELL:1
+  ioc_name: ioc-lm1k2-ejx-ell-01
   location_group: 5_lm1k2_ejx
   functional_group: elliptecs
   documentation: ''
@@ -183,6 +205,7 @@
 - name: lm1k2_ejx_mp1_wp1
   device_class: pcdsdevices.device_types.EllRotation
   prefix: LM1K2:EJX:ELL:1
+  ioc_name: ioc-lm1k2-ejx-ell-01
   location_group: 5_lm1k2_ejx
   functional_group: elliptecs
   documentation: ''
@@ -192,6 +215,7 @@
 - name: lm1k2_inj_dp1_tf1_ff1
   device_class: pcdsdevices.areadetector.detectors.LasBasler
   prefix: 'LM1K2:INJ_DP1_TF1_FF1:'
+  ioc_name: ioc-lm1k2-inj-gige-ff-01
   location_group: 1_lm1k2_inj
   functional_group: cameras
   documentation: ''
@@ -199,6 +223,7 @@
 - name: lm1k2_inj_dp1_tf1_nf1
   device_class: pcdsdevices.areadetector.detectors.LasBasler
   prefix: 'LM1K2:INJ_DP1_TF1_NF1:'
+  ioc_name: ioc-lm1k2-inj-gige-nf-01
   location_group: 1_lm1k2_inj
   functional_group: cameras
   documentation: ''
@@ -206,6 +231,7 @@
 - name: lm1k2_inj_mp1_att1_wp1
   device_class: pcdsdevices.epics_motor.SmarAct
   prefix: LM1K2:INJ_MP1_ATT1_WP1
+  ioc_name: ioc-lm1k2-mcs2-01
   location_group: 1_lm1k2_inj
   functional_group: smaract
   documentation: ''
@@ -213,6 +239,7 @@
 - name: lm1k2_inj_mp1_mr1
   device_class: pcdsdevices.epics_motor.SmarActEncodedTipTilt
   prefix: LM1K2:INJ_MP1_MR1
+  ioc_name: IOC:LM1K2:MCS2:01
   location_group: 1_lm1k2_inj
   functional_group: smaract
   documentation: ''
@@ -222,6 +249,7 @@
 - name: lm1k2_inj_mp1_zoo1_ls2
   device_class: pcdsdevices.epics_motor.SmarAct
   prefix: LM1K2:INJ_MP1_ZOO1_LS2
+  ioc_name: ioc-lm1k2-mcs2-01
   location_group: 1_lm1k2_inj
   functional_group: smaract
   documentation: ''
@@ -229,6 +257,7 @@
 - name: lm1k2_inj_mp1_zoo1_ls3
   device_class: pcdsdevices.epics_motor.SmarAct
   prefix: LM1K2:INJ_MP1_ZOO1_LS3
+  ioc_name: ioc-lm1k2-mcs2-01
   location_group: 1_lm1k2_inj
   functional_group: smaract
   documentation: ''
@@ -236,6 +265,7 @@
 - name: lm1k2_inj_mp2_ls2
   device_class: pcdsdevices.epics_motor.SmarAct
   prefix: LM1K2:INJ_MP2_LS2
+  ioc_name: ioc-lm1k2-mcs2-01
   location_group: 1_lm1k2_inj
   functional_group: smaract
   documentation: ''
@@ -243,6 +273,7 @@
 - name: lm1k2_opa_dp1_tf1_ff1
   device_class: pcdsdevices.areadetector.detectors.LasBasler
   prefix: 'LM1K2:OPA_DP1_TF1_FF1:'
+  ioc_name: ioc-lm1k2-opa-gige-ff-01
   location_group: 4_lm1k2_opa
   functional_group: cameras
   documentation: Basler_acA1440-73gm
@@ -250,6 +281,7 @@
 - name: lm1k2_opa_dp1_tf1_nf1
   device_class: pcdsdevices.areadetector.detectors.LasBasler
   prefix: 'LM1K2:OPA_DP1_TF1_NF1:'
+  ioc_name: ioc-lm1k2-opa-gige-nf-01
   location_group: 4_lm1k2_opa
   functional_group: cameras
   documentation: Basler_acA2500-20gm
@@ -257,6 +289,7 @@
 - name: lm1k2_opa_mp1_att_pol1
   device_class: pcdsdevices.device_types.EllRotation
   prefix: LM1K2:OPA:ELL:1
+  ioc_name: ioc-lm1k2-opa-ell-01
   location_group: 4_lm1k2_opa
   functional_group: elliptecs
   documentation: ''
@@ -266,6 +299,7 @@
 - name: lm1k2_opa_mp1_att_pol2
   device_class: pcdsdevices.device_types.EllRotation
   prefix: LM1K2:OPA:ELL:1
+  ioc_name: ioc-lm1k2-opa-ell-01
   location_group: 4_lm1k2_opa
   functional_group: elliptecs
   documentation: ''
@@ -275,6 +309,7 @@
 - name: lm1k2_opa_mp1_dly1
   device_class: pcdsdevices.epics_motor.SmarAct
   prefix: LM1K2:OPA_MP1_DLY1
+  ioc_name: ioc-lm1k2-mcs2-03
   location_group: 4_lm1k2_opa
   functional_group: smaract
   documentation: ''
@@ -282,6 +317,7 @@
 - name: lm1k2_opa_mp1_mr1
   device_class: pcdsdevices.epics_motor.SmarActEncodedTipTilt
   prefix: LM1K2:OPA_MP1_MR1
+  ioc_name: ioc-lm1k2-mcs2-03
   location_group: 4_lm1k2_opa
   functional_group: smaract
   documentation: ''
@@ -291,6 +327,7 @@
 - name: lm1k2_opa_mp1_mr2
   device_class: pcdsdevices.epics_motor.SmarActTipTilt
   prefix: LM1K2:OPA_MP1_MR2
+  ioc_name: ioc-lm1k2-mcs2-03
   location_group: 4_lm1k2_opa
   functional_group: smaract
   documentation: ''
@@ -300,6 +337,7 @@
 - name: lm1k2_opa_mp2_mr1
   device_class: pcdsdevices.epics_motor.SmarActEncodedTipTilt
   prefix: LM1K2:OPA_MP2_MR1
+  ioc_name: ioc-lm1k2-mcs2-03
   location_group: 4_lm1k2_opa
   functional_group: smaract
   documentation: ''
@@ -309,6 +347,7 @@
 - name: lm1k2_opa_mp2_mr2
   device_class: pcdsdevices.epics_motor.SmarActEncodedTipTilt
   prefix: LM1K2:OPA_MP2_MR2
+  ioc_name: ioc-lm1k2-mcs2-03
   location_group: 4_lm1k2_opa
   functional_group: smaract
   documentation: ''
@@ -318,6 +357,7 @@
 - name: lm1k2_opa_mp2_mr2_lm1
   device_class: pcdsdevices.epics_motor.SmarAct
   prefix: LM1K2:OPA_MP2_MR2_LM1
+  ioc_name: ioc-lm1k2-mcs2-03
   location_group: 4_lm1k2_opa
   functional_group: smaract
   documentation: ''
@@ -325,6 +365,7 @@
 - name: lm1k2_opa_mp2_mr3_lm1
   device_class: pcdsdevices.epics_motor.SmarAct
   prefix: LM1K2:OPA_MP2_MR3_LM1
+  ioc_name: ioc-lm1k2-mcs2-03
   location_group: 4_lm1k2_opa
   functional_group: smaract
   documentation: ''
@@ -332,6 +373,7 @@
 - name: lm1k2_opa_mp2_mr4_lm1
   device_class: pcdsdevices.epics_motor.SmarAct
   prefix: LM1K2:OPA_MP2_MR4_LM1
+  ioc_name: ioc-lm1k2-mcs2-03
   location_group: 4_lm1k2_opa
   functional_group: smaract
   documentation: ''

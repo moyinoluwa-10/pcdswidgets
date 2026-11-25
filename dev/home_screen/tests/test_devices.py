@@ -3,8 +3,16 @@
 import json
 from pathlib import Path
 
-from conftest import LOCATIONS, PACKAGE_DIR, floorplan_config, snapshot
-from home_screen.devices import DeviceInfo, _entry_to_info, find_device_type, load_device_types, load_devices
+import pytest
+from conftest import EXAMPLE, PACKAGE_DIR, SNAPSHOTS
+from home_screen.context import FloorPlanContext
+from home_screen.devices import (
+    DeviceInfo,
+    _entry_to_info,
+    ioc_heartbeats,
+    load_device_types,
+    load_devices,
+)
 
 
 def test_json_database_filters_like_happi_search(tmp_path: Path):
@@ -53,14 +61,7 @@ def test_templates_fill_macros_and_status_pvs():
         name="wp1", device_class="pcdsdevices.device_types.Ell9", prefix="LM1K4:EJX:ELL:1", kwargs={"channel": "3"}
     )
     dtype = types["pcdsdevices.device_types.Ell9"]
-    assert dtype.macros_for(elliptec) == {"MOTOR": "LM1K4:EJX:ELL:1:M3", "NAME": "wp1", "STAGE": "ell9"}
-
-
-def test_find_device_type_by_short_name():
-    types = load_device_types()
-    device = DeviceInfo(name="m", device_class="some.other.module.SmarAct")
-    assert find_device_type(device, types) is types["pcdsdevices.epics_motor.SmarAct"]
-    assert find_device_type(DeviceInfo(name="u", device_class="x.Unknown"), types) is None
+    assert dtype.macros_for(elliptec) == {"BASE": "LM1K4:EJX:ELL:1:M3", "NAME": "wp1", "TYPE": "ELL9", "STAGE": "ell9"}
 
 
 def test_every_device_type_screen_is_in_the_package():
@@ -75,20 +76,64 @@ def test_every_device_type_screen_is_in_the_package():
             assert path.is_file() and path.is_relative_to(PACKAGE_DIR / "screens"), dtype.device_class
 
 
-def test_every_location_has_a_snapshot():
-    assert {location.name for location in LOCATIONS} >= {"las", "mods_ip1", "mods_ip2", "mods_qrix", "mods_crix"}
-    for location in LOCATIONS:
-        assert snapshot(location).is_file(), location.name
-
-
-def test_device_types_cover_every_location(location: Path):
-    """device_types.yaml is the one source of truth: every class active at every location has an entry."""
+@pytest.mark.parametrize("snapshot", sorted(SNAPSHOTS.glob("*.yaml")), ids=lambda path: path.stem)
+def test_device_types_cover_every_snapshot(snapshot: Path):
+    """device_types.yaml is the one source of truth: every class in each location's snapshot has an entry."""
     types = load_device_types()
-    devices = load_devices(floorplan_config(location)["beamline"], snapshot(location))
-    assert devices, location.name
-    missing = {
-        dev.device_class
-        for dev in devices
-        if find_device_type(dev, types) is None and not dev.device_class.endswith("BtpsState")
-    }
+    # A YAML snapshot is used as-is: it already holds only that beamline's active devices
+    devices = load_devices("", snapshot)
+    assert devices, snapshot.stem
+    # The BTPS opens through the LAS toolbar, so it has no device type
+    classes = {dev.device_class for dev in devices if not dev.device_class.endswith("BtpsState")}
+    missing = classes - set(types)
     assert not missing, missing
+
+
+def write_pvlist(ioc_data: Path, ioc: str, pvs: list[str]) -> None:
+    path = ioc_data / ioc / "iocInfo" / "IOC.pvlist"
+    path.parent.mkdir(parents=True)
+    path.write_text("".join(f'{pv}, "calc"\n' for pv in pvs))
+
+
+def test_ioc_heartbeats_reads_each_ioc_once(ioc_data: Path, monkeypatch, caplog):
+    """Devices are grouped by IOC: one IOC.pvlist read per IOC; the IOC's own heartbeat wins over another one."""
+    write_pvlist(ioc_data, "ioc-a", ["LAS:A:m1.VAL", "IOC:LAS:A:HEARTBEAT", "LAS:A:m2.VAL"])
+    write_pvlist(ioc_data, "ioc-b", ["LAS:B:DEV:HEARTBEAT", "IOC:LAS:B:HEARTBEAT"])
+    write_pvlist(ioc_data, "ioc-c", ["LAS:C:m1.VAL"])
+    devices = [
+        DeviceInfo(name="a1", device_class="x", ioc_name="ioc-a"),
+        DeviceInfo(name="a2", device_class="x", ioc_name="ioc-a"),
+        DeviceInfo(name="b1", device_class="x", ioc_name="ioc-b"),
+        DeviceInfo(name="c1", device_class="x", ioc_name="ioc-c"),
+        DeviceInfo(name="typo", device_class="x", ioc_name="ioc-nope"),
+        DeviceInfo(name="none", device_class="x"),
+    ]
+    reads = []
+    read_text = Path.read_text
+    monkeypatch.setattr(Path, "read_text", lambda self, *a, **k: reads.append(self) or read_text(self, *a, **k))
+    assert ioc_heartbeats(devices) == {"ioc-a": "IOC:LAS:A:HEARTBEAT", "ioc-b": "IOC:LAS:B:HEARTBEAT"}
+    assert len(reads) == 4  # ioc-a once for both its devices, b, c, and the missing one's attempt
+    assert "No heartbeat for c1: no HEARTBEAT PV" in caplog.text
+    assert "No heartbeat for typo: IOC 'ioc-nope' has no" in caplog.text
+
+
+def test_status_dots_watch_the_ioc_heartbeat(ioc_data: Path):
+    """A device's status PVs end with its IOC's heartbeat; a device on an IOC without one is unchanged."""
+    write_pvlist(ioc_data, "ioc-las-bts-mcs1", ["IOC:LAS:BTS:MCS2:01:HEARTBEAT"])
+    context = FloorPlanContext(config_file=EXAMPLE / "floorplan.yaml", device_db=SNAPSHOTS / "las.yaml")
+    smaract = context.device_opener(context.devices_by_name["las_bts_mcs2_01_m1"])
+    assert smaract.channels[-1] == "ca://IOC:LAS:BTS:MCS2:01:HEARTBEAT"
+    assert smaract.channels[:-1] == [
+        "ca://LAS:BTS:MCS2:01:m1.RBV",
+        "ca://LAS:BTS:MCS2:01:m1.MSTA",
+        "ca://LAS:BTS:MCS2:01:m1:STATE_RBV",
+    ]
+    other = next(dev for dev in context.devices if dev.ioc_name and dev.ioc_name != "ioc-las-bts-mcs1")
+    assert not any("HEARTBEAT" in channel for channel in context.device_opener(other).channels)
+
+
+@pytest.mark.parametrize("snapshot", sorted(SNAPSHOTS.glob("*.yaml")), ids=lambda path: path.stem)
+def test_snapshot_devices_name_their_ioc(snapshot: Path):
+    """Every device but the BTPS (opened through the toolbar) names the IOC its heartbeat comes from."""
+    devices = load_devices("", snapshot)
+    assert all(dev.ioc_name for dev in devices if not dev.device_class.endswith("BtpsState"))

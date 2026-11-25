@@ -1,5 +1,5 @@
 # happi functional_group -> menu title and icon, for the auto-generated device menus, in menu order.
-# A location's floorplan.yaml can add to or override these under "functions:".
+# A location's floorplan.yaml can add to or override these under "functional_groups:".
 cameras: { title: Cameras, icon: camera }
 smaract: { title: SmarAct Motors, icon: smaract }
 spectrometers: { title: Spectrometers, icon: spectrometer }

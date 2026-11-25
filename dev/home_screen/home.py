@@ -1,12 +1,12 @@
 """
-A floor-plan home screen (the lasdev style: floor plan + TabDock), for any location: its floorplan.yaml says
+A floor-plan home screen, for any location: its floorplan.yaml says
 what to draw, which happi beamline to load and which toolbar to show.
 
 Floor plan on top, the location's toolbar under it, dock on the right:
 
     +-----------------------------------+----------------+
     |   location drawing with clickable |                |
-    |   areas (stations, bays, racks)   |   TabDock      |
+    |   areas (stations, racks, ...)    |   TabDock      |
     |   and icons                       |                |
     |-----------------------------------|                |
     |   toolbar tabs                    |                |

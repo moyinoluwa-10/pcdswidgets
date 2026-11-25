@@ -1,7 +1,7 @@
 """
 Regenerate the ``indicator_pvs`` lists in config/device_types.yaml.
 
-This is a development-time tool and the only place in dev/home_screen that imports ophyd and pcdsdevices.
+This is a maintenance tool and the only part of the package that imports ophyd and pcdsdevices.
 The runtime screens only read the YAML this writes.
 
 LUCID's grid uses a TyphosAlarmCircle per device, which watches the device's
@@ -24,7 +24,7 @@ from pathlib import Path
 
 import yaml
 
-TYPES_FILE = Path(__file__).resolve().parent.parent / "config" / "device_types.yaml"
+TYPES_FILE = Path(__file__).resolve().parents[1] / "config" / "device_types.yaml"
 
 # Building the template devices creates channels for names like "{prefix}Acquire"; keep their searches local
 os.environ.update(EPICS_CA_AUTO_ADDR_LIST="NO", EPICS_CA_ADDR_LIST="127.0.0.1")

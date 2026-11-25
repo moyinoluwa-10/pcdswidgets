@@ -1,15 +1,13 @@
 """
 Export a beamline's active happi devices to a YAML snapshot, without importing happi.
 
-The home screen reads the live happi JSON database by default. A snapshot is
-useful for testing offline, or for pinning the device list while the database changes.
-The snapshot is always taken from happi ($HAPPI_CFG), never from $HOME_DEVICE_DB.
-Runs with any python that has PyYAML.
+The home screens read the live happi JSON database. The tests use these snapshots instead
+(tests/snapshots/), to check that config/device_types.yaml covers every device class in use.
+The snapshot is taken from happi ($HAPPI_CFG). Runs with any python that has PyYAML.
 
 Usage::
 
     python dev/home_screen/tools/export_happi_devices.py IP2_MODS dev/home_screen/tests/snapshots/mods_ip2.yaml
-    HOME_DEVICE_DB=dev/home_screen/tests/snapshots/mods_ip2.yaml dev/mods_ip2/mods_ip2_home.sh
 """
 
 import argparse
@@ -20,8 +18,8 @@ from pathlib import Path
 
 import yaml
 
-# home_screen's parent, so the package imports
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+# This checkout's home_screen package (dev/home_screen)
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from home_screen.devices import happi_database_path, load_devices  # noqa: E402
 
@@ -38,9 +36,8 @@ def main():
     devices = sorted(load_devices(args.beamline, database), key=lambda dev: dev.name)
     with open(args.output, "w") as fd:
         fd.write(f"# Snapshot of active {args.beamline} devices from {database}, taken {date.today().isoformat()}\n")
-        fd.write(
-            f"# Regenerate with: python dev/home_screen/tools/export_happi_devices.py {args.beamline} <this file>\n"
-        )
+        tool = "dev/home_screen/tools/export_happi_devices.py"
+        fd.write(f"# Regenerate with: python {tool} {args.beamline} <this file>\n")
         yaml.safe_dump([asdict(dev) for dev in devices], fd, sort_keys=False)
 
 

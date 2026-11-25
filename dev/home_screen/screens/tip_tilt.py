@@ -20,8 +20,8 @@ import pcdswidgets
 from pcdswidgets.motion.common.motor_style import MotorStyle
 from pcdswidgets.motion.common.motor_tip_tilt_double import MotorTipTiltDouble
 
-# The widget's related-display paths are relative to the pcdswidgets checkout (pcdswidgets/ui/...)
-PCDSWIDGETS_ROOT = Path(pcdswidgets.__file__).resolve().parent.parent
+# The widget's related-display paths are relative to pcdswidgets' parent directory (pcdswidgets/ui/...)
+PCDSWIDGETS_ROOT = Path(pcdswidgets.__file__).resolve().parents[1]
 
 
 class TipTiltScreen(Display):

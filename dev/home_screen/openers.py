@@ -50,11 +50,11 @@ class Opener:
 def run_command(commands: list[str]):
     """Run toolbar-style shell commands detached, like PyDMShellCommand does."""
     for command in commands:
-        logger.info("Running %s", command)
+        logger.info(f"Running {command}")
         try:
             subprocess.Popen(shlex.split(os.path.expanduser(command)), start_new_session=True)
         except Exception:
-            logger.exception("Failed to run %s", command)
+            logger.exception(f"Failed to run {command}")
 
 
 class DockScreen(QScrollArea):

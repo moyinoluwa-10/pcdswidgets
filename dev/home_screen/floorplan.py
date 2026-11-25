@@ -2,7 +2,7 @@
 The floor-plan widget: a drawing of a location (the laser hall, a MODS table, ...) with clickable areas and
 icons, built from that location's ``floorplan.yaml``.
 
-The drawing (``Hall``) is laid out by Qt from the floorplan.yaml "hall" section: columns of stations, bays,
+The drawing (``Drawing``) is laid out by Qt from the floorplan.yaml "layout" section: columns of stations,
 areas and racks. ``FloorPlan`` keeps its aspect ratio and places the icons on it. What each area and icon opens
 comes from ``FloorPlanContext`` (context.py) as a list of ``Opener`` objects (openers.py). A click on an area
 or icon (widgets.py) does this with them:
@@ -23,16 +23,11 @@ from qtpy.QtGui import QColor, QPainter, QPen
 from qtpy.QtWidgets import QHBoxLayout, QSizePolicy, QVBoxLayout, QWidget
 
 from .context import FloorPlanContext
+from .laser_hall import rack_names, rack_openers
 from .openers import Opener
 from .widgets import AreaButton, IconButton, make_icon
 
 logger = logging.getLogger(__name__)
-
-
-def rack_names(spec: str) -> list[str]:
-    """ "R01-R05" -> ["R01", ..., "R05"]"""
-    first, last = (int(part.strip().lstrip("R")) for part in spec.split("-"))
-    return [f"R{n:02d}" for n in range(first, last + 1)]
 
 
 def stretch(percent: float) -> int:
@@ -40,9 +35,9 @@ def stretch(percent: float) -> int:
     return max(0, round(percent * 100))
 
 
-class Hall(QWidget):
+class Drawing(QWidget):
     """
-    The location drawing, built from the "hall" section of floorplan.yaml.
+    The location drawing, built from the "layout" section of floorplan.yaml.
 
     A QHBoxLayout of columns, left to right. Each column is a QVBoxLayout whose stretch factors
     place its area(s) vertically, so everything is proportional and there are no coordinates.
@@ -50,7 +45,7 @@ class Hall(QWidget):
 
     def __init__(self, context: "FloorPlanContext", parent: QWidget | None = None):
         super().__init__(parent)
-        self.cfg = context.config["hall"]
+        self.cfg = context.config["layout"]
         self.background = QColor(self.cfg.get("background", "#eeeeee"))
         self.border = QColor(self.cfg.get("border", "#595959"))
         # Fill for stations and racks with nothing to open
@@ -66,14 +61,11 @@ class Hall(QWidget):
                 name = column["station"]
                 cfg = context.config.get("stations", {}).get(name, {})
                 openers = context.station_openers(name, cfg)
-                tooltip = f"{cfg.get('title', name)}: click for all controls in the station"
-                area = self.make_area(name, openers, tooltip, column["color"], inactive=self.inactive, label_top=True)
-                row.addLayout(self.area_column(area, column), stretch(column["width"]))
-            elif "bay" in column:
-                bay = column["bay"]
-                bay_cfg = context.config.get("bays", {}).get(bay, {})
-                openers = context.bay_openers(bay, bay_cfg)
-                area = self.make_area(bay, openers, f"{bay}: click for all controls in the bay", column["color"])
+                tooltip = f"{cfg.get('title', name)}: click for all its controls"
+                label_top = column.get("label", "top") == "top"
+                area = self.make_area(
+                    name, openers, tooltip, column["color"], inactive=self.inactive, label_top=label_top
+                )
                 row.addLayout(self.area_column(area, column), stretch(column["width"]))
             elif "area" in column:
                 name = column["area"]
@@ -84,7 +76,7 @@ class Hall(QWidget):
             elif "racks" in column:
                 row.addLayout(self.rack_column(column, context), stretch(column["width"]))
             else:
-                logger.error("Unknown hall column %s", column)
+                logger.error(f"Unknown layout column {column}")
 
     def make_area(self, name: str, openers: list[Opener], tooltip: str, color: str, **kwargs) -> AreaButton:
         area = AreaButton(name, openers, tooltip, color=color, border=self.border.name(), **kwargs)
@@ -115,7 +107,7 @@ class Hall(QWidget):
             if index:
                 layout.addStretch(stretch(gap))
             for rack in rack_names(group["range"]):
-                openers = context.rack_openers(rack, overrides.get(rack, {}))
+                openers = rack_openers(context, rack, overrides.get(rack, {}))
                 if openers:
                     tooltip = f"{rack}:\n" + "\n".join(opener.title for opener in openers)
                 else:
@@ -146,28 +138,28 @@ class FloorPlan(QWidget):
     """
     The drawn location with icons on top.
 
-    The hall keeps its aspect ratio (hall.aspect in floorplan.yaml) and is centered in the widget.
-    Icons are positioned at a percentage of their area and resized with the hall.
+    The drawing keeps its aspect ratio (layout.aspect in floorplan.yaml) and is centered in the widget.
+    Icons are positioned at a percentage of their area and resized with the drawing.
     """
 
     def __init__(self, context: FloorPlanContext, parent: QWidget | None = None):
         super().__init__(parent)
         self.context = context
-        self.aspect = float(context.config["hall"].get("aspect", 2.0))
+        self.aspect = float(context.config["layout"].get("aspect", 2.0))
         # Preferred drawing height (scale 1.0); it is laid out at any size, with half of this as the minimum
-        self.reference_height = int(context.config["hall"].get("reference_height", 659))
+        self.reference_height = int(context.config["layout"].get("reference_height", 660))
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-        self.hall = Hall(context, parent=self)
+        self.drawing = Drawing(context, parent=self)
         # Racks are generated, so list areas in a stable order for callers: (button, name)
-        self.areas: list[tuple[AreaButton, str]] = [(area, name) for name, area in self.hall.areas.items()]
+        self.areas: list[tuple[AreaButton, str]] = [(area, name) for name, area in self.drawing.areas.items()]
         self.icons: list[tuple[IconButton, tuple[str, float, float]]] = []
         self.build_icons()
 
     def build_icons(self):
         for icon_cfg in self.context.config.get("icons", []):
             area_name = icon_cfg["in"]
-            if area_name not in self.hall.areas:
-                logger.error("Icon %s is in unknown area %r", icon_cfg.get("label"), area_name)
+            if area_name not in self.drawing.areas:
+                logger.error(f"Icon {icon_cfg.get('label')} is in unknown area {area_name!r}")
                 continue
             openers = self.context.resolve(icon_cfg.get("opens", []))
             button = IconButton(
@@ -181,7 +173,7 @@ class FloorPlan(QWidget):
             self.icons.append((button, (area_name, x_pct / 100, y_pct / 100)))
 
     def area(self, name: str) -> AreaButton:
-        return self.hall.areas[name]
+        return self.drawing.areas[name]
 
     def sizeHint(self) -> QSize:
         return QSize(round(self.reference_height * self.aspect), self.reference_height)
@@ -199,15 +191,15 @@ class FloorPlan(QWidget):
         super().resizeEvent(event)
         width = min(self.width(), int(self.height() * self.aspect))
         height = int(width / self.aspect)
-        self.hall.setGeometry((self.width() - width) // 2, (self.height() - height) // 2, width, height)
-        # Lay out the hall now so area geometry is final before placing icons
-        self.hall.layout().activate()
+        self.drawing.setGeometry((self.width() - width) // 2, (self.height() - height) // 2, width, height)
+        # Lay out the drawing now so area geometry is final before placing icons
+        self.drawing.layout().activate()
         scale = height / self.reference_height
-        for area in self.hall.areas.values():
-            area.hall_height = height
+        for area in self.drawing.areas.values():
+            area.drawing_height = height
             area.update()
         for button, (area_name, x_frac, y_frac) in self.icons:
-            area = self.hall.areas[area_name]
+            area = self.drawing.areas[area_name]
             origin = area.mapTo(self, QPoint(0, 0))
             center = QPoint(origin.x() + round(area.width() * x_frac), origin.y() + round(area.height() * y_frac))
             button.set_scale(scale)

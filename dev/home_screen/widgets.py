@@ -1,5 +1,5 @@
 """
-The floor plan's clickable widgets: ``AreaButton`` (a station, bay, area or rack) and ``IconButton`` (with its
+The floor plan's clickable widgets: ``AreaButton`` (a station, area or rack) and ``IconButton`` (with its
 status dot), the menus they show (groups as sub-menus with "Open All", screens with the TabDock options,
 commands marked ↗), and the icons, by the names floorplan.yaml uses.
 """
@@ -21,9 +21,16 @@ from .openers import Opener
 
 logger = logging.getLogger(__name__)
 
+# Styles
+
+# Area buttons: hover / pressed overlay and hover border
+HOVER_FILL = QColor(20, 140, 210, 40)
+PRESSED_FILL = QColor(20, 140, 210, 90)
+HOVER_BORDER = QColor(20, 140, 210, 200)
+
 # Icons
 
-# Found through the pcdswidgets package on PYTHONPATH, wherever this directory is copied to
+# Shipped with the installed pcdswidgets package
 SMARACT_ICON = Path(pcdswidgets.__file__).resolve().parent / "icons" / "smaract_tip_tilt_qt_icon.png"
 
 ifont = IconFont()
@@ -204,13 +211,8 @@ class OpenerButtonMixin:
         super().mousePressEvent(event)
 
 
-HOVER_FILL = QColor(20, 140, 210, 40)
-PRESSED_FILL = QColor(20, 140, 210, 90)
-HOVER_BORDER = QColor(20, 140, 210, 200)
-
-
 class AreaButton(OpenerButtonMixin, QPushButton):
-    """A drawn area (a station, a bay, the BTS, a rack): colored box with its label centered or at the top."""
+    """A drawn area (a station, an area such as the BTS, a rack): colored box with its label centered or at the top."""
 
     def __init__(
         self,
@@ -230,16 +232,16 @@ class AreaButton(OpenerButtonMixin, QPushButton):
         self.menu_title = name
         self.label = name
         self.badge: QIcon | None = None
-        # Stations and racks with nothing to open are greyed out; bays and areas always keep their color
+        # Stations and racks with nothing to open are greyed out; areas always keep their color
         greyed = bool(inactive) and not openers
         self.color = QColor(inactive if greyed else color)
         self.border = QColor(border)
         self.text_color = QColor(90, 90, 90) if greyed else QColor(0, 0, 0)
-        # label height as a fraction of the hall height, so text scales with the drawing
+        # label height as a fraction of the drawing height, so text scales with the drawing
         self.label_size = label_size
-        # Stations put their label at the top, so their icons can use the rest of the area
+        # Labels at the top (MODS stations) leave the rest of the area for icons
         self.label_top = label_top
-        self.hall_height = 600
+        self.drawing_height = 600
         self.setCursor(Qt.PointingHandCursor if openers else Qt.ArrowCursor)
         self.setToolTip(tooltip or name)
         self.setFocusPolicy(Qt.NoFocus)
@@ -267,7 +269,7 @@ class AreaButton(OpenerButtonMixin, QPushButton):
         half = pen.widthF() / 2
         painter.drawRect(QRectF(rect).adjusted(half, half, -half, -half))
         font = painter.font()
-        font.setPixelSize(max(7, round(self.hall_height * self.label_size)))
+        font.setPixelSize(max(7, round(self.drawing_height * self.label_size)))
         painter.setFont(font)
         painter.setPen(self.text_color)
         if self.label_top:
@@ -283,7 +285,7 @@ class IconButton(OpenerButtonMixin, QToolButton):
     """A small labeled icon placed on the floor plan, with an optional status dot."""
 
     icon_size = 22
-    # Below this hall scale the label is dropped and only the icon is shown
+    # Below this drawing scale the label is dropped and only the icon is shown
     label_min_scale = 0.75
 
     def __init__(

@@ -2,7 +2,7 @@ beamline: CRIX_MODS
 title: CRIX MODS Home
 toolbar: /cds/group/pcds/epics-dev/screens/pydm/lucid_config/CRIX_MODS_toolbar.yaml
 
-hall:
+layout:
   aspect: 1.9
   reference_height: 520
   columns:
@@ -21,43 +21,43 @@ hall:
 stations:
   INJ:
     title: Injection (1_lm2k2_inj)
-    locations: [1_lm2k2_inj]
+    location_groups: [1_lm2k2_inj]
   COM:
     title: Compression (2_lm2k2_com)
-    locations: [2_lm2k2_com]
+    location_groups: [2_lm2k2_com]
   ATM:
     title: Arrival Time Monitor (3_lm2k2_atm)
-    locations: [3_lm2k2_atm]
+    location_groups: [3_lm2k2_atm]
   HRM:
     title: Harmonics (4_lm2k2_hrm)
-    locations: [4_lm2k2_hrm]
+    location_groups: [4_lm2k2_hrm]
   EJX:
     title: Ejection (5_lm2k2_ejx)
-    locations: [5_lm2k2_ejx]
+    location_groups: [5_lm2k2_ejx]
 
 icons:
-  - { in: INJ, at: [50, 20], icon: camera, label: Cameras, opens: [{ devices: { location: [1_lm2k2_inj], function: [cameras] } }] }
-  - { in: INJ, at: [50, 33], icon: smaract, label: SmarAct, opens: [{ devices: { location: [1_lm2k2_inj], function: [smaract] } }] }
-  - { in: INJ, at: [50, 46], icon: spectrometer, label: Spectrometer, opens: [{ devices: { location: [1_lm2k2_inj], function: [spectrometers] } }] }
-  - { in: INJ, at: [50, 72], icon: power-meter, label: Power, opens: [{ devices: { location: [1_lm2k2_inj], function: [power meters] } }] }
+  - { in: INJ, at: [50, 20], icon: camera, label: Cameras, opens: [{ devices: { location_group: [1_lm2k2_inj], functional_group: [cameras] } }] }
+  - { in: INJ, at: [50, 33], icon: smaract, label: SmarAct, opens: [{ devices: { location_group: [1_lm2k2_inj], functional_group: [smaract] } }] }
+  - { in: INJ, at: [50, 46], icon: spectrometer, label: Spectrometer, opens: [{ devices: { location_group: [1_lm2k2_inj], functional_group: [spectrometers] } }] }
+  - { in: INJ, at: [50, 72], icon: power-meter, label: Power, opens: [{ devices: { location_group: [1_lm2k2_inj], functional_group: [power meters] } }] }
   - { in: INJ, at: [50, 87], icon: thermometer, label: T/H, opens: [{ device: lm2k2_inj_env_sens }] }
-  - { in: COM, at: [50, 20], icon: camera, label: Cameras, opens: [{ devices: { location: [2_lm2k2_com], function: [cameras] } }] }
-  - { in: COM, at: [50, 33], icon: smaract, label: SmarAct, opens: [{ devices: { location: [2_lm2k2_com], function: [smaract] } }] }
-  - { in: COM, at: [50, 46], icon: spectrometer, label: Spectrometer, opens: [{ devices: { location: [2_lm2k2_com], function: [spectrometers] } }] }
-  - { in: COM, at: [50, 59], icon: elliptec, label: Elliptecs, opens: [{ devices: { location: [2_lm2k2_com], function: [elliptecs] } }] }
-  - { in: COM, at: [50, 72], icon: power-meter, label: Power, opens: [{ devices: { location: [2_lm2k2_com], function: [power meters] } }] }
+  - { in: COM, at: [50, 20], icon: camera, label: Cameras, opens: [{ devices: { location_group: [2_lm2k2_com], functional_group: [cameras] } }] }
+  - { in: COM, at: [50, 33], icon: smaract, label: SmarAct, opens: [{ devices: { location_group: [2_lm2k2_com], functional_group: [smaract] } }] }
+  - { in: COM, at: [50, 46], icon: spectrometer, label: Spectrometer, opens: [{ devices: { location_group: [2_lm2k2_com], functional_group: [spectrometers] } }] }
+  - { in: COM, at: [50, 59], icon: elliptec, label: Elliptecs, opens: [{ devices: { location_group: [2_lm2k2_com], functional_group: [elliptecs] } }] }
+  - { in: COM, at: [50, 72], icon: power-meter, label: Power, opens: [{ devices: { location_group: [2_lm2k2_com], functional_group: [power meters] } }] }
   - { in: COM, at: [50, 87], icon: thermometer, label: T/H, opens: [{ device: lm2k2_com_env_sens }] }
-  - { in: ATM, at: [50, 20], icon: camera, label: Cameras, opens: [{ devices: { location: [3_lm2k2_atm], function: [cameras] } }] }
-  - { in: ATM, at: [50, 33], icon: smaract, label: SmarAct, opens: [{ devices: { location: [3_lm2k2_atm], function: [smaract] } }] }
-  - { in: ATM, at: [50, 59], icon: elliptec, label: Elliptecs, opens: [{ devices: { location: [3_lm2k2_atm], function: [elliptecs] } }] }
+  - { in: ATM, at: [50, 20], icon: camera, label: Cameras, opens: [{ devices: { location_group: [3_lm2k2_atm], functional_group: [cameras] } }] }
+  - { in: ATM, at: [50, 33], icon: smaract, label: SmarAct, opens: [{ devices: { location_group: [3_lm2k2_atm], functional_group: [smaract] } }] }
+  - { in: ATM, at: [50, 59], icon: elliptec, label: Elliptecs, opens: [{ devices: { location_group: [3_lm2k2_atm], functional_group: [elliptecs] } }] }
   - { in: ATM, at: [50, 87], icon: thermometer, label: T/H, opens: [{ device: lm2k2_atm_env_sens }] }
-  - { in: HRM, at: [50, 20], icon: camera, label: Cameras, opens: [{ devices: { location: [4_lm2k2_hrm], function: [cameras] } }] }
-  - { in: HRM, at: [50, 33], icon: smaract, label: SmarAct, opens: [{ devices: { location: [4_lm2k2_hrm], function: [smaract] } }] }
-  - { in: HRM, at: [50, 72], icon: power-meter, label: Power, opens: [{ devices: { location: [4_lm2k2_hrm], function: [power meters] } }] }
+  - { in: HRM, at: [50, 20], icon: camera, label: Cameras, opens: [{ devices: { location_group: [4_lm2k2_hrm], functional_group: [cameras] } }] }
+  - { in: HRM, at: [50, 33], icon: smaract, label: SmarAct, opens: [{ devices: { location_group: [4_lm2k2_hrm], functional_group: [smaract] } }] }
+  - { in: HRM, at: [50, 72], icon: power-meter, label: Power, opens: [{ devices: { location_group: [4_lm2k2_hrm], functional_group: [power meters] } }] }
   - { in: HRM, at: [50, 87], icon: thermometer, label: T/H, opens: [{ device: lm2k2_hrm_env_sens }] }
-  - { in: EJX, at: [50, 20], icon: camera, label: Cameras, opens: [{ devices: { location: [5_lm2k2_ejx], function: [cameras] } }] }
-  - { in: EJX, at: [50, 33], icon: smaract, label: SmarAct, opens: [{ devices: { location: [5_lm2k2_ejx], function: [smaract] } }] }
-  - { in: EJX, at: [50, 46], icon: spectrometer, label: Spectrometer, opens: [{ devices: { location: [5_lm2k2_ejx], function: [spectrometers] } }] }
-  - { in: EJX, at: [50, 59], icon: elliptec, label: Elliptecs, opens: [{ devices: { location: [5_lm2k2_ejx], function: [elliptecs] } }] }
-  - { in: EJX, at: [50, 72], icon: power-meter, label: Power, opens: [{ devices: { location: [5_lm2k2_ejx], function: [power meters] } }] }
+  - { in: EJX, at: [50, 20], icon: camera, label: Cameras, opens: [{ devices: { location_group: [5_lm2k2_ejx], functional_group: [cameras] } }] }
+  - { in: EJX, at: [50, 33], icon: smaract, label: SmarAct, opens: [{ devices: { location_group: [5_lm2k2_ejx], functional_group: [smaract] } }] }
+  - { in: EJX, at: [50, 46], icon: spectrometer, label: Spectrometer, opens: [{ devices: { location_group: [5_lm2k2_ejx], functional_group: [spectrometers] } }] }
+  - { in: EJX, at: [50, 59], icon: elliptec, label: Elliptecs, opens: [{ devices: { location_group: [5_lm2k2_ejx], functional_group: [elliptecs] } }] }
+  - { in: EJX, at: [50, 72], icon: power-meter, label: Power, opens: [{ devices: { location_group: [5_lm2k2_ejx], functional_group: [power meters] } }] }
   - { in: EJX, at: [50, 87], icon: thermometer, label: T/H, opens: [{ device: lm2k2_ejx_env_sens }] }

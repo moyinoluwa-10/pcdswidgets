@@ -14,16 +14,16 @@ import yaml
 os.environ["EPICS_CA_AUTO_ADDR_LIST"] = "NO"
 os.environ["EPICS_CA_ADDR_LIST"] = "127.0.0.1"
 
-# The home_screen package is imported from its parent directory; pcdswidgets comes from PYTHONPATH (a checkout)
-# or the environment.
-PACKAGE_DIR = Path(__file__).resolve().parent.parent
+# The home_screen package is imported from its parent directory (dev/); pcdswidgets comes from PYTHONPATH (a
+# checkout) or the environment.
+PACKAGE_DIR = Path(__file__).resolve().parents[1]
 if str(PACKAGE_DIR.parent) not in sys.path:
     sys.path.insert(0, str(PACKAGE_DIR.parent))
 
 # Every location that uses the package: each dev/<location> with a floorplan.yaml
 LOCATIONS = sorted(path.parent for path in PACKAGE_DIR.parent.glob("*/floorplan.yaml"))
 EXAMPLE = PACKAGE_DIR / "example"
-# A dated snapshot of each location's active happi devices (tools/export_happi_devices.py), used instead of happi
+# Dated snapshots of active happi devices (tools/export_happi_devices.py), used instead of happi
 SNAPSHOTS = PACKAGE_DIR / "tests" / "snapshots"
 
 
@@ -46,6 +46,23 @@ def context(location: Path):
     from home_screen.context import FloorPlanContext
 
     return FloorPlanContext(config_file=location / "floorplan.yaml", device_db=snapshot(location))
+
+
+@pytest.fixture
+def example():
+    """The example's FloorPlanContext on the LAS snapshot: builds every opener, but no widget."""
+    from home_screen.context import FloorPlanContext
+
+    return FloorPlanContext(config_file=EXAMPLE / "floorplan.yaml", device_db=SNAPSHOTS / "las.yaml")
+
+
+@pytest.fixture(autouse=True)
+def ioc_data(tmp_path, monkeypatch) -> Path:
+    """An empty $IOC_DATA, so no test reads the real IOC.pvlist files: no heartbeats unless a test writes one."""
+    root = tmp_path / "iocData"
+    root.mkdir()
+    monkeypatch.setenv("IOC_DATA", str(root))
+    return root
 
 
 @pytest.fixture(autouse=True)

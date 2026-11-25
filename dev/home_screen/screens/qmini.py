@@ -1,5 +1,5 @@
 """
-Qmini spectrometer screen from the IOC's own widgets (common/qmini R3.1.1 qminiScreens).
+Qmini spectrometer screen from the IOC's own widgets (common/qmini R3.1.2 qminiScreens).
 
 This is ``QminiSpectrometer.embedded.py`` from that release (the screen LUCID opens), loaded from
 there: the spectrum + fit plot with auto-ranging, recolour, show/hide fit, single exposure and
@@ -17,7 +17,7 @@ import sys
 from pydm import Display
 from qtpy.QtWidgets import QVBoxLayout
 
-QMINI_SCREENS = "/cds/group/pcds/epics/ioc/common/qmini/R3.1.1/qminiScreens"
+QMINI_SCREENS = "/cds/group/pcds/epics/ioc/common/qmini/R3.1.2/qminiScreens"
 MODULE = "qmini_spectrometer_embedded"
 
 

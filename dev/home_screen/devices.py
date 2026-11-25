@@ -5,7 +5,8 @@ We only need a handful of metadata fields per device, so we read the happi JSON 
 (or a YAML snapshot exported from it, see ``tools/export_happi_devices.py``) and never import happi.
 
 The per-class behavior (which screen to open, which macros to pass, which PVs summarize the
-alarm state) lives in ``config/device_types.yaml``.
+alarm state) lives in ``config/device_types.yaml``. Each device's IOC heartbeat comes from its IOC's
+IOC.pvlist (``ioc_heartbeats``).
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ import json
 import logging
 import os
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -31,11 +33,13 @@ CONFIG_DIR = PACKAGE_DIR / "config"
 SCREENS_DIR = PACKAGE_DIR / "screens"
 DEFAULT_TYPES_FILE = CONFIG_DIR / "device_types.yaml"
 DEFAULT_HAPPI_CFG = "/cds/group/pcds/pyps/apps/hutch-python/device_config/happi.cfg"
-# A happi JSON database or YAML snapshot to use instead of happi's (tests, offline use)
+# A happi JSON database or YAML snapshot to use instead of happi's (dev: tests, offline use)
 DEVICE_DB_ENV = "HOME_DEVICE_DB"
+# Where each IOC lists its PVs: $IOC_DATA/<ioc_name>/iocInfo/IOC.pvlist
+DEFAULT_IOC_DATA = "/cds/data/iocData"
+# An IOC.pvlist line for its heartbeat, e.g. 'IOC:LAS:BTS:MCS2:01:HEARTBEAT, "calc"'
+HEARTBEAT_LINE = re.compile(r"^([^\s,]+:HEARTBEAT)\s*,", re.MULTILINE)
 
-LOCATION_KEY = "location_group"
-FUNCTION_KEY = "functional_group"
 # happi kwargs are templates on the entry's own fields, e.g. tip_pv: '{{ioc_tip_suffix}}'
 HAPPI_TEMPLATE = re.compile(r"{{\s*(\w+)\s*}}")
 
@@ -47,16 +51,13 @@ class DeviceInfo:
     name: str
     device_class: str
     prefix: str = ""
+    # The IOC serving it (happi's ioc_name), e.g. ioc-las-bts-mcs1: where its heartbeat is looked up
+    ioc_name: str = ""
     location_group: str = ""
     functional_group: str = ""
     documentation: str = ""
     # The entry's happi kwargs (filled in, without "name"), e.g. {"tip_pv": "_TIP1"} or {"channel": "1"}
     kwargs: dict[str, str] = field(default_factory=dict, hash=False)
-
-    @property
-    def short_class(self) -> str:
-        """The class name without its module path, e.g. ``LasBasler``."""
-        return self.device_class.rsplit(".", 1)[-1]
 
     def template_values(self) -> dict[str, str]:
         """Values available to the ``{...}`` templates in device_types.yaml: the fields and the happi kwargs."""
@@ -117,27 +118,8 @@ def load_device_types(path: str | os.PathLike = DEFAULT_TYPES_FILE) -> dict[str,
     }
 
 
-def find_device_type(device: DeviceInfo, types: dict[str, DeviceType]) -> DeviceType | None:
-    """Match on the full class path first, then on the bare class name."""
-    if device.device_class in types:
-        return types[device.device_class]
-    for device_class, dtype in types.items():
-        if device_class.rsplit(".", 1)[-1] == device.short_class:
-            return dtype
-    return None
-
-
-def default_database_path() -> str:
-    """
-    Find the happi JSON database without importing happi.
-
-    Order: $HOME_DEVICE_DB, then the ``path`` in $HAPPI_CFG (or the shared default happi.cfg).
-    """
-    return os.environ.get(DEVICE_DB_ENV) or happi_database_path()
-
-
 def happi_database_path() -> str:
-    """The happi JSON database from $HAPPI_CFG (or the shared default happi.cfg), ignoring $HOME_DEVICE_DB."""
+    """The happi JSON database, without importing happi: the ``path`` in $HAPPI_CFG (or the shared happi.cfg)."""
     cfg_path = os.environ.get("HAPPI_CFG", DEFAULT_HAPPI_CFG)
     parser = configparser.ConfigParser()
     if not parser.read(cfg_path):
@@ -159,8 +141,9 @@ def _entry_to_info(entry: dict[str, Any]) -> DeviceInfo:
         name=entry["name"],
         device_class=entry.get("device_class", ""),
         prefix=entry.get("prefix") or "",
-        location_group=entry.get(LOCATION_KEY) or "",
-        functional_group=entry.get(FUNCTION_KEY) or "",
+        ioc_name=entry.get("ioc_name") or "",
+        location_group=entry.get("location_group") or "",
+        functional_group=entry.get("functional_group") or "",
         documentation=entry.get("documentation") or "",
         kwargs=_render_kwargs(entry),
     )
@@ -174,7 +157,7 @@ def load_devices(beamline: str, path: str | os.PathLike | None = None) -> list[D
     or a YAML snapshot written by ``tools/export_happi_devices.py`` (used as-is).
     """
     if path is None:
-        path = default_database_path()
+        path = os.environ.get(DEVICE_DB_ENV) or happi_database_path()
     path = Path(path)
     if path.suffix in (".yaml", ".yml"):
         with open(path) as fd:
@@ -188,6 +171,37 @@ def load_devices(beamline: str, path: str | os.PathLike | None = None) -> list[D
         for entry in database.values()
         if str(entry.get("beamline", "")).upper() == beamline.upper() and entry.get("active", False)
     ]
+
+
+def ioc_heartbeats(devices: Iterable[DeviceInfo], ioc_data: str | os.PathLike | None = None) -> dict[str, str]:
+    """
+    ioc_name -> heartbeat PV, for the IOCs serving ``devices``.
+
+    The heartbeat PV can't be built from the ioc_name or the device prefix, but every IOC lists it in its
+    $IOC_DATA/<ioc_name>/iocInfo/IOC.pvlist. Devices are grouped by IOC first, so each file is read once however
+    many devices the IOC serves. IOCs without a pvlist or a heartbeat are left out, with a warning naming their
+    devices (usually a typo in happi's ioc_name).
+    """
+    root = Path(ioc_data or os.environ.get("IOC_DATA") or DEFAULT_IOC_DATA)
+    devices_by_ioc: dict[str, list[str]] = {}
+    for device in devices:
+        if device.ioc_name:
+            devices_by_ioc.setdefault(device.ioc_name, []).append(device.name)
+    heartbeats = {}
+    for ioc, names in sorted(devices_by_ioc.items()):
+        path = root / ioc / "iocInfo" / "IOC.pvlist"
+        try:
+            text = path.read_text(errors="replace")
+        except OSError:
+            logger.warning(f"No heartbeat for {', '.join(names)}: IOC {ioc!r} has no {path}")
+            continue
+        found = HEARTBEAT_LINE.findall(text)
+        if not found:
+            logger.warning(f"No heartbeat for {', '.join(names)}: no HEARTBEAT PV in {path}")
+            continue
+        # The IOC's own (iocAdmin's IOC:...:HEARTBEAT) if there are several
+        heartbeats[ioc] = next((pv for pv in found if pv.startswith("IOC:")), found[0])
+    return heartbeats
 
 
 def load_screen(path: str | os.PathLike, macros: dict[str, str], title: str) -> QWidget:
@@ -207,6 +221,8 @@ def fallback_display(device: DeviceInfo, reason: str) -> QWidget:
     from qtpy.QtCore import Qt
     from qtpy.QtWidgets import QLabel, QVBoxLayout, QWidget
 
+    plain_reason = reason.replace("<br>", " ")
+    logger.debug(f"Placeholder for {device.name} ({device.device_class}, prefix {device.prefix!r}): {plain_reason}")
     widget = QWidget()
     widget.setWindowTitle(device.name)
     layout = QVBoxLayout()
@@ -214,7 +230,7 @@ def fallback_display(device: DeviceInfo, reason: str) -> QWidget:
         f"<b>{device.name}</b><br>"
         f"class: {device.device_class}<br>"
         f"prefix: {device.prefix or '(none)'}<br>"
-        f"location: {device.location_group} / {device.functional_group}<br><br>"
+        f"location_group: {device.location_group} / functional_group: {device.functional_group}<br><br>"
         f"{reason}"
     )
     label.setTextInteractionFlags(Qt.TextSelectableByMouse)
@@ -235,7 +251,7 @@ class DeviceScreenCache:
     def display_for_device(self, device: DeviceInfo) -> QWidget:
         if device.name in self._cache:
             return self._cache[device.name]
-        dtype = find_device_type(device, self.types)
+        dtype = self.types.get(device.device_class)
         path = dtype.screen_path() if dtype is not None else ""
         if dtype is None:
             display = fallback_display(device, "No screen is configured for this device class yet.")
@@ -244,7 +260,7 @@ class DeviceScreenCache:
         elif not os.path.isfile(path):
             display = fallback_display(device, f"Screen file not found:<br>{path}")
         else:
-            logger.debug("Creating display for %s from %s", device.name, path)
+            logger.debug(f"Creating display for {device.name} from {path}")
             display = load_screen(path, dtype.macros_for(device), device.name)
         self._cache[device.name] = display
         return display
