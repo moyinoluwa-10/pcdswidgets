@@ -17,15 +17,16 @@ from pcdswidgets.common.ethercat import discover
 from pcdswidgets.common.ethercat.constants import LINK_ENUM, STATE_ENUM, to_bool
 from pcdswidgets.common.ethercat.discovery_runner import DiscoveryRunner
 from pcdswidgets.common.ethercat.model import (
-    GOOD_LINK,
-    GOOD_STATE,
     H_OK,
     HEALTHS,
+    LOCKED,
     SHOW_ALL,
     GroupSummary,
     Node,
     access_tooltip,
     build_tree,
+    is_bad_link,
+    is_not_op,
     load_discovery,
     matches,
 )
@@ -213,7 +214,7 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         tree.setColumnWidth(COL_LINK, width(LINK_ENUM + ("DISCONNECTED", "ALL OK", "88 NOT OK"), "Link"))
         header_item = tree.headerItem()
         header_item.setText(COL_ACCESS, "")
-        header_item.setIcon(COL_ACCESS, self._locks["LOCKED"])
+        header_item.setIcon(COL_ACCESS, self._locks[LOCKED])
         header_item.setToolTip(
             COL_ACCESS, "Access: open lock = EDITABLE (State_SP.DISP == 0 and DISA != DISV), closed lock = LOCKED"
         )
@@ -353,7 +354,7 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         item = QtWidgets.QTreeWidgetItem()
         if node.kind == "terminal":
             t = node.terminal
-            item.setText(COL_NAME, t.name)
+            item.setText(COL_NAME, node.label)  # short name; the full TwinCAT name is in the tooltip
             item.setData(COL_NAME, ROLE_PORT, t.port)
             item.setText(COL_PORT, str(t.port))
             self.terminal_items[t.port] = item
@@ -429,15 +430,12 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
                 f"{bad} not OK (dot shows the worst status below)" if bad else "all OK"
             )
         item.setToolTip(COL_NAME, tip)
-        for col, text, good in (
-            (COL_STATE, monitor.state_text, GOOD_STATE),
-            (COL_LINK, monitor.link_text, GOOD_LINK),
+        for col, text, bad in (
+            (COL_STATE, monitor.state_text, is_not_op(monitor) or bool(monitor.state_flags)),  # e.g. OP + ERROR
+            (COL_LINK, monitor.link_text, is_bad_link(monitor)),
         ):
             item.setText(col, text if text is not None else "DISCONNECTED")
-            color = MUTED_GREY if text is None else None if text == good else FAULT_RED
-            if col == COL_STATE and text is not None and monitor.state_flags:
-                color = FAULT_RED  # e.g. OP with the ERROR flag
-            _set_foreground(item, col, color)
+            _set_foreground(item, col, MUTED_GREY if text is None else FAULT_RED if bad else None)
         access, reasons = monitor.access
         item.setIcon(COL_ACCESS, self._locks[access])
         item.setToolTip(COL_ACCESS, access_tooltip(access, reasons, session_read_only()))

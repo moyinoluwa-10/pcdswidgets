@@ -1,20 +1,10 @@
 """
 Qt-free model of the ``common.ethercat`` widgets: decoding, rules, tree and roll-ups.
 
-PVs per terminal (pytmc ``ethercat.py``), ``{prefix}ECAT:{port}:...``:
-
-==================  ======  =====  ==============================================
-PV                  Type    RO/RW  Meaning
-==================  ======  =====  ==============================================
-``State_RBV``       mbbi    RO     INIT / PREOP / BOOTSTRAP / SAFEOP / OP
-``Link_RBV``        mbbi    RO     OK / NOT_PRESENT / ... / MULTIPLE_FLAGS
-``State_SP``        mbbo    RW     requested state (same enum as ``State_RBV``)
-``State_SP.DISP``   field   RO     1 = Channel Access puts disabled
-``State_SP.DISA``   field   RO     record disabled when DISA == DISV
-``State_SP.DISV``   field   RO
-``StateRaw``        longin  RO     raw state word: flags in bits 4-7 (pytmc helper)
-``LinkCode``        calc    RO     link conditions bits 0-3, ports bits 4-7 (helper)
-==================  ======  =====  ==============================================
+Each terminal is followed through the PVs pytmc generates for it, ``{prefix}ECAT:{port}:...``
+(``State_RBV``, ``Link_RBV``, ``State_SP`` and its ``DISP`` / ``DISA`` / ``DISV`` fields, and
+the helper records ``StateRaw`` / ``LinkCode``): see the "Status: PVs" table in
+``docs/source/widgets/common/ethercat/ethercat.rst`` and ``TerminalMonitor.FIELDS``.
 
 A terminal is EDITABLE when ``DISP == 0`` and ``DISA != DISV`` and Channel Access
 grants write access (the record semantics, as in pytmc ``effective_access()``).
@@ -49,6 +39,10 @@ LINK_FLAG_BITS = {
 # Health, ordered like EPICS severities: OK < FAULT (MAJOR) < DISCONNECTED (INVALID)
 H_OK, H_FAULT, H_DISCONNECTED = 0, 1, 2
 HEALTHS = (H_OK, H_FAULT, H_DISCONNECTED)
+
+# Access of a terminal (see access_rule)
+EDITABLE, LOCKED, UNKNOWN = "EDITABLE", "LOCKED", "UNKNOWN"
+ACCESSES = (EDITABLE, LOCKED, UNKNOWN)
 
 ACCESS_GRANTED = "State requests accepted (DISP == 0, DISA != DISV)"
 READ_ONLY_NOTE = (
@@ -96,11 +90,11 @@ def access_rule(disp, disa, disv, write_access=None, read_only=False) -> tuple[s
     if read_only:
         write_access = None
     if disp is None or disa is None or disv is None:
-        return "UNKNOWN", ["State_SP access fields not connected"]
+        return UNKNOWN, ["State_SP access fields not connected"]
     try:
         disp, disa, disv = int(disp), int(disa), int(disv)
     except (TypeError, ValueError):
-        return "UNKNOWN", ["unreadable access fields"]
+        return UNKNOWN, ["unreadable access fields"]
     reasons = []
     if disp != 0:
         reasons.append("DISP: channel-access puts disabled")
@@ -108,7 +102,7 @@ def access_rule(disp, disa, disv, write_access=None, read_only=False) -> tuple[s
         reasons.append("DISA = DISV: record processing disabled")
     if write_access is False:
         reasons.append("no channel-access write permission (ASG)")
-    return ("LOCKED", reasons) if reasons else ("EDITABLE", [])
+    return (LOCKED, reasons) if reasons else (EDITABLE, [])
 
 
 def access_tooltip(access: str, reasons: list[str], read_only: bool = False) -> str:
@@ -186,11 +180,16 @@ def build_tree(terminals: list[Terminal]) -> list[Node]:
             Node(
                 "group",
                 "Configured terminals",
-                children=[Node("terminal", t.display_name, t) for t in terminals],
+                children=[_leaf(t) for t in terminals],
                 tooltip="No topology available: terminals listed in configuration order",
             )
         ]
     return _TreeBuilder(terminals).groups()
+
+
+def _leaf(t: Terminal) -> Node:
+    """The tree node of one terminal, labelled with its short name."""
+    return Node("terminal", t.display_name, t)
 
 
 class _TreeBuilder:
@@ -218,7 +217,7 @@ class _TreeBuilder:
         nodes, current = [], start
         while current is not None and current.port not in self.visited:
             self.visited.add(current.port)
-            node = Node("terminal", current.display_name, current)
+            node = _leaf(current)
             nodes.append(node)
             kids = self.downstream(current)
             if len(kids) == 1:
@@ -270,9 +269,7 @@ class _TreeBuilder:
             )
         leftover = [t for t in self.terminals if t.port not in self.visited]
         if leftover:
-            groups.append(
-                Node("group", "Unplaced terminals", children=[Node("terminal", t.display_name, t) for t in leftover])
-            )
+            groups.append(Node("group", "Unplaced terminals", children=[_leaf(t) for t in leftover]))
         return groups
 
 
@@ -285,6 +282,16 @@ class TerminalStatus(Protocol):
     link_text: str | None
     health: int
     access: tuple[str, list[str]]
+
+
+def is_not_op(status: TerminalStatus) -> bool:
+    """Connected and not in OP. A disconnected terminal is neither OP nor not OP."""
+    return status.state_text is not None and status.state_text != GOOD_STATE
+
+
+def is_bad_link(status: TerminalStatus) -> bool:
+    """Connected and the link is not OK. A disconnected terminal has no known link."""
+    return status.link_text is not None and status.link_text != GOOD_LINK
 
 
 @dataclass(frozen=True)
@@ -306,10 +313,10 @@ class GroupSummary:
             total=len(terminals),
             worst=max((t.health for t in terminals), default=H_OK),
             disconnected=sum(t.health == H_DISCONNECTED for t in terminals),
-            not_op=sum(t.state_text is not None and t.state_text != GOOD_STATE for t in terminals),
-            bad_link=sum(t.link_text is not None and t.link_text != GOOD_LINK for t in terminals),
-            editable=accesses.count("EDITABLE"),
-            unknown=accesses.count("UNKNOWN"),
+            not_op=sum(is_not_op(t) for t in terminals),
+            bad_link=sum(is_bad_link(t) for t in terminals),
+            editable=accesses.count(EDITABLE),
+            unknown=accesses.count(UNKNOWN),
         )
 
     @property
@@ -328,7 +335,7 @@ class GroupSummary:
     @property
     def access(self) -> str:
         """EDITABLE if any terminal is, UNKNOWN if none is known, else LOCKED."""
-        return "EDITABLE" if self.editable else "UNKNOWN" if self.unknown == self.total else "LOCKED"
+        return EDITABLE if self.editable else UNKNOWN if self.unknown == self.total else LOCKED
 
 
 def matches(status: TerminalStatus, mode: int, text: str = "") -> bool:
@@ -339,11 +346,11 @@ def matches(status: TerminalStatus, mode: int, text: str = "") -> bool:
     if mode == SHOW_FAULTS:
         return status.health != H_OK
     if mode == SHOW_NOT_OP:
-        return status.state_text != GOOD_STATE
+        return is_not_op(status)
     if mode == SHOW_LINK:
-        return status.link_text != GOOD_LINK
+        return is_bad_link(status)
     if mode == SHOW_EDITABLE:
-        return status.access[0] == "EDITABLE"
+        return status.access[0] == EDITABLE
     if mode == SHOW_DISCONNECTED:
         return status.health == H_DISCONNECTED
     return True

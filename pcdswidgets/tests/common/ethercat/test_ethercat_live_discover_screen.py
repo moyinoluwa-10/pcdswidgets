@@ -32,6 +32,16 @@ def test_unfed_rows_disconnected(unfed_states):
     assert all(m.access[0] == "UNKNOWN" for m in unfed_states.monitors.values())
 
 
+@pytest.mark.parametrize("mode, shown", [(2, 0), (3, 0), (5, 85)])  # Not OP, Link not OK, Disconnected
+def test_unfed_terminals_are_only_disconnected(unfed_states, mode, shown):
+    """Filters agree with the group rows: a disconnected terminal is not "not OP" or "link not OK"."""
+    unfed_states.showCombo.setCurrentIndex(mode)
+    try:
+        assert sum(not item.isHidden() for item in unfed_states.terminal_items.values()) == shown
+    finally:
+        unfed_states.showCombo.setCurrentIndex(0)
+
+
 # --------------------------------------------------------------- designer
 def test_unconfigured_widget_shows_hint(qtbot):
     """In designer, before any property is set: no PVs, no discovery, just a hint."""

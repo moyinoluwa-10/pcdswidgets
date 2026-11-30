@@ -15,7 +15,7 @@ from string import Template
 from qtpy import QtCore, QtGui
 from qtpy.QtCore import Qt
 
-from pcdswidgets.common.ethercat.model import H_FAULT, H_OK
+from pcdswidgets.common.ethercat.model import EDITABLE, H_FAULT, H_OK, LOCKED, UNKNOWN
 
 PALETTE = {
     "fault": "#da1e28",  # Carbon support-error
@@ -27,9 +27,9 @@ PALETTE = {
 FAULT_RED = QtGui.QColor(PALETTE["fault"])
 MUTED_GREY = QtGui.QColor(PALETTE["muted"])
 LOCK_COLORS = {
-    "EDITABLE": QtGui.QColor(PALETTE["editable"]),
-    "LOCKED": QtGui.QColor(PALETTE["locked"]),
-    "UNKNOWN": QtGui.QColor(PALETTE["unknown"]),
+    EDITABLE: QtGui.QColor(PALETTE["editable"]),
+    LOCKED: QtGui.QColor(PALETTE["locked"]),
+    UNKNOWN: QtGui.QColor(PALETTE["unknown"]),
 }
 
 STATUS_QSS = Path(__file__).resolve().parent / "ethercat_status.qss"
@@ -80,12 +80,12 @@ def dot_pixmap(health: int, size: int) -> QtGui.QPixmap:
 
 def lock_pixmap(access: str, size: int) -> QtGui.QPixmap:
     """Padlock: open blue = EDITABLE, closed grey = LOCKED, pale = UNKNOWN."""
-    color = LOCK_COLORS.get(access, LOCK_COLORS["UNKNOWN"])
+    color = LOCK_COLORS.get(access, LOCK_COLORS[UNKNOWN])
     pixmap, painter = _icon_painter(size)
     painter.setPen(QtGui.QPen(color, max(1.5, size * 0.13)))
     painter.setBrush(Qt.NoBrush)
     shackle = QtCore.QRectF(size * 0.27, size * 0.06, size * 0.46, size * 0.62)
-    if access == "EDITABLE":
+    if access == EDITABLE:
         shackle.translate(size * 0.16, -size * 0.04)
         painter.drawArc(shackle, 0, 180 * 16)
         painter.drawLine(

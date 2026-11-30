@@ -98,12 +98,19 @@ def test_link_tooltip_decodes_flags(states):
     assert "ADDITIONAL_LINK \u00b7 port D" in states.terminal_items[1004].toolTip(3)
 
 
+def test_rows_show_the_short_name(states):
+    """Like the panel: the TwinCAT "(type)" suffix is dropped; the full name is in the tooltip."""
+    row = states.terminal_items[1020]
+    assert row.text(0) == "RCC-E6"
+    assert row.toolTip(0).startswith("RCC-E6 (EL3314)")
+
+
 @pytest.mark.parametrize(
     "mode, expected",
     [
         (1, lambda m: m.health != 0),  # Faults
-        (2, lambda m: m.state_text != "OP"),  # Not OP
-        (3, lambda m: m.link_text != "OK"),  # Link not OK
+        (2, lambda m: m.state_text is not None and m.state_text != "OP"),  # Not OP (connected)
+        (3, lambda m: m.link_text is not None and m.link_text != "OK"),  # Link not OK (connected)
         (4, lambda m: m.access[0] == "EDITABLE"),  # Editable
     ],
 )

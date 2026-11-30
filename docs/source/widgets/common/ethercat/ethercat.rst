@@ -65,7 +65,8 @@ PV                  Type    RO/RW  Meaning
 A terminal is OK when it is in OP, its link is OK and no state flag (e.g. ERROR) is
 set. In the tree, a grey dot means OK, a red dot a fault and a dashed ring
 disconnected; the "Show" filter selects All terminals, Faults, Not OP, Link not OK,
-Editable or Disconnected.
+Editable or Disconnected. A disconnected terminal is shown by Faults and Disconnected,
+not by Not OP or Link not OK (its state and link are unknown), as in the group rows.
 
 
 Access and state requests

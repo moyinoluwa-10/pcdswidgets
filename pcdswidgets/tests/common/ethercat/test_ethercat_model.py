@@ -165,8 +165,8 @@ def test_group_summary_disconnected_wins():
     [
         (model.SHOW_ALL, "", [1, 2, 3, 4]),
         (model.SHOW_FAULTS, "", [2, 3, 4]),
-        (model.SHOW_NOT_OP, "", [2, 4]),
-        (model.SHOW_LINK, "", [3, 4]),
+        (model.SHOW_NOT_OP, "", [2]),  # a disconnected terminal is not "not OP"
+        (model.SHOW_LINK, "", [3]),  # nor "link not OK": see SHOW_DISCONNECTED
         (model.SHOW_EDITABLE, "", [2]),
         (model.SHOW_DISCONNECTED, "", [4]),
         (model.SHOW_ALL, "rcc", [2, 3]),  # name, type or port, lower case

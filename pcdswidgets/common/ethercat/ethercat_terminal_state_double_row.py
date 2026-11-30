@@ -11,7 +11,7 @@ from qtpy import QtWidgets
 from pcdswidgets.builder.designer_options import DesignerOptions
 from pcdswidgets.builder.icon_options import IconOptions
 from pcdswidgets.common.ethercat.constants import to_bool
-from pcdswidgets.common.ethercat.model import Terminal, access_rule, access_tooltip
+from pcdswidgets.common.ethercat.model import EDITABLE, LOCKED, Terminal, access_rule, access_tooltip
 from pcdswidgets.common.ethercat.monitor import TerminalMonitor, release_monitors, session_read_only
 from pcdswidgets.common.ethercat.style import lock_pixmap, set_status, status_stylesheet
 from pcdswidgets.generated.common.ethercat.ethercat_terminal_state_double_row_base import (
@@ -172,7 +172,7 @@ class EthercatTerminalStateDoubleRow(EthercatTerminalStateDoubleRowBase):
         size = max(12, int(self.accessLabel.fontMetrics().height() * 0.8))
         self.accessIcon.setPixmap(lock_pixmap(access, size))
         self.accessLabel.setText(access)
-        set_status(self.accessLabel, {"EDITABLE": "editable", "LOCKED": ""}.get(access, "muted"))
+        set_status(self.accessLabel, {EDITABLE: "editable", LOCKED: ""}.get(access, "muted"))
         tip = access_tooltip(access, reasons, session_read_only())
         for widget in (self.accessIcon, self.accessLabel):
             widget.setToolTip(tip)
@@ -202,7 +202,7 @@ class EthercatTerminalStateDoubleRow(EthercatTerminalStateDoubleRowBase):
         """Whether State_SP may be written now, and the access tooltip."""
         access, reasons = self.access()
         read_only = session_read_only()
-        return access == "EDITABLE" and not read_only, access_tooltip(access, reasons, read_only)
+        return access == EDITABLE and not read_only, access_tooltip(access, reasons, read_only)
 
     def _confirm_request(self, index: int) -> bool:
         """

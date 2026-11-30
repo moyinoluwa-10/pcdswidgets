@@ -10,8 +10,6 @@ from qtpy import QtCore
 
 from pcdswidgets.common.ethercat.constants import LINK_ENUM, STATE_ENUM
 from pcdswidgets.common.ethercat.model import (
-    GOOD_LINK,
-    GOOD_STATE,
     H_DISCONNECTED,
     H_FAULT,
     H_OK,
@@ -19,6 +17,8 @@ from pcdswidgets.common.ethercat.model import (
     access_rule,
     decode_link_text,
     decode_state_flags,
+    is_bad_link,
+    is_not_op,
 )
 
 
@@ -147,12 +147,10 @@ class TerminalMonitor(QtCore.QObject):
 
     @property
     def health(self) -> int:
-        state, link = self.state_text, self.link_text
-        if state is None or link is None:
+        """DISCONNECTED without state or link; FAULT if not OP, link not OK or a state flag (e.g. ERROR)."""
+        if self.state_text is None or self.link_text is None:
             return H_DISCONNECTED
-        if self.state_flags:
-            return H_FAULT  # e.g. OP with the ERROR flag set
-        return H_OK if (state == GOOD_STATE and link == GOOD_LINK) else H_FAULT
+        return H_FAULT if (is_not_op(self) or is_bad_link(self) or self.state_flags) else H_OK
 
     @property
     def access(self) -> tuple[str, list[str]]:
