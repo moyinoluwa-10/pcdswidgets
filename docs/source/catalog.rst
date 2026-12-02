@@ -174,6 +174,12 @@ Tools: pcdswidgets/common/tools
    * - Widget
      - Function
      - Example
+   * - :any:`ExpandableByteIndicator`
+     - | Compact row of bit indicators for a bitmask PV.
+       | Click to open a popup listing each labeled bit.
+       | Extra single-bit PVs can be appended, and bits with blank
+       | labels are left out of the popup.
+     - .. image:: /_static/catalog/expandable_byte_indicator.png
    * - :any:`FeatureFinder`
      - Generic "scanner" application to optimize signal.
      - .. image:: /_static/catalog/feature_finder.png
