@@ -10,6 +10,7 @@ from .conftest import (
     TERMINALS,
     marker_color,
     ports_below,
+    select,
     top_level,
     visible_ports,
     wait,
@@ -98,11 +99,11 @@ def test_link_tooltip_decodes_flags(states):
     assert "ADDITIONAL_LINK \u00b7 port D" in states.terminal_items[1004].toolTip(3)
 
 
-def test_rows_show_the_short_name(states):
-    """Like the panel: the TwinCAT "(type)" suffix is dropped; the full name is in the tooltip."""
-    row = states.terminal_items[1020]
-    assert row.text(0) == "RCC-E6"
-    assert row.toolTip(0).startswith("RCC-E6 (EL3314)")
+def test_rows_show_the_name_as_read(states):
+    """Tree rows show the TwinCAT name as read; the panel title uses the short one (no "(type)")."""
+    assert states.terminal_items[1020].text(0) == "RCC-E6 (EL3314)"
+    assert states.terminal_items[1020].toolTip(0).startswith("RCC-E6 (EL3314)")
+    assert select(states, 1020).PyDMLabel_name.text() == "RCC-E6"
 
 
 @pytest.mark.parametrize(

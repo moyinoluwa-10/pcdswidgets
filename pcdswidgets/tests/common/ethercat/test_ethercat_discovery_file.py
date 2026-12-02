@@ -40,6 +40,19 @@ def fake_ads(tmp_path, monkeypatch):
     return script
 
 
+@pytest.fixture
+def locked_dir(tmp_path):
+    """A directory this user cannot write (the test is skipped for a user who can, e.g. root)."""
+    locked = tmp_path / "locked"
+    locked.mkdir()
+    locked.chmod(stat.S_IRUSR | stat.S_IXUSR)
+    if os.access(locked, os.W_OK):
+        locked.chmod(stat.S_IRWXU)
+        pytest.skip("running as a user that can write read-only directories")
+    yield locked
+    locked.chmod(stat.S_IRWXU)  # so tmp_path can be cleaned up
+
+
 def make(qtbot, discovery_file: str) -> EthercatTerminalStatesStretch:
     states = EthercatTerminalStatesStretch()
     qtbot.addWidget(states)
@@ -70,17 +83,9 @@ def test_resolve_output(tmp_path, monkeypatch, given, expected):
     assert discover.resolve_output(given, "plc") == discover.Path(expected)
 
 
-def test_can_create(tmp_path):
+def test_can_create(tmp_path, locked_dir):
     assert discover.can_create(tmp_path / "x" / "y" / "z.json")  # parents get created
-    locked = tmp_path / "locked"
-    locked.mkdir()
-    locked.chmod(stat.S_IRUSR | stat.S_IXUSR)
-    try:
-        if os.access(locked, os.W_OK):
-            pytest.skip("running as a user that can write read-only directories")
-        assert not discover.can_create(locked / "new" / "z.json")
-    finally:
-        locked.chmod(stat.S_IRWXU)
+    assert not discover.can_create(locked_dir / "new" / "z.json")
 
 
 # ------------------------------------------------- discovery is a user action
@@ -126,21 +131,13 @@ def test_rediscover_creates_the_file(qtbot, fake_ads, tmp_path):
     states.teardown()
 
 
-def test_unwritable_location_falls_back_to_cache(qtbot, fake_ads, tmp_path):
-    locked = tmp_path / "locked"
-    locked.mkdir()
-    locked.chmod(stat.S_IRUSR | stat.S_IXUSR)
-    try:
-        if os.access(locked, os.W_OK):
-            pytest.skip("running as a user that can write read-only directories")
-        states = make(qtbot, str(locked / "snap.json"))
-        assert "is not writable" in states.terminalTree.topLevelItem(0).text(0)
-        press_rediscover(states)
-        wait_until(lambda: len(states.monitors) == 2, timeout=30)
-        assert states.meta["_path"] == str(tmp_path / "cache" / "plc-test.json")
-        states.teardown()
-    finally:
-        locked.chmod(stat.S_IRWXU)
+def test_unwritable_location_falls_back_to_cache(qtbot, fake_ads, tmp_path, locked_dir):
+    states = make(qtbot, str(locked_dir / "snap.json"))
+    assert "is not writable" in states.terminalTree.topLevelItem(0).text(0)
+    press_rediscover(states)
+    wait_until(lambda: len(states.monitors) == 2, timeout=30)
+    assert states.meta["_path"] == str(tmp_path / "cache" / "plc-test.json")
+    states.teardown()
 
 
 @pytest.fixture
@@ -211,16 +208,8 @@ def test_scan_failure_dialog_formatting(qtbot, fake_ads, tmp_path, scan_failure_
     assert dialog["buttons"] == stretch_module.QtWidgets.QMessageBox.Ok
 
 
-def test_writable_output(tmp_path):
+def test_writable_output(tmp_path, locked_dir):
     """The discovery target if it can be written, else the user cache."""
     target = tmp_path / "a" / "snap.json"
     assert discover.writable_output(target, "plc-test") == target
-    locked = tmp_path / "locked"
-    locked.mkdir()
-    locked.chmod(stat.S_IRUSR | stat.S_IXUSR)
-    try:
-        if os.access(locked, os.W_OK):
-            pytest.skip("running as a user that can write read-only directories")
-        assert discover.writable_output(locked / "snap.json", "plc-test") == discover.resolve_output(None, "plc-test")
-    finally:
-        locked.chmod(stat.S_IRWXU)
+    assert discover.writable_output(locked_dir / "snap.json", "plc-test") == discover.resolve_output(None, "plc-test")

@@ -17,8 +17,10 @@ from pcdswidgets.common.ethercat.model import (
     access_rule,
     decode_link_text,
     decode_state_flags,
+    flags_text,
     is_bad_link,
     is_not_op,
+    pv_base,
 )
 
 
@@ -38,6 +40,18 @@ def release_monitors(monitors: list | dict):
     while monitors:
         monitor = monitors.popitem()[1] if isinstance(monitors, dict) else monitors.pop()
         monitor.disconnect_channels()
+
+
+def release_on_exit(widget: QtCore.QObject, monitors: list | dict):
+    """
+    Release ``monitors`` (see :func:`release_monitors`) when ``widget`` is destroyed or
+    the application quits. ``monitors`` must be a container the widget never rebinds:
+    the handlers hold it, not the (possibly deleted) widget.
+    """
+    widget.destroyed.connect(functools.partial(release_monitors, monitors))
+    app = QtCore.QCoreApplication.instance()
+    if app is not None:
+        app.aboutToQuit.connect(functools.partial(release_monitors, monitors))
 
 
 class TerminalMonitor(QtCore.QObject):
@@ -62,7 +76,7 @@ class TerminalMonitor(QtCore.QObject):
     def __init__(self, terminal: Terminal, prefix: str, parent=None):
         super().__init__(parent)
         self.terminal = terminal
-        self.base = f"{prefix}ECAT:{terminal.port}"
+        self.base = pv_base(prefix, terminal.port)
         self.values = {key: None for key, _ in self.FIELDS}
         self.connected = {key: False for key, _ in self.FIELDS}
         self.enums: dict[str, tuple] = {}
@@ -144,6 +158,16 @@ class TerminalMonitor(QtCore.QObject):
     @property
     def link_detail(self) -> str | None:
         return decode_link_text(self.value("linkcode"))
+
+    @property
+    def link_description(self) -> str | None:
+        """The link as shown to the user: the decoded ``LinkCode``, else the ``Link_RBV`` text."""
+        return self.link_detail or self.link_text
+
+    @property
+    def flags_text(self) -> str | None:
+        """The state flags as shown to the user (``'ERROR'``, ``'none'``), ``None`` while unknown."""
+        return flags_text(self.state_flags)
 
     @property
     def health(self) -> int:

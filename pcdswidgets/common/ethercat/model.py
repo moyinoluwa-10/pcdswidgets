@@ -77,6 +77,18 @@ def decode_link_text(code) -> str | None:
     return f"{what} \u00b7 {where}" if what and where else (what or where)
 
 
+def flags_text(flags: list[str] | None) -> str | None:
+    """State flags as shown to the user: ``'ERROR + DISABLED'``, ``'none'``, or ``None`` if unknown."""
+    if flags is None:
+        return None
+    return " + ".join(flags) if flags else "none"
+
+
+def pv_base(prefix: str, port) -> str:
+    """PV base of one terminal, ``{prefix}ECAT:{port}`` (pytmc), e.g. ``PLC:ICL:IOC:ECAT:1015``."""
+    return f"{prefix}ECAT:{port}"
+
+
 # -------------------------------------------------------------------- access
 def access_rule(disp, disa, disv, write_access=None, read_only=False) -> tuple[str, list[str]]:
     """
@@ -188,8 +200,8 @@ def build_tree(terminals: list[Terminal]) -> list[Node]:
 
 
 def _leaf(t: Terminal) -> Node:
-    """The tree node of one terminal, labelled with its short name."""
-    return Node("terminal", t.display_name, t)
+    """The tree node of one terminal, labelled with its TwinCAT name as read (e.g. ``RCC-E6 (EL3314)``)."""
+    return Node("terminal", t.name, t)
 
 
 class _TreeBuilder:
@@ -300,6 +312,7 @@ class GroupSummary:
 
     total: int
     worst: int
+    not_ok: int
     disconnected: int
     not_op: int
     bad_link: int
@@ -312,6 +325,7 @@ class GroupSummary:
         return cls(
             total=len(terminals),
             worst=max((t.health for t in terminals), default=H_OK),
+            not_ok=sum(t.health != H_OK for t in terminals),
             disconnected=sum(t.health == H_DISCONNECTED for t in terminals),
             not_op=sum(is_not_op(t) for t in terminals),
             bad_link=sum(is_bad_link(t) for t in terminals),

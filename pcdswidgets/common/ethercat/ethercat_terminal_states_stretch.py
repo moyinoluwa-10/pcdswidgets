@@ -4,7 +4,6 @@
 
 from __future__ import annotations
 
-import functools
 from datetime import datetime
 from html import escape
 from pathlib import Path
@@ -18,7 +17,6 @@ from pcdswidgets.common.ethercat import discover
 from pcdswidgets.common.ethercat.constants import LINK_ENUM, STATE_ENUM, to_bool
 from pcdswidgets.common.ethercat.discovery_runner import DiscoveryRunner
 from pcdswidgets.common.ethercat.model import (
-    H_OK,
     HEALTHS,
     LOCKED,
     SHOW_ALL,
@@ -30,8 +28,9 @@ from pcdswidgets.common.ethercat.model import (
     is_not_op,
     load_discovery,
     matches,
+    pv_base,
 )
-from pcdswidgets.common.ethercat.monitor import TerminalMonitor, release_monitors, session_read_only
+from pcdswidgets.common.ethercat.monitor import TerminalMonitor, release_monitors, release_on_exit, session_read_only
 from pcdswidgets.common.ethercat.style import (
     FAULT_RED,
     LOCK_COLORS,
@@ -114,10 +113,7 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         self._setup_widgets()
         # Release the PV connections even when the widget is deleted without a closeEvent
         # (embedded in a screen that goes away). ``self.monitors`` is never rebound.
-        self.destroyed.connect(functools.partial(release_monitors, self.monitors))
-        app = QtWidgets.QApplication.instance()
-        if app is not None:
-            app.aboutToQuit.connect(functools.partial(release_monitors, self.monitors))
+        release_on_exit(self, self.monitors)
         self.reload()
 
     # ----------------------------------------------------------- properties
@@ -419,7 +415,7 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         info = (
             f"{self.meta.get('plc', self._plc)}: {len(terminals)} terminals, discovered "
             f"{generated} ({sources or 'ads-actions'})\n{self.meta.get('_path', '')}\n"
-            f"PVs {self._prefix}ECAT:<port>:State_RBV / Link_RBV / State_SP"
+            f"PVs {pv_base(self._prefix, '<port>')}:State_RBV / Link_RBV / State_SP"
         )
         self.DeviceName.setToolTip(info)
         self.rediscoverButton.setToolTip(
@@ -433,7 +429,7 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         item = QtWidgets.QTreeWidgetItem()
         if node.kind == "terminal":
             t = node.terminal
-            item.setText(COL_NAME, node.label)  # short name; the full TwinCAT name is in the tooltip
+            item.setText(COL_NAME, node.label)  # the full TwinCAT name
             item.setData(COL_NAME, ROLE_PORT, t.port)
             item.setText(COL_PORT, str(t.port))
             self.terminal_items[t.port] = item
@@ -499,14 +495,13 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         One terminal row. State/Link text = the terminal's own values; the dot of a
         junction terminal (EP9128, EK1122, ...) also rolls up everything downstream of it.
         """
-        health = max([monitor.health] + [m.health for m in below])
-        item.setIcon(COL_NAME, self._dots[health])
+        item.setIcon(COL_NAME, self._dots[GroupSummary.of([monitor, *below]).worst])
         t = monitor.terminal
         tip = f"{t.name}\nType {t.type or '-'}\n{monitor.base}"
         if below:
-            bad = sum(m.health != H_OK for m in below)
-            tip += f"\n\nDownstream: {len(below)} terminal{'s' if len(below) != 1 else ''}, " + (
-                f"{bad} not OK (dot shows the worst status below)" if bad else "all OK"
+            downstream = GroupSummary.of(below)
+            tip += f"\n\nDownstream: {downstream.total} terminal{'s' if downstream.total != 1 else ''}, " + (
+                f"{downstream.not_ok} not OK (dot shows the worst status below)" if downstream.not_ok else "all OK"
             )
         item.setToolTip(COL_NAME, tip)
         for col, text, bad in (
@@ -518,14 +513,11 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         access, reasons = monitor.access
         item.setIcon(COL_ACCESS, self._locks[access])
         item.setToolTip(COL_ACCESS, access_tooltip(access, reasons, session_read_only()))
-        flags = monitor.state_flags
-        flag_text = "flags: " + (" + ".join(flags) if flags else "none") if flags is not None else ""
+        flag_text = f"flags: {monitor.flags_text}" if monitor.flags_text is not None else ""
         item.setToolTip(
             COL_STATE, "\n".join(filter(None, [monitor.state_text, flag_text, f"{monitor.base}:State_RBV"]))
         )
-        item.setToolTip(
-            COL_LINK, "\n".join(filter(None, [monitor.link_detail or monitor.link_text, f"{monitor.base}:Link_RBV"]))
-        )
+        item.setToolTip(COL_LINK, "\n".join(filter(None, [monitor.link_description, f"{monitor.base}:Link_RBV"])))
 
     def _paint_group(self, item, summary: GroupSummary, bold):
         item.setIcon(COL_NAME, self._dots[summary.worst])

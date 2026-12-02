@@ -4,15 +4,13 @@
 
 from __future__ import annotations
 
-import functools
-
 from qtpy import QtWidgets
 
 from pcdswidgets.builder.designer_options import DesignerOptions
 from pcdswidgets.builder.icon_options import IconOptions
 from pcdswidgets.common.ethercat.constants import to_bool
-from pcdswidgets.common.ethercat.model import EDITABLE, LOCKED, Terminal, access_rule, access_tooltip
-from pcdswidgets.common.ethercat.monitor import TerminalMonitor, release_monitors, session_read_only
+from pcdswidgets.common.ethercat.model import EDITABLE, LOCKED, Terminal, access_rule, access_tooltip, pv_base
+from pcdswidgets.common.ethercat.monitor import TerminalMonitor, release_monitors, release_on_exit, session_read_only
 from pcdswidgets.common.ethercat.style import lock_pixmap, set_status, status_stylesheet
 from pcdswidgets.generated.common.ethercat.ethercat_terminal_state_double_row_base import (
     EthercatTerminalStateDoubleRowBase,
@@ -59,10 +57,7 @@ class EthercatTerminalStateDoubleRow(EthercatTerminalStateDoubleRowBase):
         self.PyDMEnumComboBox_state.confirm = self._confirm_request
 
         # Release the PV connections while they still exist (widget deleted or app quitting).
-        self.destroyed.connect(functools.partial(release_monitors, self._owned))
-        app = QtWidgets.QApplication.instance()
-        if app is not None:
-            app.aboutToQuit.connect(functools.partial(release_monitors, self._owned))
+        release_on_exit(self, self._owned)
         self._repaint_status()
 
     # ----------------------------------------------------------- properties
@@ -78,7 +73,7 @@ class EthercatTerminalStateDoubleRow(EthercatTerminalStateDoubleRowBase):
     @property
     def base(self) -> str:
         """PV base of the terminal, ``{prefix}ECAT:{port}``."""
-        return f"{self.get_macro('PREFIX')}ECAT:{self.get_macro('PORT')}"
+        return pv_base(self.get_macro("PREFIX"), self.get_macro("PORT"))
 
     def after_set_macro(self, macro_name: str, value: str):
         if macro_name in ("PREFIX", "PORT") and not self._adopting:
@@ -151,15 +146,15 @@ class EthercatTerminalStateDoubleRow(EthercatTerminalStateDoubleRowBase):
     def _repaint_status(self):
         """Repaint the labels from the monitor's latest PV values (on each of its ``changed``)."""
         monitor = self.monitor
-        flags = monitor.state_flags if monitor is not None else None
+        flags = monitor.flags_text if monitor is not None else None
         if flags is None:
             self.flagsLabel.setText("DISCONNECTED")
             set_status(self.flagsLabel, "muted")
         else:
-            self.flagsLabel.setText(" + ".join(flags) if flags else "none")
-            set_status(self.flagsLabel, "fault" if flags else "")
+            self.flagsLabel.setText(flags)
+            set_status(self.flagsLabel, "fault" if monitor.state_flags else "")
 
-        link = (monitor.link_detail or monitor.link_text) if monitor is not None else None
+        link = monitor.link_description if monitor is not None else None
         if link is None:
             self.linkLabel.setText("DISCONNECTED")
             set_status(self.linkLabel, "muted")

@@ -41,6 +41,15 @@ def test_decode_state_flags(raw, flags):
     assert model.decode_state_flags(raw) == flags
 
 
+@pytest.mark.parametrize("flags, text", [(None, None), ([], "none"), (["ERROR", "DISABLED"], "ERROR + DISABLED")])
+def test_flags_text(flags, text):
+    assert model.flags_text(flags) == text
+
+
+def test_pv_base():
+    assert model.pv_base("PLC:ICL:IOC:", 1015) == "PLC:ICL:IOC:ECAT:1015"
+
+
 @pytest.mark.parametrize(
     "disp, disa, disv, write, access, reasons",
     [
@@ -144,7 +153,7 @@ def test_group_summary_counts_faults_and_editable():
         ]
     )
     assert (summary.state_text, summary.link_text, summary.access) == ("2 NOT OP", "2 NOT OK", "EDITABLE")
-    assert summary.worst == model.H_FAULT
+    assert summary.worst == model.H_FAULT and summary.not_ok == 3
     assert summary.state_tooltip == "1 of 3 in OP, 2 not OP, 0 disconnected"
 
 
