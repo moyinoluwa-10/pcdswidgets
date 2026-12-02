@@ -72,7 +72,7 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
     Designer properties: ``plc`` (host used for discovery, e.g. ``plc-sds-raptor``),
     ``prefix`` (IOC prefix incl. trailing colon, e.g. ``PLC:ICL:IOC:``),
     ``discoveryFile`` (read-only discovery JSON, default ``~/.cache/ecat-states/<plc>.json``)
-    and ``confirmRequests``. The terminal list is re-read with the Rediscover button
+    and ``confirmRequests``. The terminal list is re-read with the Scan IO button
     (``ads read-ecat-topology``, needs ads-actions; the EtherCAT master's AMS Net ID is
     resolved by ads-actions).
 
@@ -145,7 +145,7 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
     prefix = pyqtProperty(str, get_prefix, set_prefix)
 
     def get_discovery_file(self) -> str:
-        """Discovery JSON or a directory for <dir>/<plc>.json (default ~/.cache/ecat-states); written by Rediscover."""
+        """Discovery JSON or a directory for <dir>/<plc>.json (default ~/.cache/ecat-states); written by Scan IO."""
         return self._discovery_file
 
     def set_discovery_file(self, value: str) -> None:
@@ -276,10 +276,10 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         elif ads is None:
             self._show_message(
                 f"No discovery file at {target}. Load ads-actions (ctrlenv-pathmunge ads-actions) "
-                f"and press Rediscover, or run: {cli}"
+                f"and press Scan IO, or run: {cli}"
             )
         else:
-            self._show_message(f"No discovery file at {target}. Press Rediscover to create {where}, or run: {cli}")
+            self._show_message(f"No discovery file at {target}. Press Scan IO to create {where}, or run: {cli}")
 
     @QtCore.Slot()  # clicked(bool) calls it without arguments; a bound method, never a lambda over self
     def rediscover(self):
@@ -288,13 +288,13 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         if not self.runner.start(self._plc, output):
             return
         self.rediscoverButton.setEnabled(False)
-        self.rediscoverButton.setText("Discovering...")
+        self.rediscoverButton.setText("Scanning IO...")
         if not self.monitors:  # nothing loaded yet: show progress in the tree
             self._show_message(f"Creating {output} (read-only discovery)...")
 
     def _discovery_ended(self):
         self.rediscoverButton.setEnabled(True)
-        self.rediscoverButton.setText("Rediscover")
+        self.rediscoverButton.setText("Scan IO")
 
     def _on_discovery_finished(self, _output: Path):
         self._discovery_ended()

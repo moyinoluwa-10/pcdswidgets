@@ -87,7 +87,7 @@ def test_discover_builds_discovery_json(monkeypatch, tmp_path):
     assert discover.main(["plc-test", "-o", f"{tmp_path / 'new_dir'}/"]) == 0  # a directory: <dir>/<plc>.json
     output = tmp_path / "new_dir" / "plc-test.json"
     assert not list(tmp_path.glob("**/*.tmp"))  # written atomically
-    assert calls == [("read-ecat-topology", ["plc-test", "--format", "json", "--port-end", "65535"])]
+    assert calls == [("read-ecat-topology", ["plc-test", "--format", "json"])]
     data = json.loads(output.read_text())
     assert set(data) == DISCOVERY_KEYS
     assert [t["port"] for t in data["terminals"]] == [1001, 1002]

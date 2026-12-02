@@ -109,7 +109,7 @@
          <widget class="QPushButton" name="rediscoverButton">
           <property name="font"><font><family>Sans Serif</family><pointsize>11</pointsize></font></property>
           <property name="toolTip"><string>Re-run the read-only ads-actions discovery (read-ecat-topology)</string></property>
-          <property name="text"><string>Rediscover</string></property>
+          <property name="text"><string>Scan IO</string></property>
          </widget>
         </item>
        </layout>

@@ -189,7 +189,7 @@ class Ui_Form(object):
         self.rediscoverButton.setToolTip(
             _translate("Form", "Re-run the read-only ads-actions discovery (read-ecat-topology)")
         )
-        self.rediscoverButton.setText(_translate("Form", "Rediscover"))
+        self.rediscoverButton.setText(_translate("Form", "Scan IO"))
         self.terminalTree.headerItem().setText(0, _translate("Form", "Terminal"))
         self.terminalTree.headerItem().setText(1, _translate("Form", "Port"))
         self.terminalTree.headerItem().setText(2, _translate("Form", "State"))

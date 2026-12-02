@@ -167,7 +167,7 @@ EtherCAT: pcdswidgets/common/ethercat
        | not OP, link, editable and disconnected terminals. Selecting a
        | terminal shows it in an EthercatTerminalStateDoubleRow panel.
        | Set "plc" and "prefix"; the terminal list comes from a read-only
-       | discovery run with the Rediscover button. Also a screen:
+       | scan started with the Scan IO button. Also a screen:
        | ``pcdswidgets-show ethercat_terminal_states``.
      - N/a
    * - :any:`EthercatTerminalStateDoubleRow`

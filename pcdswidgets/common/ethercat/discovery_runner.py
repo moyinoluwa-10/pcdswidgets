@@ -11,7 +11,7 @@ from qtpy import QtCore
 class DiscoveryRunner(QtCore.QObject):
     """
     Runs ``python -m pcdswidgets.common.ethercat.discover <plc> -o <output>`` in the
-    background, one run at a time. Started only by the user (the Rediscover button),
+    background, one run at a time. Started only by the user (the Scan IO button),
     never retried on its own.
     """
 

@@ -1,6 +1,6 @@
 """
 discoveryFile handling. A missing file is only explained: the read-only discovery runs
-when the user presses Rediscover, never on its own. A directory or a not-yet-existing
+when the user presses Scan IO, never on its own. A directory or a not-yet-existing
 file is then created. Uses a fake ``ads`` script (via ADS_ACTIONS_BIN) that only
 answers ``read-ecat-topology``: no PLC, no ads-actions.
 """
@@ -86,7 +86,10 @@ def test_can_create(tmp_path):
 # ------------------------------------------------- discovery is a user action
 def press_rediscover(states):
     assert states.rediscoverButton.isEnabled()
+    assert states.rediscoverButton.text() == "Scan IO"
     states.rediscoverButton.click()
+    assert states.rediscoverButton.text() == "Scanning IO..."
+    assert not states.rediscoverButton.isEnabled()
 
 
 def test_missing_file_starts_nothing(qtbot, fake_ads, tmp_path):
@@ -95,7 +98,7 @@ def test_missing_file_starts_nothing(qtbot, fake_ads, tmp_path):
     assert not states.runner.running and states.monitors == {}
     assert not (tmp_path / "out").exists()
     text = states.terminalTree.topLevelItem(0).text(0)
-    assert text.startswith("No discovery file") and "Press Rediscover" in text
+    assert text.startswith("No discovery file") and "Press Scan IO" in text
     assert "pcdswidgets.common.ethercat.discover" in text  # the command-line alternative
 
 
@@ -115,6 +118,8 @@ def test_rediscover_creates_the_file(qtbot, fake_ads, tmp_path):
     assert states.terminalTree.topLevelItem(0).text(0).startswith(f"Creating {created}")
     wait_until(lambda: len(states.monitors) == 2, timeout=30)
     assert created.is_file() and states.meta["_path"] == str(created)
+    assert states.rediscoverButton.text() == "Scan IO"
+    assert states.rediscoverButton.isEnabled()
     assert not (tmp_path / "cache").exists()  # written where asked, not to the cache
     states.teardown()
 
@@ -146,6 +151,7 @@ def test_failed_discovery_is_reported(qtbot, fake_ads, tmp_path, monkeypatch):
     assert len(dialogs) == 1 and "route to plc-test missing" in dialogs[0][2]
     assert states.terminalTree.topLevelItem(0).text(0).startswith("No discovery file")  # explanation restored
     assert states.rediscoverButton.isEnabled()  # the user can retry
+    assert states.rediscoverButton.text() == "Scan IO"
     states.reload()
     assert not states.runner.running  # never retried on its own
 

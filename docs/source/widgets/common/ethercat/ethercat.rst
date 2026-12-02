@@ -26,7 +26,7 @@ Overview
 
       pcdswidgets-show ethercat_terminal_states --PLC plc-sds-raptor --PREFIX PLC:ICL:IOC:
 
-  Macros: ``PLC`` and ``PREFIX`` (required), ``DISCOVERY`` (discovery file),
+  Macros: ``PLC`` and ``PREFIX`` (required), ``DISCOVERY`` (Scan IO results JSON),
   ``CONFIRM`` (``0`` = no confirmation before state requests).
 
 Designer properties:
@@ -88,26 +88,34 @@ no write access for every PV, so write access is ignored when showing EDITABLE /
 LOCKED, and requests are disabled.
 
 
-Discovery: the terminal list
-----------------------------
+Scan IO: the terminal list
+--------------------------
 
-The tree needs the PLC's terminals and how they are wired. This comes from a
-discovery file, written by a read-only wrapper around ``ads-actions``. Discovery only
-runs when the user asks: the **Rediscover** button of the tree widget, or the command
-line::
+**Scan IO** reads the PLC's terminal list and how the terminals are wired, then saves
+those results in a JSON file used to build the tree. It uses a read-only wrapper
+around ``ads-actions``.
+
+A scan runs only when the user presses **Scan IO** or runs the command below. Opening
+the screen, a missing results file, or an IOC disconnection does not start a scan,
+and a failed scan is not retried automatically.
+
+The command-line module is still named ``discover``::
 
     ctrlenv-pathmunge ads-actions
     python -m pcdswidgets.common.ethercat.discover plc-sds-raptor
     python -m pcdswidgets.common.ethercat.discover plc-sds-raptor -o /some/dir/
 
 - It runs ``ads read-ecat-topology`` only, and refuses any other ``ads`` command.
-- Default file: ``~/.cache/ecat-states/<plc>.json`` (``$XDG_CACHE_HOME`` is honoured).
+- Default Scan IO results file: ``~/.cache/ecat-states/<plc>.json``
+  (``$XDG_CACHE_HOME`` is honoured).
   ``discoveryFile`` / ``-o`` may name a file or a directory (then ``<dir>/<plc>.json``);
-  missing directories are created. If that location is not writable, Rediscover
+  missing directories are created. If that location is not writable, Scan IO
   writes to the user cache instead.
 - Other options: ``--ethercat-master-ams-net-id`` (default: resolved by ads-actions)
   and ``--timeout`` (seconds, default 300).
 - ads-actions is found through ``$ADS_ACTIONS_BIN`` first, then ``ads`` on ``PATH``,
   then the released install location.
 
-Without a discovery file the tree explains how to create one.
+The existing ``discoveryFile`` property and ``DISCOVERY`` screen macro select the
+Scan IO results file; their names have not changed. Without a results file, the
+tree explains how to create one with **Scan IO**.

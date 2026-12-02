@@ -3,10 +3,10 @@
 READ-ONLY. This wraps exactly one read-only ads-actions command and refuses to
 run anything else:
 
-    ads read-ecat-topology <plc> --format json --port-end 65535
+    ads read-ecat-topology <plc> --format json
 
-which returns every configured terminal (port, name, type) and its port A-D
-neighbours (the tree). The result is reformatted into
+which returns configured terminals (port, name, type) within the ads-actions
+default port range and their port A-D neighbours (the tree). The result is reformatted into
 the discovery JSON read by :class:`EthercatTerminalStatesStretch` and written to
 the user cache (``~/.cache/ecat-states/<plc>.json``) unless ``-o`` is given.
 
@@ -36,10 +36,6 @@ SCHEMA_VERSION = 1
 
 # The only ads-actions sub-command that may ever be executed (passive ADS reads).
 READ_ONLY_SUBCOMMANDS = frozenset({"read-ecat-topology"})
-
-# The released CLI defaults to --port-end 1199, which would silently drop terminals
-# with higher ports (large PLCs, fixed addresses). Always scan the full ADS range.
-PORT_END = 65535
 
 # Fallback location of the released ads-actions CLI (what ctrlenv-pathmunge adds to PATH).
 RELEASED_ADS = "/reg/g/pcds/pyps/apps/ads-actions/latest-released/bin/rhel9-x86_64/ads"
@@ -110,7 +106,7 @@ def discover(plc: str, master_ams_net_id: str | None, timeout: float) -> dict:
     if ads is None:
         raise RuntimeError("ads-actions not found; run `ctrlenv-pathmunge ads-actions` first")
     extra = ["--ethercat-master-ams-net-id", master_ams_net_id] if master_ams_net_id else []
-    args = [plc, *extra, "--format", "json", "--port-end", str(PORT_END)]
+    args = [plc, *extra, "--format", "json"]
 
     topo = parse_topology(run_ads(ads, "read-ecat-topology", args, timeout))
     slaves = sorted(topo.get("slaves", []), key=lambda s: int(s["port"]))
