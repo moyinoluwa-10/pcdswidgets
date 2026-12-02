@@ -114,10 +114,12 @@ def test_rediscover_creates_the_file(qtbot, fake_ads, tmp_path):
     created = tmp_path / "a" / "b" / "snap.json"  # missing parent directories too
     states = make(qtbot, str(created))
     assert not created.exists()
+    assert states.lastScanLabel.text() == "Last scanned: not available"
     press_rediscover(states)
     assert states.terminalTree.topLevelItem(0).text(0).startswith(f"Creating {created}")
     wait_until(lambda: len(states.monitors) == 2, timeout=30)
     assert created.is_file() and states.meta["_path"] == str(created)
+    assert states.lastScanLabel.text() == "Last scanned: " + states.meta["generated"].replace("T", " ")
     assert states.rediscoverButton.text() == "Scan IO"
     assert states.rediscoverButton.isEnabled()
     assert not (tmp_path / "cache").exists()  # written where asked, not to the cache
@@ -173,11 +175,13 @@ def test_failed_discovery_is_reported(qtbot, fake_ads, tmp_path, scan_failure_di
         target.write_text(DISCOVERY.read_text())
     states = make(qtbot, str(target))
     previous_monitors = dict(states.monitors)
+    previous_timestamp = states.lastScanLabel.text()
     press_rediscover(states)
     wait_until(lambda: not states.runner.running, timeout=30)
     assert len(scan_failure_dialogs) == 1
     assert "route to plc-test missing" in scan_failure_dialogs[0]["details"]
     assert states.monitors == previous_monitors  # preserve any previously loaded terminal list
+    assert states.lastScanLabel.text() == previous_timestamp  # a failed scan must not advance the timestamp
     if not with_cached_results:
         assert states.terminalTree.topLevelItem(0).text(0).startswith("No discovery file")
     assert states.rediscoverButton.isEnabled()  # the user can retry

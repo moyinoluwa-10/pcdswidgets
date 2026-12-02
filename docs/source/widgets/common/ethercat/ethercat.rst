@@ -95,9 +95,23 @@ Scan IO: the terminal list
 those results in a JSON file used to build the tree. It uses a read-only wrapper
 around ``ads-actions``.
 
+A **Last scanned** timestamp is always displayed at the bottom-right of the screen
+in a smaller font, below the terminal detail panel. It shows
+the scan time recorded in the loaded JSON file, including its timezone offset when
+available, rather than the time the screen was opened or the file was copied. If
+the recorded timestamp is missing or invalid, the label shows **File updated** with
+the file modification time instead. Without readable scan results, it shows
+**Last scanned: not available**. A failed scan does not advance the timestamp for
+previously loaded results.
+
 A scan runs only when the user presses **Scan IO** or runs the command below. Opening
 the screen, a missing results file, or an IOC disconnection does not start a scan,
 and a failed scan is not retried automatically.
+
+The **Help** button beside **Scan IO** opens a non-modal window explaining how to
+keep the saved topology up to date. Rerun **Scan IO** after PLC updates, or schedule
+periodic reminders to scan. Automatic refresh with IOC updates is a planned
+improvement, not current behavior. Opening Help does not start a scan.
 
 The command-line module is still named ``discover``::
 

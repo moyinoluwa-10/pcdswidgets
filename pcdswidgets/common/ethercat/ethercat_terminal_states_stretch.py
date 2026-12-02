@@ -94,6 +94,7 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         self._prefix = ""
         self._discovery_file = ""
         self._confirm = True
+        self._help_dialog: QtWidgets.QMessageBox | None = None
 
         self.monitors: dict[int, TerminalMonitor] = {}
         self.terminal_items: dict[int, QtWidgets.QTreeWidgetItem] = {}
@@ -183,6 +184,8 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         self.expandButton.clicked.connect(tree.expandAll)
         self.collapseButton.clicked.connect(lambda: tree.collapseAll())
         self.rediscoverButton.clicked.connect(self.rediscover)
+        self.helpButton.setIcon(self.style().standardIcon(QtWidgets.QStyle.SP_DialogHelpButton))
+        self.helpButton.clicked.connect(self._show_help)
         self._make_icons()
         self._update_column_widths()
 
@@ -221,6 +224,37 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         )
         tree.setColumnWidth(COL_ACCESS, tree.iconSize().width() + 22)
 
+    # ------------------------------------------------------------------- help
+    @QtCore.Slot()
+    def _show_help(self):
+        """Show reusable, non-modal guidance; never starts a scan or changes the IOC."""
+        if self._help_dialog is None:
+            dialog = QtWidgets.QMessageBox(self)
+            dialog.setWindowTitle("Scan IO help")
+            dialog.setIcon(QtWidgets.QMessageBox.Information)
+            dialog.setTextFormat(Qt.RichText)
+            dialog.setText("<b>Keep the scanned IO topology up to date</b>")
+            dialog.setInformativeText(
+                "<p>The scanned IO is a saved snapshot of the PLC topology. "
+                "If the PLC is updated without rerunning <b>Scan IO</b> for this GUI, "
+                "the displayed topology can become out of date.</p>"
+                "<p><b>Recommended practice</b></p>"
+                "<ul>"
+                "<li>Make rerunning <b>Scan IO</b> for this GUI part of your PLC update procedure.</li>"
+                "<li>Consider scheduling periodic reminders to rerun <b>Scan IO</b> "
+                "to keep the topology up to date.</li>"
+                "</ul>"
+                "<p><b>Planned improvement:</b> We plan to refresh the topology automatically "
+                "with IOC updates. For now, scans must be started manually.</p>"
+            )
+            dialog.setTextInteractionFlags(Qt.TextSelectableByMouse | Qt.TextSelectableByKeyboard)
+            dialog.setStandardButtons(QtWidgets.QMessageBox.Close)
+            dialog.setWindowModality(Qt.NonModal)
+            self._help_dialog = dialog
+        self._help_dialog.show()
+        self._help_dialog.raise_()
+        self._help_dialog.activateWindow()
+
     # -------------------------------------------------------------- discovery
     def _title(self) -> str:
         return f"EtherCAT Terminal States - {self._plc or 'set the plc property'}"
@@ -238,10 +272,32 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         """The discovery target, or the user cache if the target location is not writable."""
         return discover.writable_output(self.discovery_target(), self._plc or "unknown")
 
+    def _update_scan_timestamp(self, path: Path | None = None):
+        """Show the saved scan time, or explicitly fall back to the file modification time."""
+        self.lastScanLabel.setText("Last scanned: not available")
+        self.lastScanLabel.setToolTip("No Scan IO results loaded.")
+        if path is None:
+            return
+        try:
+            timestamp = datetime.fromisoformat(self.meta.get("generated", ""))
+            caption = "Last scanned"
+            source = "Scan time recorded in the loaded results file."
+        except (TypeError, ValueError):
+            try:
+                timestamp = datetime.fromtimestamp(path.stat().st_mtime).astimezone()
+            except (OSError, OverflowError, ValueError):
+                self.lastScanLabel.setToolTip(f"Scan timestamp and file modification time unavailable.\n{path}")
+                return
+            caption = "File updated"
+            source = "Scan timestamp missing or invalid; showing the file modification time instead."
+        self.lastScanLabel.setText(f"{caption}: {timestamp.isoformat(sep=' ', timespec='seconds')}")
+        self.lastScanLabel.setToolTip(f"{source}\n{path}")
+
     def reload(self):
         """(Re)load the discovery file and (re)connect every terminal. Never runs a discovery itself."""
         self._reload_timer.stop()
         self.DeviceName.setText(self._title())
+        self._update_scan_timestamp()
         ads = discover.find_ads()
         self.rediscoverButton.setEnabled(bool(self._plc) and ads is not None and not self.runner.running)
         if ads is None:
@@ -264,6 +320,7 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
             return
         self.meta["_path"] = str(newest)
         self._build(terminals)
+        self._update_scan_timestamp(newest)
 
     def _explain_missing(self, target: Path, ads: str | None):
         """No discovery file yet: say how to create one. Discovery only ever runs when the user asks."""

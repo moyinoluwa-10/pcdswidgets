@@ -112,6 +112,14 @@
           <property name="text"><string>Scan IO</string></property>
          </widget>
         </item>
+        <item>
+         <widget class="QPushButton" name="helpButton">
+          <property name="font"><font><family>Sans Serif</family><pointsize>11</pointsize></font></property>
+          <property name="toolTip"><string>Help on keeping the scanned IO topology up to date</string></property>
+          <property name="accessibleName"><string>Scan IO help</string></property>
+          <property name="text"><string>Help</string></property>
+         </widget>
+        </item>
        </layout>
       </item>
       <item>
@@ -168,6 +176,17 @@
           </widget>
          </item>
         </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lastScanLabel">
+        <property name="font"><font><family>Sans Serif</family><pointsize>10</pointsize></font></property>
+        <property name="text"><string>Last scanned: not available</string></property>
+        <property name="textFormat"><enum>Qt::PlainText</enum></property>
+        <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+        <property name="wordWrap"><bool>true</bool></property>
+        <property name="textInteractionFlags"><set>Qt::TextSelectableByMouse</set></property>
+        <property name="accessibleName"><string>Last Scan IO timestamp</string></property>
        </widget>
       </item>
      </layout>

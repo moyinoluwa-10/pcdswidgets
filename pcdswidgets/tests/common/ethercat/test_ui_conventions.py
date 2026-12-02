@@ -1,7 +1,7 @@
 """
 Static checks of the ethercat .ui files and widget classes against the pcdswidgets
 conventions (builder rules, naming, sizes) and the ECS GUI guide (no inline styles,
-Sans Serif 11/12, frames, no horizontal scroll bar).
+Sans Serif 11/12 with a 10-point scan timestamp, frames, no horizontal scroll bar).
 """
 
 import re
@@ -54,13 +54,13 @@ def test_root_is_macro_free_qwidget_form(ui_path):
 
 
 @pytest.mark.parametrize("ui_path", UI_FILES, ids=lambda p: p.name)
-def test_fonts_are_sans_serif_11_or_12(ui_path):
+def test_fonts_are_sans_serif_at_expected_sizes(ui_path):
     bad = []
     for w in widgets(ui_path):
         font = prop(w, "font")
-        if font is not None and (font.findtext("font/family"), font.findtext("font/pointsize")) not in (
-            ("Sans Serif", "11"),
-            ("Sans Serif", "12"),
+        sizes = ("10",) if w.get("name") == "lastScanLabel" else ("11", "12")
+        if font is not None and (
+            font.findtext("font/family") != "Sans Serif" or font.findtext("font/pointsize") not in sizes
         ):
             bad.append(w.get("name"))
     assert bad == []

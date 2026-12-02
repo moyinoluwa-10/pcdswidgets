@@ -31,6 +31,8 @@ class EthercatTerminalStatesStretchBase(DesignerWidget):
     detailPlaceholder: "QtWidgets.QLabel"
     expandButton: "QtWidgets.QPushButton"
     filterEdit: "QtWidgets.QLineEdit"
+    helpButton: "QtWidgets.QPushButton"
+    lastScanLabel: "QtWidgets.QLabel"
     rediscoverButton: "QtWidgets.QPushButton"
     screenFrame: "QtWidgets.QFrame"
     showCaption: "QtWidgets.QLabel"
