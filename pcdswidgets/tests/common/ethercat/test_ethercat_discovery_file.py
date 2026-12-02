@@ -15,7 +15,7 @@ from pcdswidgets.common.ethercat import discover
 from pcdswidgets.common.ethercat import ethercat_terminal_states_stretch as stretch_module
 from pcdswidgets.common.ethercat.ethercat_terminal_states_stretch import EthercatTerminalStatesStretch
 
-from .conftest import PREFIX, wait_until
+from .conftest import DISCOVERY, PREFIX, wait_until
 
 TOPOLOGY = {
     "slaves": [
@@ -141,19 +141,70 @@ def test_unwritable_location_falls_back_to_cache(qtbot, fake_ads, tmp_path):
         locked.chmod(stat.S_IRWXU)
 
 
-def test_failed_discovery_is_reported(qtbot, fake_ads, tmp_path, monkeypatch):
-    fake_ads.write_text("#!/bin/sh\necho 'route to plc-test missing' >&2\nexit 3\n")
+@pytest.fixture
+def scan_failure_dialogs(monkeypatch):
+    """Inspect real message boxes without blocking on their modal event loop."""
     dialogs = []
-    monkeypatch.setattr(stretch_module.QtWidgets.QMessageBox, "warning", lambda *a: dialogs.append(a))
-    states = make(qtbot, str(tmp_path / "out"))
+
+    def capture(dialog):
+        dialogs.append(
+            {
+                "title": dialog.windowTitle(),
+                "icon": dialog.icon(),
+                "format": dialog.textFormat(),
+                "text": dialog.text(),
+                "help": dialog.informativeText(),
+                "details": dialog.detailedText(),
+                "interaction": dialog.textInteractionFlags(),
+                "buttons": dialog.standardButtons(),
+            }
+        )
+        return stretch_module.QtWidgets.QMessageBox.Ok
+
+    monkeypatch.setattr(stretch_module.QtWidgets.QMessageBox, "exec_", capture)
+    return dialogs
+
+
+@pytest.mark.parametrize("with_cached_results", [False, True])
+def test_failed_discovery_is_reported(qtbot, fake_ads, tmp_path, scan_failure_dialogs, with_cached_results):
+    fake_ads.write_text("#!/bin/sh\necho 'route to plc-test missing' >&2\nexit 3\n")
+    target = tmp_path / "scan.json"
+    if with_cached_results:
+        target.write_text(DISCOVERY.read_text())
+    states = make(qtbot, str(target))
+    previous_monitors = dict(states.monitors)
     press_rediscover(states)
     wait_until(lambda: not states.runner.running, timeout=30)
-    assert len(dialogs) == 1 and "route to plc-test missing" in dialogs[0][2]
-    assert states.terminalTree.topLevelItem(0).text(0).startswith("No discovery file")  # explanation restored
+    assert len(scan_failure_dialogs) == 1
+    assert "route to plc-test missing" in scan_failure_dialogs[0]["details"]
+    assert states.monitors == previous_monitors  # preserve any previously loaded terminal list
+    if not with_cached_results:
+        assert states.terminalTree.topLevelItem(0).text(0).startswith("No discovery file")
     assert states.rediscoverButton.isEnabled()  # the user can retry
     assert states.rediscoverButton.text() == "Scan IO"
     states.reload()
     assert not states.runner.running  # never retried on its own
+    states.teardown()
+
+
+def test_scan_failure_dialog_formatting(qtbot, fake_ads, tmp_path, scan_failure_dialogs):
+    states = make(qtbot, str(tmp_path / "scan.json"))
+    states.setProperty("plc", "plc-<test>&host")
+    detail = "route <missing> & unavailable\nCommand failed (rc=3)."
+    states._on_discovery_failed(detail)
+    assert len(scan_failure_dialogs) == 1
+    dialog = scan_failure_dialogs[0]
+    assert dialog["title"] == "Scan IO failed"
+    assert dialog["icon"] == stretch_module.QtWidgets.QMessageBox.Warning
+    assert dialog["format"] == stretch_module.Qt.RichText
+    assert stretch_module.FAULT_RED.name() in dialog["text"]
+    assert "<b>plc-&lt;test&gt;&amp;host</b>" in dialog["text"]
+    assert dialog["help"].count("<li>") == 3
+    for text in ("PLC is online", "ADS route", "ads-actions", "Show Details", "TwinCAT SME"):
+        assert text in dialog["help"]
+    assert dialog["details"] == detail  # command output is not interpreted as rich text
+    assert dialog["interaction"] & stretch_module.Qt.TextSelectableByMouse
+    assert dialog["buttons"] == stretch_module.QtWidgets.QMessageBox.Ok
 
 
 def test_writable_output(tmp_path):

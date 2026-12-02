@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import functools
 from datetime import datetime
+from html import escape
 from pathlib import Path
 
 from qtpy import QtCore, QtGui, QtWidgets
@@ -304,9 +305,31 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         self._discovery_ended()
         if not self.monitors:  # still nothing loaded: restore the explanation in the tree
             self.reload()
-        QtWidgets.QMessageBox.warning(
-            self, "Discovery failed", f"Read-only discovery of {self._plc} failed:\n\n{detail}"
+        dialog = QtWidgets.QMessageBox(self)
+        dialog.setWindowTitle("Scan IO failed")
+        dialog.setIcon(QtWidgets.QMessageBox.Warning)
+        dialog.setTextFormat(Qt.RichText)
+        dialog.setText(
+            f'<b style="color: {FAULT_RED.name()};">Scan IO failed</b><br>'
+            f"Could not read the EtherCAT topology from <b>{escape(self._plc)}</b>."
         )
+        dialog.setInformativeText(
+            "<p><b>Check the following:</b></p>"
+            "<ul>"
+            "<li>The PLC is online and reachable on the network.</li>"
+            "<li>An ADS route exists between this computer and the target PLC.</li>"
+            "<li>The installed <b>ads-actions</b> version is compatible with this screen, "
+            "especially if it was recently updated.</li>"
+            "</ul>"
+            "<p>Open <b>Show Details</b> for the command error. "
+            "If you need assistance, contact a <b>TwinCAT SME</b>.</p>"
+        )
+        # Keep command output literal and copyable, even if it contains HTML-like text.
+        dialog.setDetailedText(detail)
+        dialog.setTextInteractionFlags(Qt.TextSelectableByMouse | Qt.TextSelectableByKeyboard)
+        dialog.setStandardButtons(QtWidgets.QMessageBox.Ok)
+        dialog.exec_()
+        dialog.deleteLater()
 
     def _show_message(self, text: str):
         self.teardown()
