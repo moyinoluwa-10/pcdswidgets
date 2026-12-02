@@ -301,9 +301,7 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         ads = discover.find_ads()
         self.rediscoverButton.setEnabled(bool(self._plc) and ads is not None and not self.runner.running)
         if ads is None:
-            self.rediscoverButton.setToolTip(
-                "ads-actions not found: run `ctrlenv-pathmunge ads-actions` before launching"
-            )
+            self.rediscoverButton.setToolTip(discover.ads_unavailable_message())
         if not self._plc and not self._discovery_file:
             self._show_message("Set the plc and prefix properties (and optionally discoveryFile).")
             return
@@ -321,6 +319,8 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         self.meta["_path"] = str(newest)
         self._build(terminals)
         self._update_scan_timestamp(newest)
+        if ads is None:  # _build sets the normal scan tooltip; keep the unavailable reason visible.
+            self.rediscoverButton.setToolTip(discover.ads_unavailable_message())
 
     def _explain_missing(self, target: Path, ads: str | None):
         """No discovery file yet: say how to create one. Discovery only ever runs when the user asks."""
@@ -333,8 +333,7 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
             self._show_message(f"No discovery file at {target}. Set the plc property to discover the terminals.")
         elif ads is None:
             self._show_message(
-                f"No discovery file at {target}. Load ads-actions (ctrlenv-pathmunge ads-actions) "
-                f"and press Scan IO, or run: {cli}"
+                f"No discovery file at {target}. {discover.ads_unavailable_message()} Then press Scan IO, or run: {cli}"
             )
         else:
             self._show_message(f"No discovery file at {target}. Press Scan IO to create {where}, or run: {cli}")

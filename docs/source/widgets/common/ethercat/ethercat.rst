@@ -115,7 +115,6 @@ improvement, not current behavior. Opening Help does not start a scan.
 
 The command-line module is still named ``discover``::
 
-    ctrlenv-pathmunge ads-actions
     python -m pcdswidgets.common.ethercat.discover plc-sds-raptor
     python -m pcdswidgets.common.ethercat.discover plc-sds-raptor -o /some/dir/
 
@@ -127,8 +126,18 @@ The command-line module is still named ``discover``::
   writes to the user cache instead.
 - Other options: ``--ethercat-master-ams-net-id`` (default: resolved by ads-actions)
   and ``--timeout`` (seconds, default 300).
-- ads-actions is found through ``$ADS_ACTIONS_BIN`` first, then ``ads`` on ``PATH``,
-  then the released install location.
+- Scan IO uses the pinned **ads-actions v1.0.2** installation::
+
+      /reg/g/pcds/pyps/apps/ads-actions/v1.0.2/bin/rhel9-x86_64/ads
+
+  It does not search ``PATH`` or follow ``latest-released``. If the pinned executable
+  is unavailable, Scan IO is disabled and the command-line wrapper reports an error;
+  it does not silently select a different release. No PATH setup is required.
+- ``$ADS_ACTIONS_BIN`` is an explicit override for testing, development, or an
+  alternative installation. It must name an executable file. An invalid override
+  reports an error instead of falling back; unset it to restore the pinned default.
+  The pin refers to the ``v1.0.2`` release directory; that installation's Python
+  package metadata currently still reports ``1.0.1``.
 
 The existing ``discoveryFile`` property and ``DISCOVERY`` screen macro select the
 Scan IO results file; their names have not changed. Without a results file, the

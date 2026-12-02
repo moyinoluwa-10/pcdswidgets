@@ -10,7 +10,8 @@ default port range and their port A-D neighbours (the tree). The result is refor
 the discovery JSON read by :class:`EthercatTerminalStatesStretch` and written to
 the user cache (``~/.cache/ecat-states/<plc>.json``) unless ``-o`` is given.
 
-Load ads-actions first:   ctrlenv-pathmunge ads-actions
+Uses the pinned ads-actions v1.0.2 installation, without searching PATH or
+latest-released. ADS_ACTIONS_BIN is an explicit override for testing or development.
 
 Examples
 --------
@@ -25,7 +26,6 @@ import argparse
 import datetime as dt
 import json
 import os
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -37,8 +37,9 @@ SCHEMA_VERSION = 1
 # The only ads-actions sub-command that may ever be executed (passive ADS reads).
 READ_ONLY_SUBCOMMANDS = frozenset({"read-ecat-topology"})
 
-# Fallback location of the released ads-actions CLI (what ctrlenv-pathmunge adds to PATH).
-RELEASED_ADS = "/reg/g/pcds/pyps/apps/ads-actions/latest-released/bin/rhel9-x86_64/ads"
+# Pin the external CLI to a release directory, not the moving latest-released symlink.
+ADS_ACTIONS_VERSION = "v1.0.2"
+PINNED_ADS = f"/reg/g/pcds/pyps/apps/ads-actions/{ADS_ACTIONS_VERSION}/bin/rhel9-x86_64/ads"
 
 
 def resolve_output(path: str | Path | None, plc: str) -> Path:
@@ -74,11 +75,25 @@ def writable_output(target: Path, plc: str) -> Path:
 
 
 def find_ads() -> str | None:
-    """Locate the ads-actions CLI: $ADS_ACTIONS_BIN, then ``ads`` on PATH, then the released install."""
-    for candidate in (os.environ.get("ADS_ACTIONS_BIN"), shutil.which("ads"), RELEASED_ADS):
-        if candidate and os.access(candidate, os.X_OK):
-            return candidate
-    return None
+    """Use the pinned CLI unless ADS_ACTIONS_BIN explicitly overrides it; never search PATH."""
+    candidate = Path(os.environ.get("ADS_ACTIONS_BIN") or PINNED_ADS).expanduser().absolute()
+    return str(candidate) if candidate.is_file() and os.access(candidate, os.X_OK) else None
+
+
+def ads_unavailable_message() -> str:
+    """Explain which executable is unavailable without suggesting an unpinned PATH fallback."""
+    override = os.environ.get("ADS_ACTIONS_BIN")
+    if override:
+        return (
+            f"ADS_ACTIONS_BIN is missing or not an executable file: {override}. "
+            f"Unset ADS_ACTIONS_BIN to use pinned ads-actions {ADS_ACTIONS_VERSION}, "
+            "or set it to a valid executable path."
+        )
+    return (
+        f"Pinned ads-actions {ADS_ACTIONS_VERSION} is missing or not executable: {PINNED_ADS}. "
+        "Check that this installation is available. "
+        "ADS_ACTIONS_BIN can explicitly select an alternative executable for testing or development."
+    )
 
 
 def run_ads(ads: str, subcommand: str, args: list[str], timeout: float) -> str:
@@ -104,7 +119,7 @@ def parse_topology(text: str) -> dict:
 def discover(plc: str, master_ams_net_id: str | None, timeout: float) -> dict:
     ads = find_ads()
     if ads is None:
-        raise RuntimeError("ads-actions not found; run `ctrlenv-pathmunge ads-actions` first")
+        raise RuntimeError(ads_unavailable_message())
     extra = ["--ethercat-master-ams-net-id", master_ams_net_id] if master_ams_net_id else []
     args = [plc, *extra, "--format", "json"]
 
