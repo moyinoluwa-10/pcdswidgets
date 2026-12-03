@@ -1,26 +1,14 @@
-"""
-Fixtures for the EtherCAT terminal-state widgets (``pcdswidgets.common.ethercat``).
+"""Offline EtherCAT fixtures: recorded topology/status data and tracked channel lifetimes.
 
-Every test is OFFLINE. :class:`OfflineChannels` replaces ``PyDMChannel.connect`` /
-``disconnect`` for this test package: no data plugin, no Channel Access, no network.
-It only records which channels are open, so lifecycle tests can check that widgets
-release them. A channel that never hears anything is "not connected", exactly like an
-unreachable IOC. :data:`PREFIX` is therefore just a string.
-
-Values are delivered by the tests themselves: :func:`feed` calls each
-:class:`TerminalMonitor`'s channel slots (the entry points Channel Access uses) with
-the states recorded on the live PLC (``data/plc-sds-raptor.states.json``) plus
-:data:`OVERRIDES` (editable terminals, non-OP states, an ERROR flag, a link fault).
-The tree comes from ``data/plc-sds-raptor.json``, a real read-only discovery file.
-The panel's PyDM widgets are fed the same way (:func:`feed_panel`), and State_SP
-writes are recorded, never sent (:func:`record_writes`).
+Channel connects/disconnects are replaced for this package, and real ADS execution
+is blocked. Tests deliver values directly and record requested writes without
+sending anything to an IOC or PLC.
 """
 
 from __future__ import annotations
 
 import json
 import os
-import time
 from pathlib import Path
 
 import pytest
@@ -33,7 +21,6 @@ from pcdswidgets.common.ethercat.constants import LINK_ENUM, STATE_ENUM
 from pcdswidgets.common.ethercat.ethercat_terminal_states_stretch import ROLE_PORT, EthercatTerminalStatesStretch
 from pcdswidgets.common.ethercat.model import LINK_FLAG_BITS, STATE_FLAG_BITS
 from pcdswidgets.common.ethercat.monitor import TerminalMonitor
-from pcdswidgets.common.ethercat.style import PALETTE
 
 DATA = Path(__file__).parent / "data"
 PLC = "plc-sds-raptor"
@@ -42,7 +29,6 @@ RECORDED_STATES = DATA / f"{PLC}.states.json"  # state / link / flags seen on th
 TERMINALS = 85
 EDITABLE_PORTS = list(range(1014, 1022))
 PREFIX = "TEST:IOC:"  # any string: nothing is ever connected
-GREY, RED, BLUE = PALETTE["muted"], PALETTE["fault"], PALETTE["editable"]
 
 
 # ------------------------------------------------------------------- offline
@@ -141,24 +127,6 @@ def feed(monitor: TerminalMonitor, values: dict, write_access: bool = True):
     monitor._on_write_access(write_access)
 
 
-def feed_panel(widget):
-    """
-    Give the panel's PyDM widgets (State_RBV label, State_SP combo) the monitor's values,
-    or the "not connected" report a plugin sends for an unreachable IOC if it has none.
-    """
-    monitor = widget.monitor
-    pydm_widgets = ((widget.PyDMLabel_rbv, "state"), (widget.PyDMEnumComboBox_state, "sp"))
-    if monitor is None or monitor.state_text is None:
-        for pydm_widget, _key in pydm_widgets:
-            pydm_widget.connection_changed(False)
-        return
-    for pydm_widget, key in pydm_widgets:
-        pydm_widget.connection_changed(True)
-        pydm_widget.enum_strings_changed(STATE_ENUM)
-        pydm_widget.value_changed(monitor.values[key])
-    widget.PyDMEnumComboBox_state.write_access_changed(True)
-
-
 def record_writes(widget) -> list[int]:
     """
     Record a panel's State_SP writes (enum indexes): what the Request combo box emits
@@ -188,37 +156,8 @@ def ports_below(item) -> list[int]:
     return ports
 
 
-def marker_color(item, tree) -> tuple[str, int]:
-    """Centre pixel of a row's status marker: (colour name, alpha)."""
-    image = item.icon(0).pixmap(tree.iconSize()).toImage()
-    color = image.pixelColor(image.width() // 2, image.height() // 2)
-    return color.name(), color.alpha()
-
-
-def text_color(widget) -> str:
-    from qtpy import QtGui
-
-    return widget.palette().color(QtGui.QPalette.WindowText).name()
-
-
 def visible_ports(states: EthercatTerminalStatesStretch) -> list[int]:
     return sorted(p for p, it in states.terminal_items.items() if not it.isHidden())
-
-
-def wait(seconds: float):
-    """Run the Qt event loop for a while (channel callbacks, timers)."""
-    end = time.monotonic() + seconds
-    while time.monotonic() < end:
-        QtCore.QCoreApplication.processEvents(QtCore.QEventLoop.AllEvents, 50)
-        time.sleep(0.01)
-
-
-def wait_until(condition, timeout: float = 10.0):
-    end = time.monotonic() + timeout
-    while not condition():
-        if time.monotonic() > end:
-            raise TimeoutError(f"condition not met within {timeout} s")
-        wait(0.05)
 
 
 # ------------------------------------------------------------------ widgets
@@ -249,11 +188,15 @@ def make_states(qtbot: QtBot | None = None, fed: bool = True, **props):
 
 
 def select(states: EthercatTerminalStatesStretch, port: int):
-    """Select a terminal as a user would; return the panel, its PyDM widgets fed (see feed_panel)."""
+    """Select a terminal and feed its panel widgets from the existing offline monitor."""
     assert states.select_terminal(port), port
     widget = states.terminalWidget
     assert widget.isVisible() and widget.get_macro("PORT") == str(port)
-    feed_panel(widget)
+    for child, key in ((widget.PyDMLabel_rbv, "state"), (widget.PyDMEnumComboBox_state, "sp")):
+        child.connection_changed(True)
+        child.enum_strings_changed(STATE_ENUM)
+        child.value_changed(widget.monitor.values[key])
+    widget.PyDMEnumComboBox_state.write_access_changed(True)
     return widget
 
 
@@ -265,6 +208,7 @@ def _no_real_ads(monkeypatch):
     """
     from pcdswidgets.common.ethercat import discover
 
+    monkeypatch.delenv("ADS_ACTIONS_BIN", raising=False)
     monkeypatch.setattr(discover, "find_ads", lambda: os.environ.get("ADS_ACTIONS_BIN") or None)
 
 
