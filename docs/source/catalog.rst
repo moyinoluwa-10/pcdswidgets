@@ -174,6 +174,12 @@ Tools: pcdswidgets/common/tools
    * - Widget
      - Function
      - Example
+   * - :any:`ExpandableByteIndicator`
+     - | Compact row of bit indicators for a bitmask PV.
+       | Click to open a popup listing each labeled bit.
+       | Extra single-bit PVs can be appended, and bits with blank
+       | labels are left out of the popup.
+     - .. image:: /_static/catalog/expandable_byte_indicator.png
    * - :any:`FeatureFinder`
      - Generic "scanner" application to optimize signal.
      - .. image:: /_static/catalog/feature_finder.png
@@ -185,6 +191,12 @@ Tools: pcdswidgets/common/tools
        | specific widgets and set a dir/file path for the save file.
        | NOTE: widget is invisible at runtime (border goes away).
      - .. image:: /_static/catalog/view_saver.png
+   * - :any:`ExpertScreenLauncher`
+     - | A button which handles launching the expert screens built
+       | into the common `:LAUNCH_GUI` or `:LAUNCH_EDM` PVs. This
+       | widget is subclassed from `PyDMShellCommand` and inherits
+       | all the same properties and methods.
+     - .. image:: /_static/catalog/expert_screen_launcher.png
 
 **Imaging**
 -----------
