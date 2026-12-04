@@ -64,6 +64,7 @@ WIDGET_PATHS = {
     "EpicsRoiFull": "pcdswidgets.imaging.common.epics_roi_full:EpicsRoiFull",
     "EthercatTerminalStateDoubleRow": "pcdswidgets.common.ethercat.ethercat_terminal_state_double_row:EthercatTerminalStateDoubleRow",
     "EthercatTerminalStatesStretch": "pcdswidgets.common.ethercat.ethercat_terminal_states_stretch:EthercatTerminalStatesStretch",
+    "ExpertScreenLauncher": "pcdswidgets.common.tools.expert_screen_launcher:ExpertScreenLauncher",
     "ExpandableByteIndicator": "pcdswidgets.common.tools.expandable_byte_indicator:ExpandableByteIndicator",
     "ExposureTimingControlFull": "pcdswidgets.imaging.common.exposure_timing_control_full:ExposureTimingControlFull",
     "FastShutter": "pcdswidgets.vacuum.valves:FastShutter",
