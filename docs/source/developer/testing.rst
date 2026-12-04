@@ -37,7 +37,6 @@ Core behavior includes:
 - record access gates, write permission, and read-only sessions;
 - confirmation, cancellation, and rechecking access before a state request;
 - explicit, read-only Scan IO execution, successful results, and failure recovery;
-- pinned executable selection and rejection of invalid executable paths;
 - shared channel subscriptions and cleanup when widgets are deleted;
 - screen macro configuration and updating the saved scan timestamp.
 
