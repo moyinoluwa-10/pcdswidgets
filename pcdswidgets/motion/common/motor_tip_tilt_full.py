@@ -1,4 +1,4 @@
-"""Module for MotorTipTiltFull"""
+"""Tip/tilt motion control for two motor record or SmarAct axes, in the "full" layout."""
 # Originally generated from jinja template ui_main_widget.j2
 # This file can be safely edited to change the runtime behavior of the widget.
 
