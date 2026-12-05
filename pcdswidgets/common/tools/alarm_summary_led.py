@@ -15,7 +15,7 @@ from qtpy.QtWidgets import QStyle, QStyleOption, QToolTip, QWidget
 
 from pcdswidgets.builder.designer_options import DesignerOptions
 from pcdswidgets.builder.designer_widget import DesignerWidget
-from pcdswidgets.icons.glyphs import DISCONNECTED, ERROR, OK, WARNING
+from pcdswidgets.icons.glyphs import DISCONNECTED, ERROR, INVALID, OK, WARNING
 
 logger = logging.getLogger(__name__)
 
@@ -30,12 +30,12 @@ class AlarmLevel(enum.IntEnum):
     DISCONNECTED = 4
 
 
-# There is no INVALID glyph yet, so it shares ERROR's; the tooltip tells them apart.
+# One glyph per level, each a different shape (ISA-101).
 _GLYPHS = {
     AlarmLevel.NO_ALARM: OK,
     AlarmLevel.MINOR: WARNING,
     AlarmLevel.MAJOR: ERROR,
-    AlarmLevel.INVALID: ERROR,
+    AlarmLevel.INVALID: INVALID,
     AlarmLevel.DISCONNECTED: DISCONNECTED,
 }
 
