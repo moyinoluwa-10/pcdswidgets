@@ -9,7 +9,7 @@ from pydm import config as pydm_config
 from pydm.utilities import is_qt_designer
 from pydm.widgets import PyDMSymbol
 from pydm.widgets.channel import PyDMChannel
-from qtpy.QtCore import Property, QEvent, QObject, QRectF, QSize, QSizeF, Signal
+from qtpy.QtCore import Property, QEvent, QRectF, QSize, QSizeF, Signal
 from qtpy.QtSvg import QSvgRenderer
 from qtpy.QtWidgets import QStyle, QStyleOption, QToolTip, QWidget
 
@@ -42,59 +42,6 @@ _GLYPHS = {
 _TOOLTIP_MAX_LINES = 12
 
 
-class _AlarmChannel(QObject):
-    """Connection and severity of one PV.
-
-    The PyDMChannel is given this object's bound methods rather than
-    ``functools.partial`` slots, so PyDM's signal teardown only ever sees
-    real slots.
-    """
-
-    changed = Signal()
-
-    def __init__(self, address: str, parent: QObject | None = None):
-        super().__init__(parent)
-        self.address = address
-        self.connected = False
-        self.severity = int(AlarmLevel.INVALID)
-        self.pydm_channel = PyDMChannel(
-            address=address,
-            connection_slot=self._on_connection,
-            severity_slot=self._on_severity,
-        )
-
-    @property
-    def level(self) -> AlarmLevel:
-        if not self.connected:
-            return AlarmLevel.DISCONNECTED
-        try:
-            return AlarmLevel(self.severity)
-        except ValueError:
-            return AlarmLevel.INVALID
-
-    def _on_connection(self, connected: bool) -> None:
-        self.connected = connected
-        self.changed.emit()
-
-    def _on_severity(self, severity: int) -> None:
-        self.severity = severity
-        self.changed.emit()
-
-
-def _disconnect_all(channels: list[PyDMChannel], destroying: bool = False) -> None:
-    for channel in channels:
-        channel.disconnect(destroying=destroying)
-    channels.clear()
-
-
-def _normalize_address(address: str) -> str:
-    """Strip whitespace and default to Channel Access when no protocol is given."""
-    address = str(address).strip()
-    if address and "://" not in address:
-        address = f"ca://{address}"
-    return address
-
-
 class AlarmSummaryLED(PyDMSymbol, DesignerWidget):
     """Glyph showing the worst alarm severity across ``alarmChannels``.
 
@@ -102,8 +49,8 @@ class AlarmSummaryLED(PyDMSymbol, DesignerWidget):
     disconnected glyph. Hovering lists every PV that is not ``NO_ALARM``,
     worst first.
 
-    ``alarmChannels`` takes full PV addresses (``ca://`` is assumed when no
-    protocol is given). Macros like ``${P}:TEMP`` work as usual in a .ui file.
+    ``alarmChannels`` takes PV addresses. Macros like ``${P}:TEMP``
+    work as usual in a .ui file.
     """
 
     # Designer Widget handlers
@@ -123,14 +70,13 @@ class AlarmSummaryLED(PyDMSymbol, DesignerWidget):
     def __init__(self, parent: QWidget | None = None, init_channel: str | None = None):
         self._macro_values = {}
         self._addresses: list[str] = []
-        self._alarm_channels: list[_AlarmChannel] = []
-        # Mutated in place so the destroyed hook below always sees the live list.
-        self._pydm_channels: list[PyDMChannel] = []
+        # Our own channels/PVs
+        self._alarm_channels: list[PyDMChannel] = []
+        self._alarm_connected: dict[str, bool] = {}
+        self._alarm_severity: dict[str, int] = {}
         self._level = AlarmLevel.DISCONNECTED
 
         super().__init__(parent, init_channel=init_channel)
-
-        self.destroyed.connect(partial(_disconnect_all, self._pydm_channels, True))
 
         self.setMinimumSize(QSize(10, 10))
         self.setMaximumSize(QSize(64, 64))
@@ -147,8 +93,8 @@ class AlarmSummaryLED(PyDMSymbol, DesignerWidget):
 
     def setAlarmChannels(self, addresses: list[str]) -> None:
         """PV addresses whose worst alarm severity is shown."""
-        # Normalized and de-duplicated, keeping the given order.
-        addresses = list(dict.fromkeys(a for a in map(_normalize_address, addresses) if a))
+        # Stripped and de-duplicated, keeping the given order.
+        addresses = list(dict.fromkeys(filter(None, (str(a).strip() for a in addresses))))
         if addresses == self._addresses:
             return
         self._addresses = addresses
@@ -159,7 +105,7 @@ class AlarmSummaryLED(PyDMSymbol, DesignerWidget):
     def readAlarmLevel(self) -> int:
         return int(self._level)
 
-    #: Current worst level, read-only (see ``AlarmLevel``).
+    # Current worst level, read-only.
     alarmLevel = Property(int, readAlarmLevel, notify=alarmLevelChanged, designable=False)
 
     @property
@@ -171,37 +117,48 @@ class AlarmSummaryLED(PyDMSymbol, DesignerWidget):
     # ------------------------------------------------------------------
     def _rebuild_channels(self) -> None:
         # Widget is alive here, so a full manual disconnect is correct.
-        _disconnect_all(self._pydm_channels)
-        for alarm_channel in self._alarm_channels:
-            alarm_channel.deleteLater()
-        self._alarm_channels = [_AlarmChannel(address, parent=self) for address in self._addresses]
+        for channel in self._alarm_channels:
+            channel.disconnect()
+            self._channels.remove(channel)
+        self._alarm_channels.clear()
+        self._alarm_connected = dict.fromkeys(self._addresses, False)
+        self._alarm_severity = dict.fromkeys(self._addresses, int(AlarmLevel.INVALID))
 
-        # Same rule PyDM applies to widget channels: Designer stays offline
-        # unless PYDM_DESIGNER_ONLINE is set.
+        # Designer stays offline unless PYDM_DESIGNER_ONLINE is set.
         if not is_qt_designer() or pydm_config.DESIGNER_ONLINE:
-            for alarm_channel in self._alarm_channels:
-                alarm_channel.changed.connect(self._update_level)
-                self._pydm_channels.append(alarm_channel.pydm_channel)
-                alarm_channel.pydm_channel.connect()
+            for address in self._addresses:
+                # PyDM disconnects partial slots itself on teardown, even when destroying.
+                channel = PyDMChannel(
+                    address=address,
+                    connection_slot=partial(self._alarm_connection_changed, address=address),
+                    severity_slot=partial(self._alarm_severity_changed, address=address),
+                )
+                self._alarm_channels.append(channel)
+                self._channels.append(channel)
+                channel.connect()
 
         self._update_level()
 
-    def channels(self) -> list[PyDMChannel] | None:
-        """Every tracked PV, so PyDM's tools (e.g. middle-click copy) see them."""
-        channels = list(super().channels() or [])
-        channels.extend(self._pydm_channels)
-        return channels or None
+    def _alarm_connection_changed(self, connected: bool, address: str) -> None:
+        self._alarm_connected[address] = connected
+        self._update_level()
+
+    def _alarm_severity_changed(self, severity: int, address: str) -> None:
+        self._alarm_severity[address] = severity
+        self._update_level()
 
     def alarm_for(self, address: str) -> AlarmLevel:
-        """The level of one tracked PV (DISCONNECTED if it isn't tracked)."""
-        address = _normalize_address(address)
-        for alarm_channel in self._alarm_channels:
-            if alarm_channel.address == address:
-                return alarm_channel.level
-        return AlarmLevel.DISCONNECTED
+        """The level of one tracked PV (DISCONNECTED if it isn't tracked or isn't connected)."""
+        address = address.strip()
+        if not self._alarm_connected.get(address, False):
+            return AlarmLevel.DISCONNECTED
+        try:
+            return AlarmLevel(self._alarm_severity[address])
+        except ValueError:
+            return AlarmLevel.INVALID
 
     def _update_level(self) -> None:
-        level = max((c.level for c in self._alarm_channels), default=AlarmLevel.DISCONNECTED)
+        level = max(map(self.alarm_for, self._addresses), default=AlarmLevel.DISCONNECTED)
         if level == self._level:
             return
         self._level = level
@@ -213,11 +170,12 @@ class AlarmSummaryLED(PyDMSymbol, DesignerWidget):
     # ------------------------------------------------------------------
     def summary_text(self, max_lines: int = _TOOLTIP_MAX_LINES) -> str:
         """Every PV not in NO_ALARM with its level, worst first."""
-        total = len(self._alarm_channels)
+        total = len(self._addresses)
         if not total:
             return "No PVs configured"
+        levels = ((self.alarm_for(address), address) for address in self._addresses)
         bad = sorted(
-            ((c.level, c.address) for c in self._alarm_channels if c.level != AlarmLevel.NO_ALARM),
+            ((level, address) for level, address in levels if level != AlarmLevel.NO_ALARM),
             key=lambda item: -item[0],
         )
         if not bad:
