@@ -2,8 +2,8 @@
 # Originally generated from jinja template ui_main_widget.j2
 # This file can be safely edited to change the runtime behavior of the widget.
 
-import json
 import logging
+from functools import partial
 
 from qtpy.QtCore import Q_ENUMS
 
@@ -55,11 +55,11 @@ class MotorTipTiltDouble(MotorTipTiltMixin, MotorTipTiltDoubleBase):
 
         return {
             "horizontal_invert": (
-                lambda: json.dumps(self.horizontal_invert.isChecked()),
-                lambda raw: self.horizontal_invert.setChecked(json.loads(raw)),
+                partial(self._dump_checked, self.horizontal_invert),
+                partial(self._load_checked, self.horizontal_invert),
             ),
             "vertical_invert": (
-                lambda: json.dumps(self.vertical_invert.isChecked()),
-                lambda raw: self.vertical_invert.setChecked(json.loads(raw)),
+                partial(self._dump_checked, self.vertical_invert),
+                partial(self._load_checked, self.vertical_invert),
             ),
         }

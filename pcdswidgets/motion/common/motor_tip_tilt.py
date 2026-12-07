@@ -9,6 +9,7 @@ class and pick up their own generated base. Add overrides there if the two
 ever need to diverge.
 """
 
+import json
 import logging
 from functools import partial
 
@@ -115,6 +116,16 @@ class MotorTipTiltMixin:
         if self._motor_style == MotorStyle.Smaract:
             return f"{motor_pv}:TOTAL_STEP_COUNT"
         return f"{motor_pv}.RBV"
+
+    @staticmethod
+    def _dump_checked(checkbox: QCheckBox) -> str:
+        """ViewSaver getter: serialize a checkbox's checked state."""
+        return json.dumps(checkbox.isChecked())
+
+    @staticmethod
+    def _load_checked(checkbox: QCheckBox, raw: str) -> None:
+        """ViewSaver setter: restore a checkbox's checked state."""
+        checkbox.setChecked(json.loads(raw))
 
     def _invert_axis_channel(self, axis: str) -> None:
         """
