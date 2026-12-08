@@ -14,6 +14,8 @@ ERROR = str(BASE_PATH / "error.svg")
 
 DISCONNECTED = str(BASE_PATH / "disconnected.svg")
 
+INVALID = str(BASE_PATH / "invalid.svg")
+
 EYE = str(BASE_PATH / "eye.svg")
 
 EYE_OFF = str(BASE_PATH / "eye-off.svg")
