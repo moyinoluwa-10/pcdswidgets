@@ -8,7 +8,7 @@ from qtpy import QtWidgets
 
 from pcdswidgets.builder.designer_options import DesignerOptions
 from pcdswidgets.builder.icon_options import IconOptions
-from pcdswidgets.common.ethercat.constants import to_bool
+from pcdswidgets.common.ethercat.constants import GOOD_LINK, to_bool
 from pcdswidgets.common.ethercat.model import EDITABLE, LOCKED, Terminal, access_rule, access_tooltip, pv_base
 from pcdswidgets.common.ethercat.monitor import TerminalMonitor, release_monitors, release_on_exit, session_read_only
 from pcdswidgets.common.ethercat.style import lock_pixmap, set_status, status_stylesheet
@@ -160,7 +160,7 @@ class EthercatTerminalStateDoubleRow(EthercatTerminalStateDoubleRowBase):
             set_status(self.linkLabel, "muted")
         else:
             self.linkLabel.setText(link)
-            set_status(self.linkLabel, "" if link == "OK" else "fault")
+            set_status(self.linkLabel, "" if link == GOOD_LINK else "fault")
         self.linkLabel.setToolTip(f"{link or 'DISCONNECTED'}\n{self.base}:LinkCode / Link_RBV")
 
         access, reasons = self.access()

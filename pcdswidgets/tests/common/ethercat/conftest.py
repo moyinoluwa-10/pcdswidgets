@@ -17,9 +17,8 @@ from pydm.widgets.channel import PyDMChannel
 from pytestqt.qtbot import QtBot
 from qtpy import QtCore, QtWidgets
 
-from pcdswidgets.common.ethercat.constants import LINK_ENUM, STATE_ENUM
+from pcdswidgets.common.ethercat.constants import LINK_ENUM, LINK_FLAG_BITS, STATE_ENUM, STATE_FLAG_BITS
 from pcdswidgets.common.ethercat.ethercat_terminal_states_stretch import ROLE_PORT, EthercatTerminalStatesStretch
-from pcdswidgets.common.ethercat.model import LINK_FLAG_BITS, STATE_FLAG_BITS
 from pcdswidgets.common.ethercat.monitor import TerminalMonitor
 
 DATA = Path(__file__).parent / "data"

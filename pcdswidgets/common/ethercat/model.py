@@ -21,20 +21,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
-GOOD_STATE, GOOD_LINK = "OP", "OK"
-# Raw EtherCAT state word (pytmc helper records StateRaw / LinkCode):
-#   bits 0-3 state code, bits 4-7 state flags, bits 8-15 link byte (conditions 0-3, ports 4-7)
-STATE_FLAG_BITS = {"ERROR": 0x10, "INVALID_VPRS": 0x20, "INITCMD_ERROR": 0x40, "DISABLED": 0x80}
-LINK_FLAG_BITS = {
-    "NOT_PRESENT": 0x01,
-    "LINK_WITHOUT_COMM": 0x02,
-    "MISSING_LINK": 0x04,
-    "ADDITIONAL_LINK": 0x08,
-    "PORT_A": 0x10,
-    "PORT_B": 0x20,
-    "PORT_C": 0x40,
-    "PORT_D": 0x80,
-}
+from pcdswidgets.common.ethercat.constants import (
+    DOWNSTREAM_PORTS,
+    GOOD_LINK,
+    GOOD_STATE,
+    LINK_CONDITION_BITS,
+    LINK_PORT_BITS,
+    STATE_FLAG_BITS,
+    UPSTREAM_PORT,
+)
 
 # Health, ordered like EPICS severities: OK < FAULT (MAJOR) < DISCONNECTED (INVALID)
 H_OK, H_FAULT, H_DISCONNECTED = 0, 1, 2
@@ -68,10 +63,10 @@ def decode_link_text(code) -> str | None:
     if code is None:
         return None
     code = int(code)
-    conditions = [name for name, bit in LINK_FLAG_BITS.items() if bit < 0x10 and code & bit]
-    ports = [name[-1] for name, bit in LINK_FLAG_BITS.items() if bit >= 0x10 and code & bit]
+    conditions = [name for name, bit in LINK_CONDITION_BITS.items() if code & bit]
+    ports = [name[-1] for name, bit in LINK_PORT_BITS.items() if code & bit]
     if not conditions and not ports:
-        return "OK"
+        return GOOD_LINK
     where = f"port{'s' if len(ports) > 1 else ''} {', '.join(ports)}" if ports else ""
     what = " + ".join(conditions)
     return f"{what} \u00b7 {where}" if what and where else (what or where)
@@ -213,12 +208,12 @@ class _TreeBuilder:
         self.visited: set[int] = set()
 
     def upstream(self, t: Terminal) -> int | None:
-        port = t.neighbors.get("A", 0)
+        port = t.neighbors.get(UPSTREAM_PORT, 0)
         return port if port in self.by_port and port != t.port else None
 
     def downstream(self, t: Terminal) -> list[tuple[str, Terminal]]:
         kids = []
-        for side in "BCD":
+        for side in DOWNSTREAM_PORTS:
             port = t.neighbors.get(side, 0)
             if port in self.by_port and port not in self.visited and self.upstream(self.by_port[port]) == t.port:
                 kids.append((side, self.by_port[port]))

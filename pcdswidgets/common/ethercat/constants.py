@@ -29,6 +29,31 @@ LINK_ENUM = (
     "MULTIPLE_FLAGS",
 )
 
+# Healthy values of State_RBV / Link_RBV.
+GOOD_STATE, GOOD_LINK = "OP", "OK"
+
+# Raw EtherCAT state word (pytmc helper records StateRaw / LinkCode):
+#   bits 0-3 state code, bits 4-7 state flags, bits 8-15 link byte (conditions 0-3, ports 4-7)
+STATE_FLAG_BITS = {"ERROR": 0x10, "INVALID_VPRS": 0x20, "INITCMD_ERROR": 0x40, "DISABLED": 0x80}
+# Link byte (LinkCode): bits 0-3 are link conditions, bits 4-7 the ports they apply to.
+LINK_CONDITION_BITS = {
+    "NOT_PRESENT": 0x01,
+    "LINK_WITHOUT_COMM": 0x02,
+    "MISSING_LINK": 0x04,
+    "ADDITIONAL_LINK": 0x08,
+}
+LINK_PORT_BITS = {
+    "PORT_A": 0x10,
+    "PORT_B": 0x20,
+    "PORT_C": 0x40,
+    "PORT_D": 0x80,
+}
+LINK_FLAG_BITS = {**LINK_CONDITION_BITS, **LINK_PORT_BITS}
+
+# EtherCAT ports of a terminal: frames enter on port A and leave on ports B-D.
+UPSTREAM_PORT = "A"
+DOWNSTREAM_PORTS = ("B", "C", "D")
+
 TRUTHY = frozenset({"1", "true", "yes", "on"})
 
 
