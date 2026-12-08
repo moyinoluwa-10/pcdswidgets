@@ -442,7 +442,7 @@ class EthercatTerminalStatesStretch(EthercatTerminalStatesStretchBase):
         return item
 
     def teardown(self):
-        """Disconnect every PV (the terminal panel first: it shares the monitors' connections)."""
+        """Disconnect every PV: the terminal panel's first (its State_RBV / State_SP widgets), then the monitors."""
         try:
             self.terminalWidget.disconnect_channels()
         except RuntimeError:  # already deleted

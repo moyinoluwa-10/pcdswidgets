@@ -68,6 +68,27 @@ def offline_channels():
         yield OFFLINE
     reached = _plugin_connections() - before
     assert not reached, f"a test reached a real data plugin: {sorted(reached)}"
+    assert not OFFLINE.open, f"channels left open by the package: {[c.address for c in OFFLINE.open]}"
+
+
+def delete_pending():
+    """Delete every widget waiting on ``deleteLater()`` now (pytest-qt never runs those deletions)."""
+    if QtCore.QCoreApplication.instance() is not None:
+        QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.DeferredDelete)
+
+
+@pytest.fixture(autouse=True)
+def no_leaked_channels(offline_channels):
+    """
+    Every channel a test opens is closed when it ends, once its widgets are closed and
+    deleted (qtbot and the fixtures below). Channels of a module's shared widget were
+    open before the test and are checked by :func:`offline_channels` instead.
+    """
+    before = list(OFFLINE.open)
+    yield
+    delete_pending()
+    leaked = [c.address for c in OFFLINE.open if not any(c is old for old in before)]
+    assert not leaked, f"channels left open by the test: {leaked}"
 
 
 # ------------------------------------------------------------------ test data
@@ -219,6 +240,7 @@ def shared_states(qapp):
     states.teardown()
     states.close()
     states.deleteLater()
+    delete_pending()
 
 
 @pytest.fixture
@@ -234,10 +256,24 @@ def states(shared_states):
 
 @pytest.fixture
 def fresh_states(qtbot: QtBot):
-    """Private widget, for tests that change its values."""
-    states = make_states(qtbot)
-    yield states
-    states.teardown()
+    """Private widget, for tests that change its values (closed and deleted by qtbot)."""
+    return make_states(qtbot)
+
+
+@pytest.fixture
+def deleted_by_test(qapp):
+    """
+    Register widgets that the test deletes itself (qtbot would close them first). Any still
+    alive at the end, e.g. after a failed check, are deleted then.
+    """
+    widgets = []
+    yield widgets.append
+    for widget in widgets:
+        try:
+            widget.deleteLater()
+        except RuntimeError:  # already deleted by the test
+            pass
+    delete_pending()
 
 
 @pytest.fixture

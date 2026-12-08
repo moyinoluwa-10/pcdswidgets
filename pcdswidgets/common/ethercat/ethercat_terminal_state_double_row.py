@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+from pydm.utilities import close_widget_connections, establish_widget_connections
 from qtpy import QtWidgets
 
 from pcdswidgets.builder.designer_options import DesignerOptions
@@ -103,11 +104,26 @@ class EthercatTerminalStateDoubleRow(EthercatTerminalStateDoubleRowBase):
             self.setProperty("port", str(terminal.port))
         finally:
             self._adopting = False
+        establish_widget_connections(self)  # reopen the State_RBV / State_SP widgets if closed
         self._repaint_status()
 
     def disconnect_channels(self):
-        """Release this widget's own subscription and stop showing a shared one."""
+        """
+        Release every PV connection of this widget: its own subscription (a shared one is
+        only no longer shown) and the channels of its PyDM widgets (State_RBV, State_SP).
+        Showing a terminal again (:meth:`set_monitor`, ``prefix`` / ``port``) reopens them.
+        """
         self._set_shown(None)
+        close_widget_connections(self)
+
+    def closeEvent(self, event):
+        self.disconnect_channels()
+        super().closeEvent(event)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if self._monitor is None:  # closed, then shown again: reconnect to the same terminal
+            self._reconnect()
 
     def _set_shown(self, monitor: TerminalMonitor | None):
         """Show ``monitor``: drop the previous one (released only if this widget owns it)."""
@@ -127,6 +143,7 @@ class EthercatTerminalStateDoubleRow(EthercatTerminalStateDoubleRowBase):
         prefix, port = self.get_macro("PREFIX"), self.get_macro("PORT")
         shown = self._monitor
         if shown is not None and shown.base == self.base:
+            establish_widget_connections(self)
             self._repaint_status()  # already showing this terminal
             return
         self._set_shown(None)
@@ -135,6 +152,7 @@ class EthercatTerminalStateDoubleRow(EthercatTerminalStateDoubleRowBase):
             self._owned.append(monitor)
             self._set_shown(monitor)
             monitor.connect_channels()
+        establish_widget_connections(self)
         self._repaint_status()
 
     # -------------------------------------------------------------- display

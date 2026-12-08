@@ -46,12 +46,26 @@ def release_on_exit(widget: QtCore.QObject, monitors: list | dict):
     """
     Release ``monitors`` (see :func:`release_monitors`) when ``widget`` is destroyed or
     the application quits. ``monitors`` must be a container the widget never rebinds:
-    the handlers hold it, not the (possibly deleted) widget.
+    the handlers hold it, not the (possibly deleted) widget. When the widget is destroyed,
+    its ``aboutToQuit`` handler is removed too, so the application does not collect one
+    per widget ever created.
     """
-    widget.destroyed.connect(functools.partial(release_monitors, monitors))
+    on_quit = functools.partial(release_monitors, monitors)
     app = QtCore.QCoreApplication.instance()
     if app is not None:
-        app.aboutToQuit.connect(functools.partial(release_monitors, monitors))
+        app.aboutToQuit.connect(on_quit)
+    widget.destroyed.connect(functools.partial(_release_on_destroyed, monitors, on_quit))
+
+
+def _release_on_destroyed(monitors: list | dict, on_quit, *_args):
+    """``destroyed`` handler of :func:`release_on_exit`: release, then drop the ``aboutToQuit`` handler."""
+    release_monitors(monitors)
+    app = QtCore.QCoreApplication.instance()
+    if app is not None:
+        try:
+            app.aboutToQuit.disconnect(on_quit)
+        except (TypeError, RuntimeError):
+            pass  # never connected (no application at creation) or already gone
 
 
 class TerminalMonitor(QtCore.QObject):
