@@ -304,13 +304,22 @@ class _TreeBuilder:
 
 # ------------------------------------------------------ roll-up and filtering
 class TerminalStatus(Protocol):
-    """What the roll-up and the filter read from a terminal (a TerminalMonitor provides it)."""
+    """What the roll-up and the filter read from a terminal (a TerminalMonitor provides it). Read-only."""
 
-    terminal: Terminal
-    state_text: str | None
-    link_text: str | None
-    health: int
-    access: tuple[str, list[str]]
+    @property
+    def terminal(self) -> Terminal: ...
+
+    @property
+    def state_text(self) -> str | None: ...
+
+    @property
+    def link_text(self) -> str | None: ...
+
+    @property
+    def health(self) -> int: ...
+
+    @property
+    def access(self) -> tuple[str, list[str]]: ...
 
 
 def is_not_op(status: TerminalStatus) -> bool:
