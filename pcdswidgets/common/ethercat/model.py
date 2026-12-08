@@ -17,9 +17,11 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from os import PathLike
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Literal, Protocol, SupportsInt
 
 from pcdswidgets.common.ethercat.constants import (
     DOWNSTREAM_PORTS,
@@ -48,23 +50,28 @@ READ_ONLY_NOTE = (
 # Tree filter modes, in the order of the "Show" combo box of the .ui
 SHOW_ALL, SHOW_FAULTS, SHOW_NOT_OP, SHOW_LINK, SHOW_EDITABLE, SHOW_DISCONNECTED = range(6)
 
+# A numeric PV value as delivered by PyDM (int, float, numpy scalar or numeric string).
+type PVNumber = SupportsInt | str
+# Kind of a tree node (see Node).
+type NodeKind = Literal["group", "branch", "terminal"]
+
 
 # ------------------------------------------------------------------ decoding
-def decode_state_flags(raw) -> list[str] | None:
+def decode_state_flags(raw: PVNumber | None) -> list[str] | None:
     """State flag names from ``StateRaw`` (bits 4-7), ``None`` if unavailable."""
     if raw is None:
         return None
-    raw = int(raw)
-    return [name for name, bit in STATE_FLAG_BITS.items() if raw & bit]
+    value = int(raw)
+    return [name for name, bit in STATE_FLAG_BITS.items() if value & bit]
 
 
-def decode_link_text(code) -> str | None:
+def decode_link_text(code: PVNumber | None) -> str | None:
     """Readable link text from ``LinkCode``, e.g. ``'ADDITIONAL_LINK · port D'``."""
     if code is None:
         return None
-    code = int(code)
-    conditions = [name for name, bit in LINK_CONDITION_BITS.items() if code & bit]
-    ports = [name[-1] for name, bit in LINK_PORT_BITS.items() if code & bit]
+    value = int(code)
+    conditions = [name for name, bit in LINK_CONDITION_BITS.items() if value & bit]
+    ports = [name[-1] for name, bit in LINK_PORT_BITS.items() if value & bit]
     if not conditions and not ports:
         return GOOD_LINK
     where = f"port{'s' if len(ports) > 1 else ''} {', '.join(ports)}" if ports else ""
@@ -79,13 +86,19 @@ def flags_text(flags: list[str] | None) -> str | None:
     return " + ".join(flags) if flags else "none"
 
 
-def pv_base(prefix: str, port) -> str:
+def pv_base(prefix: str, port: int | str) -> str:
     """PV base of one terminal, ``{prefix}ECAT:{port}`` (pytmc), e.g. ``PLC:ICL:IOC:ECAT:1015``."""
     return f"{prefix}ECAT:{port}"
 
 
 # -------------------------------------------------------------------- access
-def access_rule(disp, disa, disv, write_access=None, read_only=False) -> tuple[str, list[str]]:
+def access_rule(
+    disp: PVNumber | None,
+    disa: PVNumber | None,
+    disv: PVNumber | None,
+    write_access: bool | None = None,
+    read_only: bool = False,
+) -> tuple[str, list[str]]:
     """
     EDITABLE / LOCKED / UNKNOWN for one terminal, with the reasons when locked.
 
@@ -99,13 +112,13 @@ def access_rule(disp, disa, disv, write_access=None, read_only=False) -> tuple[s
     if disp is None or disa is None or disv is None:
         return UNKNOWN, ["State_SP access fields not connected"]
     try:
-        disp, disa, disv = int(disp), int(disa), int(disv)
+        put_disabled, disable_value, disable_match = int(disp), int(disa), int(disv)
     except (TypeError, ValueError):
         return UNKNOWN, ["unreadable access fields"]
-    reasons = []
-    if disp != 0:
+    reasons: list[str] = []
+    if put_disabled != 0:
         reasons.append("DISP: channel-access puts disabled")
-    if disa == disv:
+    if disable_value == disable_match:
         reasons.append("DISA = DISV: record processing disabled")
     if write_access is False:
         reasons.append("no channel-access write permission (ASG)")
@@ -124,11 +137,11 @@ def access_tooltip(access: str, reasons: list[str], read_only: bool = False) -> 
 class Terminal:
     """One discovered terminal."""
 
-    def __init__(self, port, name, type, neighbors=None):
+    def __init__(self, port: int | str, name: str, type: str, neighbors: Mapping[str, int] | None = None):
         self.port = int(port)
         self.name = name
         self.type = type
-        self.neighbors = dict(neighbors or {})
+        self.neighbors: dict[str, int] = dict(neighbors or {})
 
     @property
     def display_name(self) -> str:
@@ -142,21 +155,28 @@ class Terminal:
 class Node:
     """Tree node: kind is "group", "branch" or "terminal"."""
 
-    def __init__(self, kind, label, terminal=None, children=None, tooltip=""):
+    def __init__(
+        self,
+        kind: NodeKind,
+        label: str,
+        terminal: Terminal | None = None,
+        children: Iterable[Node] | None = None,
+        tooltip: str = "",
+    ):
         self.kind = kind
         self.label = label
         self.terminal = terminal
-        self.children = list(children or [])
+        self.children: list[Node] = list(children or [])
         self.tooltip = tooltip
 
     def count_terminals(self) -> int:
         return (self.kind == "terminal") + sum(child.count_terminals() for child in self.children)
 
 
-def load_discovery(path) -> tuple[dict, list[Terminal]]:
+def load_discovery(path: str | PathLike[str]) -> tuple[dict[str, Any], list[Terminal]]:
     """Read a discovery JSON written by :mod:`pcdswidgets.common.ethercat.discover`."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    terminals = []
+    terminals: list[Terminal] = []
     for row in data.get("terminals", []):
         terminals.append(
             Terminal(
@@ -212,7 +232,7 @@ class _TreeBuilder:
         return port if port in self.by_port and port != t.port else None
 
     def downstream(self, t: Terminal) -> list[tuple[str, Terminal]]:
-        kids = []
+        kids: list[tuple[str, Terminal]] = []
         for side in DOWNSTREAM_PORTS:
             port = t.neighbors.get(side, 0)
             if port in self.by_port and port not in self.visited and self.upstream(self.by_port[port]) == t.port:
@@ -221,7 +241,8 @@ class _TreeBuilder:
 
     def chain(self, start: Terminal) -> list[Node]:
         """Nodes from ``start`` downstream: flat while linear, Port branches at junctions."""
-        nodes, current = [], start
+        nodes: list[Node] = []
+        current: Terminal | None = start
         while current is not None and current.port not in self.visited:
             self.visited.add(current.port)
             node = _leaf(current)
@@ -243,7 +264,8 @@ class _TreeBuilder:
         return nodes
 
     def groups(self) -> list[Node]:
-        groups, standalone = [], []
+        groups: list[Node] = []
+        standalone: list[Node] = []
         roots = [t for t in self.terminals if self.upstream(t) is None]
         for index, root in enumerate(roots):
             if root.port in self.visited:
