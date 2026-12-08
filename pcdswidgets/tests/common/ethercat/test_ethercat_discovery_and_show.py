@@ -1,13 +1,12 @@
-"""Offline status, read-only scan output, and screen macro configuration."""
+"""Offline status, read-only scan output, and pcdswidgets-show configuration."""
 
 import json
 
 import pytest
-from pydm.utilities import import_module_by_filename
 
-import pcdswidgets
+from pcdswidgets import show_screen
 from pcdswidgets.common.ethercat import discover
-from pcdswidgets.generated.path_defs import SCREEN_PATHS
+from pcdswidgets.common.ethercat.ethercat_terminal_states_stretch import EthercatTerminalStatesStretch
 
 from .conftest import DISCOVERY, PLC, PREFIX, make_states
 
@@ -52,14 +51,24 @@ def test_discover_builds_discovery_json(monkeypatch, tmp_path):
     assert data["terminals"][0] == {"port": 1001, "name": "Term 1", "type": "EK1100", "neighbors": {"B": 1002}}
 
 
-def test_screen_display_from_macros(qtbot):
-    path = f"{pcdswidgets.__path__[0]}/{SCREEN_PATHS['ethercat_terminal_states']}"
-    module = import_module_by_filename(path)
-    display = module.EthercatTerminalStates(
-        macros={"PLC": PLC, "PREFIX": PREFIX, "DISCOVERY": str(DISCOVERY), "CONFIRM": "0"}
+def test_widget_from_pcdswidgets_show_options(qtbot):
+    """pcdswidgets-show exposes the properties as options and sets them as strings."""
+    widget = "EthercatTerminalStatesStretch"
+    parser, subparsers = show_screen.get_parser()
+    show_screen.generate_subparser_on_demand(subparsers=subparsers, screen=widget)
+    args = parser.parse_args(
+        [widget, "--plc", PLC, "--prefix", PREFIX, "--discoveryFile", str(DISCOVERY), "--confirmRequests", "0"]
     )
-    qtbot.addWidget(display)
-    states = display.states
+    props = {
+        key.removeprefix(show_screen.SUBPARSER_PREFIX): value
+        for key, value in vars(args).items()
+        if key.startswith(show_screen.SUBPARSER_PREFIX)
+    }
+    states = EthercatTerminalStatesStretch()
+    qtbot.addWidget(states)
+    for prop, value in props.items():
+        assert states.setProperty(prop, value), prop
+    states.reload()
     assert (states.get_plc(), states.get_prefix(), states.get_confirm_requests()) == (PLC, PREFIX, False)
     assert len(states.monitors) == 85
     assert states.monitors[1001].base == f"{PREFIX}ECAT:1001"

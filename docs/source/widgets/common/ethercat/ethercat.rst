@@ -22,12 +22,13 @@ Overview
   Each group row shows the worst status below it. Selecting a terminal shows it in an
   :any:`EthercatTerminalStateDoubleRow` panel.
 - :any:`EthercatTerminalStateDoubleRow` shows one terminal and requests state changes.
-- The ``ethercat_terminal_states`` screen wraps the tree widget for ``pcdswidgets-show``::
+- Either widget opens as a standalone window with ``pcdswidgets-show``; each
+  property is a command-line option of the same name::
 
-      pcdswidgets-show ethercat_terminal_states --PLC plc-sds-raptor --PREFIX PLC:ICL:IOC:
+      pcdswidgets-show EthercatTerminalStatesStretch --plc plc-sds-raptor --prefix PLC:ICL:IOC:
 
-  Macros: ``PLC`` and ``PREFIX`` (required), ``DISCOVERY`` (Scan IO results JSON),
-  ``CONFIRM`` (``0`` = no confirmation before state requests).
+  Optional: ``--discoveryFile`` (Scan IO results JSON) and ``--confirmRequests 0``
+  (no confirmation before state requests).
 
 Designer properties:
 
@@ -139,6 +140,6 @@ The command-line module is still named ``discover``::
   The pin refers to the ``v1.0.2`` release directory; that installation's Python
   package metadata currently still reports ``1.0.1``.
 
-The existing ``discoveryFile`` property and ``DISCOVERY`` screen macro select the
-Scan IO results file; their names have not changed. Without a results file, the
-tree explains how to create one with **Scan IO**.
+The existing ``discoveryFile`` property selects the Scan IO results file; its name
+has not changed. Without a results file, the tree explains how to create one with
+**Scan IO**.

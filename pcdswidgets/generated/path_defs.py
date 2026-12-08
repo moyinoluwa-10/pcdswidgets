@@ -43,7 +43,6 @@ SCREEN_PATHS = {
     "VVCNO_expert": "screens/vacuum/valves/VVCNO_expert.ui",
     "VVC_detailed": "screens/vacuum/valves/VVC_detailed.ui",
     "VVC_expert": "screens/vacuum/valves/VVC_expert.ui",
-    "ethercat_terminal_states": "screens/common/ethercat/ethercat_terminal_states.py",
     "motor_state_mover_expert": "screens/motion/motor_state_mover_expert.py",
 }
 WIDGET_PATHS = {
