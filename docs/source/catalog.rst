@@ -174,6 +174,12 @@ Tools: pcdswidgets/common/tools
    * - Widget
      - Function
      - Example
+   * - :any:`AlarmSummaryLED`
+     - | Status glyph showing the worst alarm severity across a list
+       | of PVs (``alarmChannels``). Each level has its own shape and
+       | colour. A disconnected PV counts as the worst state. Hover
+       | to list the PVs that aren't OK.
+     - .. image:: /_static/catalog/alarm_summary_led.png
    * - :any:`ExpandableByteIndicator`
      - | Compact row of bit indicators for a bitmask PV.
        | Click to open a popup listing each labeled bit.

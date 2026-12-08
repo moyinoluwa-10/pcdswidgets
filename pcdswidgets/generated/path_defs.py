@@ -47,6 +47,7 @@ SCREEN_PATHS = {
 }
 WIDGET_PATHS = {
     "AcquisitionControlFull": "pcdswidgets.imaging.common.acquisition_control_full:AcquisitionControlFull",
+    "AlarmSummaryLED": "pcdswidgets.common.tools.alarm_summary_led:AlarmSummaryLED",
     "ApertureValve": "pcdswidgets.vacuum.valves:ApertureValve",
     "CameraViewerStretch": "pcdswidgets.imaging.common.camera_viewer_stretch:CameraViewerStretch",
     "CapacitanceManometerGauge": "pcdswidgets.vacuum.gauges:CapacitanceManometerGauge",
