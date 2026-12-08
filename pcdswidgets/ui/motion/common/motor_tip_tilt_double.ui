@@ -829,64 +829,18 @@ color: rgb(0, 0, 0);</string>
         </widget>
        </item>
        <item>
-        <widget class="PyDMRelatedDisplayButton" name="vertical_expert_screen_smaract">
+        <widget class="ExpertScreenLauncher" name="vertical_expert_screen_smaract">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
            <horstretch>0</horstretch>
            <verstretch>0</verstretch>
           </sizepolicy>
          </property>
-         <property name="toolTip">
-          <string/>
-         </property>
-         <property name="alarmSensitiveContent">
-          <bool>false</bool>
-         </property>
-         <property name="alarmSensitiveBorder">
-          <bool>true</bool>
-         </property>
          <property name="PyDMToolTip">
           <string>Open expert screen for the vertical axis</string>
          </property>
-         <property name="channel">
-          <string/>
-         </property>
-         <property name="PyDMIcon">
-          <string>cog</string>
-         </property>
-         <property name="filenames">
-          <stringlist>
-           <string>pcdswidgets/ui/motion/smaract/smaract_open_loop_context_double.ui</string>
-          </stringlist>
-         </property>
-         <property name="titles">
-          <stringlist/>
-         </property>
-         <property name="showIcon">
-          <bool>true</bool>
-         </property>
-         <property name="recursiveDisplaySearch">
-          <bool>false</bool>
-         </property>
-         <property name="macros">
-          <stringlist>
-           <string>{&quot;motor&quot;: &quot;${vertical_motor}&quot;}</string>
-          </stringlist>
-         </property>
-         <property name="openInNewWindow">
-          <bool>true</bool>
-         </property>
-         <property name="passwordProtected">
-          <bool>false</bool>
-         </property>
-         <property name="password">
-          <string/>
-         </property>
-         <property name="protectedPassword">
-          <string/>
-         </property>
-         <property name="followSymlinks">
-          <bool>false</bool>
+         <property name="prefix" stdset="0">
+          <string>${vertical_motor}</string>
          </property>
         </widget>
        </item>
@@ -1153,64 +1107,18 @@ color: rgb(0, 0, 0);</string>
         </widget>
        </item>
        <item>
-        <widget class="PyDMRelatedDisplayButton" name="horizontal_expert_screen_smaract">
+        <widget class="ExpertScreenLauncher" name="horizontal_expert_screen_smaract">
          <property name="sizePolicy">
           <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
            <horstretch>0</horstretch>
            <verstretch>0</verstretch>
           </sizepolicy>
          </property>
-         <property name="toolTip">
-          <string/>
-         </property>
-         <property name="alarmSensitiveContent">
-          <bool>false</bool>
-         </property>
-         <property name="alarmSensitiveBorder">
-          <bool>true</bool>
-         </property>
          <property name="PyDMToolTip">
           <string>Open expert screen for horizontal axis</string>
          </property>
-         <property name="channel">
-          <string/>
-         </property>
-         <property name="PyDMIcon">
-          <string>cog</string>
-         </property>
-         <property name="filenames">
-          <stringlist>
-           <string>pcdswidgets/ui/motion/smaract/smaract_open_loop_context_double.ui</string>
-          </stringlist>
-         </property>
-         <property name="titles">
-          <stringlist/>
-         </property>
-         <property name="showIcon">
-          <bool>true</bool>
-         </property>
-         <property name="recursiveDisplaySearch">
-          <bool>false</bool>
-         </property>
-         <property name="macros">
-          <stringlist>
-           <string>{&quot;motor&quot;: &quot;${horizontal_motor}&quot;}</string>
-          </stringlist>
-         </property>
-         <property name="openInNewWindow">
-          <bool>true</bool>
-         </property>
-         <property name="passwordProtected">
-          <bool>false</bool>
-         </property>
-         <property name="password">
-          <string/>
-         </property>
-         <property name="protectedPassword">
-          <string/>
-         </property>
-         <property name="followSymlinks">
-          <bool>false</bool>
+         <property name="prefix" stdset="0">
+          <string>${horizontal_motor}</string>
          </property>
         </widget>
        </item>
@@ -1222,11 +1130,6 @@ color: rgb(0, 0, 0);</string>
  </widget>
  <customwidgets>
   <customwidget>
-   <class>PyDMLabel</class>
-   <extends>QLabel</extends>
-   <header>pydm.widgets.label</header>
-  </customwidget>
-  <customwidget>
    <class>PyDMLineEdit</class>
    <extends>QLineEdit</extends>
    <header>pydm.widgets.line_edit</header>
@@ -1237,19 +1140,24 @@ color: rgb(0, 0, 0);</string>
    <header>pydm.widgets.pushbutton</header>
   </customwidget>
   <customwidget>
-   <class>PyDMRelatedDisplayButton</class>
-   <extends>QPushButton</extends>
-   <header>pydm.widgets.related_display_button</header>
-  </customwidget>
-  <customwidget>
    <class>PyDMShellCommand</class>
    <extends>QPushButton</extends>
    <header>pydm.widgets.shell_command</header>
   </customwidget>
   <customwidget>
+   <class>PyDMLabel</class>
+   <extends>QLabel</extends>
+   <header>pydm.widgets.label</header>
+  </customwidget>
+  <customwidget>
    <class>PyDMSymbol</class>
    <extends>QWidget</extends>
    <header>pydm.widgets.symbol</header>
+  </customwidget>
+  <customwidget>
+   <class>ExpertScreenLauncher</class>
+   <extends>PyDMShellCommand</extends>
+   <header>pcdswidgets.common.tools.expert_screen_launcher</header>
   </customwidget>
   <customwidget>
    <class>SvgMultiStateLED</class>

@@ -11,10 +11,10 @@
 from pydm.widgets.label import PyDMLabel
 from pydm.widgets.line_edit import PyDMLineEdit
 from pydm.widgets.pushbutton import PyDMPushButton
-from pydm.widgets.related_display_button import PyDMRelatedDisplayButton
 from pydm.widgets.shell_command import PyDMShellCommand
 from qtpy import QtCore, QtGui, QtWidgets
 
+from pcdswidgets.common.tools.expert_screen_launcher import ExpertScreenLauncher
 from pcdswidgets.motion.common.svg_multi_state_led import SvgMultiStateLED
 
 
@@ -240,7 +240,7 @@ class Ui_Form(object):
         self.stop.setObjectName("stop")
         self.gridLayout.addWidget(self.stop, 1, 1, 1, 1)
         self.gridLayoutWidget_2 = QtWidgets.QWidget(self.frame)
-        self.gridLayoutWidget_2.setGeometry(QtCore.QRect(130, 10, 261, 109))
+        self.gridLayoutWidget_2.setGeometry(QtCore.QRect(130, 10, 262, 109))
         self.gridLayoutWidget_2.setObjectName("gridLayoutWidget_2")
         self.gridLayout_2 = QtWidgets.QGridLayout(self.gridLayoutWidget_2)
         self.gridLayout_2.setContentsMargins(0, 0, 0, 0)
@@ -409,27 +409,12 @@ class Ui_Form(object):
         self.vertical_expert_screen_motor.setProtectedPassword("")
         self.vertical_expert_screen_motor.setObjectName("vertical_expert_screen_motor")
         self.vertical_expert_layout.addWidget(self.vertical_expert_screen_motor)
-        self.vertical_expert_screen_smaract = PyDMRelatedDisplayButton(self.gridLayoutWidget_2)
+        self.vertical_expert_screen_smaract = ExpertScreenLauncher(self.gridLayoutWidget_2)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.vertical_expert_screen_smaract.sizePolicy().hasHeightForWidth())
         self.vertical_expert_screen_smaract.setSizePolicy(sizePolicy)
-        self.vertical_expert_screen_smaract.setToolTip("")
-        self.vertical_expert_screen_smaract.setAlarmSensitiveContent(False)
-        self.vertical_expert_screen_smaract.setAlarmSensitiveBorder(True)
-        self.vertical_expert_screen_smaract.setChannel("")
-        self.vertical_expert_screen_smaract.setFilenames(
-            ["pcdswidgets/ui/motion/smaract/smaract_open_loop_context_double.ui"]
-        )
-        self.vertical_expert_screen_smaract.setTitles([])
-        self.vertical_expert_screen_smaract.setShowIcon(True)
-        self.vertical_expert_screen_smaract.setRecursiveDisplaySearch(False)
-        self.vertical_expert_screen_smaract.setOpenInNewWindow(True)
-        self.vertical_expert_screen_smaract.setPasswordProtected(False)
-        self.vertical_expert_screen_smaract.setPassword("")
-        self.vertical_expert_screen_smaract.setProtectedPassword("")
-        self.vertical_expert_screen_smaract.setFollowSymlinks(False)
         self.vertical_expert_screen_smaract.setObjectName("vertical_expert_screen_smaract")
         self.vertical_expert_layout.addWidget(self.vertical_expert_screen_smaract)
         self.gridLayout_2.addLayout(self.vertical_expert_layout, 3, 0, 1, 1)
@@ -462,27 +447,12 @@ class Ui_Form(object):
         self.horizontal_expert_screen_motor.setProtectedPassword("")
         self.horizontal_expert_screen_motor.setObjectName("horizontal_expert_screen_motor")
         self.horizontal_expert_layout.addWidget(self.horizontal_expert_screen_motor)
-        self.horizontal_expert_screen_smaract = PyDMRelatedDisplayButton(self.gridLayoutWidget_2)
+        self.horizontal_expert_screen_smaract = ExpertScreenLauncher(self.gridLayoutWidget_2)
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Fixed, QtWidgets.QSizePolicy.Fixed)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
         sizePolicy.setHeightForWidth(self.horizontal_expert_screen_smaract.sizePolicy().hasHeightForWidth())
         self.horizontal_expert_screen_smaract.setSizePolicy(sizePolicy)
-        self.horizontal_expert_screen_smaract.setToolTip("")
-        self.horizontal_expert_screen_smaract.setAlarmSensitiveContent(False)
-        self.horizontal_expert_screen_smaract.setAlarmSensitiveBorder(True)
-        self.horizontal_expert_screen_smaract.setChannel("")
-        self.horizontal_expert_screen_smaract.setFilenames(
-            ["pcdswidgets/ui/motion/smaract/smaract_open_loop_context_double.ui"]
-        )
-        self.horizontal_expert_screen_smaract.setTitles([])
-        self.horizontal_expert_screen_smaract.setShowIcon(True)
-        self.horizontal_expert_screen_smaract.setRecursiveDisplaySearch(False)
-        self.horizontal_expert_screen_smaract.setOpenInNewWindow(True)
-        self.horizontal_expert_screen_smaract.setPasswordProtected(False)
-        self.horizontal_expert_screen_smaract.setPassword("")
-        self.horizontal_expert_screen_smaract.setProtectedPassword("")
-        self.horizontal_expert_screen_smaract.setFollowSymlinks(False)
         self.horizontal_expert_screen_smaract.setObjectName("horizontal_expert_screen_smaract")
         self.horizontal_expert_layout.addWidget(self.horizontal_expert_screen_smaract)
         self.gridLayout_2.addLayout(self.horizontal_expert_layout, 3, 1, 1, 1)
@@ -525,11 +495,9 @@ class Ui_Form(object):
         self.vertical_expert_screen_smaract.setPyDMToolTip(
             _translate("Form", "Open expert screen for the vertical axis")
         )
-        self.vertical_expert_screen_smaract.setPyDMIcon(_translate("Form", "cog"))
         self.horizontal_invert.setText(_translate("Form", "Invert"))
         self.horizontal_expert_screen_motor.setPyDMToolTip(_translate("Form", "Open expert screen for horizontal axis"))
         self.horizontal_expert_screen_motor.setPyDMIcon(_translate("Form", "cog"))
         self.horizontal_expert_screen_smaract.setPyDMToolTip(
             _translate("Form", "Open expert screen for horizontal axis")
         )
-        self.horizontal_expert_screen_smaract.setPyDMIcon(_translate("Form", "cog"))

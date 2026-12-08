@@ -47,6 +47,7 @@ SCREEN_PATHS = {
 }
 WIDGET_PATHS = {
     "AcquisitionControlFull": "pcdswidgets.imaging.common.acquisition_control_full:AcquisitionControlFull",
+    "AlarmSummaryLED": "pcdswidgets.common.tools.alarm_summary_led:AlarmSummaryLED",
     "ApertureValve": "pcdswidgets.vacuum.valves:ApertureValve",
     "CameraViewerStretch": "pcdswidgets.imaging.common.camera_viewer_stretch:CameraViewerStretch",
     "CapacitanceManometerGauge": "pcdswidgets.vacuum.gauges:CapacitanceManometerGauge",
@@ -63,8 +64,8 @@ WIDGET_PATHS = {
     "EpicsRoiFull": "pcdswidgets.imaging.common.epics_roi_full:EpicsRoiFull",
     "EthercatTerminalStateDoubleRow": "pcdswidgets.common.ethercat.ethercat_terminal_state_double_row:EthercatTerminalStateDoubleRow",
     "EthercatTerminalStatesStretch": "pcdswidgets.common.ethercat.ethercat_terminal_states_stretch:EthercatTerminalStatesStretch",
-    "ExpertScreenLauncher": "pcdswidgets.common.tools.expert_screen_launcher:ExpertScreenLauncher",
     "ExpandableByteIndicator": "pcdswidgets.common.tools.expandable_byte_indicator:ExpandableByteIndicator",
+    "ExpertScreenLauncher": "pcdswidgets.common.tools.expert_screen_launcher:ExpertScreenLauncher",
     "ExposureTimingControlFull": "pcdswidgets.imaging.common.exposure_timing_control_full:ExposureTimingControlFull",
     "FastShutter": "pcdswidgets.vacuum.valves:FastShutter",
     "FeatureFinder": "pcdswidgets.common.tools.feature_finder:FeatureFinder",
