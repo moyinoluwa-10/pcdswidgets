@@ -34,7 +34,7 @@ class MotorTipTiltDoubleBase(DesignerWidget):
     frame: "QtWidgets.QFrame"
     gridLayoutWidget: "QtWidgets.QWidget"
     horizontal_expert_screen_motor: "PyDMShellCommand"
-    horizontal_expert_screen_smaract: "PyDMRelatedDisplayButton"
+    horizontal_expert_screen_smaract: "ExpertScreenLauncher"
     horizontal_frame: "QtWidgets.QFrame"
     horizontal_invert: "QtWidgets.QCheckBox"
     horizontal_label: "PyDMLabel"
@@ -47,7 +47,7 @@ class MotorTipTiltDoubleBase(DesignerWidget):
     step_up: "PyDMPushButton"
     stop: "PyDMPushButton"
     vertical_expert_screen_motor: "PyDMShellCommand"
-    vertical_expert_screen_smaract: "PyDMRelatedDisplayButton"
+    vertical_expert_screen_smaract: "ExpertScreenLauncher"
     vertical_frame: "QtWidgets.QFrame"
     vertical_invert: "QtWidgets.QCheckBox"
     vertical_label: "PyDMLabel"
@@ -106,12 +106,7 @@ class MotorTipTiltDoubleBase(DesignerWidget):
             ),
         ],
         "horizontal_expert_screen_smaract": [
-            (
-                "macros",
-                [
-                    """{"motor": "${horizontal_motor}"}""",
-                ],
-            ),
+            ("prefix", """${horizontal_motor}"""),
         ],
         "horizontal_label": [
             ("channel", """ca://${horizontal_motor}.DESC"""),
@@ -128,12 +123,7 @@ class MotorTipTiltDoubleBase(DesignerWidget):
             ),
         ],
         "vertical_expert_screen_smaract": [
-            (
-                "macros",
-                [
-                    """{"motor": "${vertical_motor}"}""",
-                ],
-            ),
+            ("prefix", """${vertical_motor}"""),
         ],
         "vertical_label": [
             ("channel", """ca://${vertical_motor}.DESC"""),

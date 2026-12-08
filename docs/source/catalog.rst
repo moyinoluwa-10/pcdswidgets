@@ -287,11 +287,13 @@ Common: pcdswidgets/ui/motion/common
        | including motor temperature interlock
      - .. image:: /_static/catalog/motor_classic_row.png
    * - :any:`MotorTipTiltDouble`
-     - | Tip/tilt motion control for two motors. Set "motor_style" to
+     - | Tip/tilt motion control for two motors in the "double" layout.
+       | Same widget as MotorTipTiltFull. Set "motor_style" to
        | drive standard motor record or SmarAct step fields.
      - .. image:: /_static/catalog/motor_tip_tilt_double.png
    * - :any:`MotorTipTiltFull`
-     - | Full tip/tilt motion control layout. Set "motor_style" to
+     - | Tip/tilt motion control for two motors in the "full" layout.
+       | Same widget as MotorTipTiltDouble. Set "motor_style" to
        | drive standard motor record or SmarAct step fields.
      - .. image:: /_static/catalog/motor_tip_tilt_full.png
    * - :any:`SvgMultiStateLED`
