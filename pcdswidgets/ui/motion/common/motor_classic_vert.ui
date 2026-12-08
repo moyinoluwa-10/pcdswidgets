@@ -115,7 +115,7 @@
               <bool>false</bool>
              </property>
              <property name="channel">
-              <string>ca://${motor}.VAL</string>
+              <string>ca://${MOTOR}.VAL</string>
              </property>
             </widget>
            </item>
@@ -156,10 +156,58 @@ background-color: rgb(250, 250, 250);</string>
              <property name="text">
               <string/>
              </property>
+             <property name="alarmSensitiveContent">
+              <bool>false</bool>
+             </property>
+             <property name="alarmSensitiveBorder">
+              <bool>true</bool>
+             </property>
+             <property name="PyDMToolTip">
+              <string/>
+             </property>
+             <property name="channel">
+              <string/>
+             </property>
+             <property name="PyDMIcon">
+              <string/>
+             </property>
+             <property name="showConfirmDialog">
+              <bool>false</bool>
+             </property>
+             <property name="runCommandsInFullShell">
+              <bool>false</bool>
+             </property>
+             <property name="confirmMessage">
+              <string>Are you sure you want to proceed?</string>
+             </property>
+             <property name="environmentVariables">
+              <string/>
+             </property>
+             <property name="showIcon">
+              <bool>true</bool>
+             </property>
+             <property name="allowMultipleExecutions">
+              <bool>false</bool>
+             </property>
+             <property name="titles">
+              <stringlist/>
+             </property>
              <property name="commands">
               <stringlist>
                <string>motor-expert-screen ${MOTOR}</string>
               </stringlist>
+             </property>
+             <property name="passwordProtected">
+              <bool>false</bool>
+             </property>
+             <property name="password">
+              <string/>
+             </property>
+             <property name="protectedPassword">
+              <string/>
+             </property>
+             <property name="showCurrentlyRunningIndication">
+              <bool>false</bool>
              </property>
             </widget>
            </item>
@@ -181,7 +229,7 @@ background-color: rgb(250, 250, 250);</string>
               <bool>false</bool>
              </property>
              <property name="channel">
-              <string>ca://${motor}:SET_AMPLIFIER</string>
+              <string>ca://${MOTOR}:SET_AMPLIFIER</string>
              </property>
              <property name="items">
               <stringlist/>
@@ -242,7 +290,7 @@ background-color: rgb(250, 250, 250);</string>
               <bool>false</bool>
              </property>
              <property name="channel">
-              <string>ca://${motor}.STOP</string>
+              <string>ca://${MOTOR}.STOP</string>
              </property>
              <property name="PyDMIcon">
               <string>stop</string>
@@ -319,7 +367,7 @@ background-color: rgb(250, 250, 250);</string>
               <bool>false</bool>
              </property>
              <property name="channel">
-              <string>ca://${motor}.TWR</string>
+              <string>ca://${MOTOR}.TWR</string>
              </property>
              <property name="PyDMIcon">
               <string>minus</string>
@@ -381,7 +429,7 @@ background-color: rgb(250, 250, 250);</string>
               <string>Hit High Limit Switch</string>
              </property>
              <property name="channel">
-              <string>ca://${motor}.HLS</string>
+              <string>ca://${MOTOR}.HLS</string>
              </property>
              <property name="blinkOnChange">
               <bool>false</bool>
@@ -451,7 +499,7 @@ background-color: rgb(250, 250, 250);</string>
               <bool>false</bool>
              </property>
              <property name="channel">
-              <string>ca://${motor}.TWV</string>
+              <string>ca://${MOTOR}.TWV</string>
              </property>
             </widget>
            </item>
@@ -476,7 +524,7 @@ background-color: rgb(250, 250, 250);</string>
               <string>Hit Low Limit Switch</string>
              </property>
              <property name="channel">
-              <string>ca://${motor}.LLS</string>
+              <string>ca://${MOTOR}.LLS</string>
              </property>
              <property name="blinkOnChange">
               <bool>false</bool>
@@ -552,7 +600,7 @@ background-color: rgb(250, 250, 250);</string>
               <bool>false</bool>
              </property>
              <property name="channel">
-              <string>ca://${motor}.TWF</string>
+              <string>ca://${MOTOR}.TWF</string>
              </property>
              <property name="PyDMIcon">
               <string>plus</string>
@@ -629,7 +677,7 @@ background-color: rgb(250, 250, 250);</string>
               <string>Current motor position</string>
              </property>
              <property name="channel">
-              <string>ca://${motor}.RBV</string>
+              <string>ca://${MOTOR}.RBV</string>
              </property>
              <property name="enableRichText">
               <bool>false</bool>
@@ -655,7 +703,10 @@ background-color: rgb(250, 250, 250);</string>
               <string>Current motor status. See .MSTA field for more info</string>
              </property>
              <property name="channel">
-              <string>ca://${motor}.MSTA</string>
+              <string>ca://${MOTOR}.MSTA</string>
+             </property>
+             <property name="motor" stdset="0">
+              <string>${MOTOR}</string>
              </property>
             </widget>
            </item>
@@ -708,7 +759,7 @@ background-color: rgb(250, 250, 250);</string>
               <string>Description of the motor</string>
              </property>
              <property name="channel">
-              <string>ca://${motor}.DESC</string>
+              <string>ca://${MOTOR}.DESC</string>
              </property>
              <property name="enableRichText">
               <bool>false</bool>

@@ -43,7 +43,8 @@ class MotorClassicFullBase(DesignerWidget):
     PyDMPushButton_twkR: "PyDMPushButton"
     PyDMShellCommand_expert: "PyDMShellCommand"
     amplifier_label: "QtWidgets.QLabel"
-    amplifier_set: "PyDMEnumButton"
+    amplifier_set: "PyDMEnumComboBox"
+    amplifier_widget: "QtWidgets.QWidget"
     calibrated_bool: "PyDMByteIndicator"
     gridFrame: "QtWidgets.QFrame"
     has_encoder_bool: "PyDMByteIndicator"
@@ -54,22 +55,22 @@ class MotorClassicFullBase(DesignerWidget):
     ui_form = Ui_Form
     _macro_to_widget = {
         "MOTOR": [
-            "PyDMLabel_name",
-            "amplifier_set",
             "PyDMByteIndicator_lls",
             "PyDMLabel_rbv",
             "PyDMLabel_egu",
             "PyDMByteIndicator_hls",
             "PyDMLineEdit_setpoint",
-            "PyDMPushButton_stop",
-            "PyDMShellCommand_expert",
-            "referenced_bool",
-            "has_encoder_bool",
-            "calibrated_bool",
-            "msta_led",
+            "PyDMLabel_name",
             "PyDMPushButton_twkL",
             "PyDMLineEdit_twVal",
             "PyDMPushButton_twkR",
+            "msta_led",
+            "referenced_bool",
+            "has_encoder_bool",
+            "calibrated_bool",
+            "PyDMPushButton_stop",
+            "PyDMShellCommand_expert",
+            "amplifier_set",
         ],
     }
     _widget_to_macro = {

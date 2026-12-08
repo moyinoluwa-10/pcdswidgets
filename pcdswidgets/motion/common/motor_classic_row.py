@@ -113,7 +113,7 @@ class MotorClassicRow(MotorClassicRowBase):
             case MotorTypes.SMARACT:
                 self.toggle_smaract_widgets(show=True)
                 self.new_expert_command_template("pcdswidgets-show MotorExpertScreenSmaract --motor {motor}")
-                self.PyDMShellCommand_expert.show()
+                self.PyDMShellCommand.show()
             case _:
                 self.toggle_smaract_widgets(show=False)
                 self.PyDMShellCommand.hide()
