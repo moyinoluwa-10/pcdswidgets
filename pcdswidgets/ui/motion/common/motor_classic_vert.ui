@@ -119,202 +119,105 @@
              </property>
             </widget>
            </item>
-           <item row="0" column="2" alignment="Qt::AlignLeft">
-            <widget class="PyDMByteIndicator" name="pos_HLS_led">
-             <property name="maximumSize">
-              <size>
-               <width>15</width>
-               <height>15</height>
-              </size>
-             </property>
-             <property name="toolTip">
-              <string/>
-             </property>
-             <property name="alarmSensitiveContent">
-              <bool>false</bool>
-             </property>
-             <property name="alarmSensitiveBorder">
-              <bool>true</bool>
-             </property>
-             <property name="PyDMToolTip">
-              <string>Hit High Limit Switch</string>
-             </property>
-             <property name="channel">
-              <string>ca://${motor}.HLS</string>
-             </property>
-             <property name="blinkOnChange">
-              <bool>false</bool>
-             </property>
-             <property name="toggleMode">
-              <bool>false</bool>
-             </property>
-             <property name="blinkInterval">
-              <number>99</number>
-             </property>
-             <property name="onColor">
-              <color>
-               <red>255</red>
-               <green>170</green>
-               <blue>0</blue>
-              </color>
-             </property>
-             <property name="showLabels">
-              <bool>false</bool>
-             </property>
-             <property name="bigEndian">
-              <bool>false</bool>
-             </property>
-             <property name="circles">
-              <bool>false</bool>
-             </property>
-             <property name="numBits">
-              <number>1</number>
-             </property>
-             <property name="shift">
-              <number>0</number>
-             </property>
-             <property name="labels">
-              <stringlist>
-               <string>Bit 0</string>
-              </stringlist>
+           <item row="4" column="0">
+            <widget class="QLabel" name="amplifier_label">
+             <property name="text">
+              <string>Amplifier</string>
              </property>
             </widget>
            </item>
-           <item row="0" column="0" alignment="Qt::AlignRight">
-            <widget class="PyDMByteIndicator" name="pos_LLS_led">
-             <property name="maximumSize">
-              <size>
-               <width>15</width>
-               <height>15</height>
-              </size>
+           <item row="4" column="2">
+            <widget class="PyDMShellCommand" name="PyDMShellCommand_expert">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
              </property>
-             <property name="toolTip">
-              <string/>
-             </property>
-             <property name="alarmSensitiveContent">
-              <bool>false</bool>
-             </property>
-             <property name="alarmSensitiveBorder">
-              <bool>true</bool>
-             </property>
-             <property name="PyDMToolTip">
-              <string>Hit Low Limit Switch</string>
-             </property>
-             <property name="channel">
-              <string>ca://${motor}.LLS</string>
-             </property>
-             <property name="blinkOnChange">
-              <bool>false</bool>
-             </property>
-             <property name="toggleMode">
-              <bool>false</bool>
-             </property>
-             <property name="blinkInterval">
-              <number>99</number>
-             </property>
-             <property name="onColor">
-              <color>
-               <red>255</red>
-               <green>170</green>
-               <blue>0</blue>
-              </color>
-             </property>
-             <property name="showLabels">
-              <bool>false</bool>
-             </property>
-             <property name="bigEndian">
-              <bool>false</bool>
-             </property>
-             <property name="circles">
-              <bool>false</bool>
-             </property>
-             <property name="numBits">
-              <number>1</number>
-             </property>
-             <property name="shift">
-              <number>0</number>
-             </property>
-             <property name="labels">
-              <stringlist>
-               <string>Bit 0</string>
-              </stringlist>
-             </property>
-            </widget>
-           </item>
-           <item row="2" column="2">
-            <widget class="PyDMPushButton" name="tweak_fwd">
              <property name="minimumSize">
               <size>
-               <width>50</width>
+               <width>30</width>
                <height>0</height>
               </size>
              </property>
              <property name="maximumSize">
               <size>
-               <width>0</width>
-               <height>25</height>
+               <width>60</width>
+               <height>16777215</height>
               </size>
              </property>
              <property name="toolTip">
               <string/>
              </property>
-             <property name="iconSize">
-              <size>
-               <width>50</width>
-               <height>25</height>
-              </size>
+             <property name="styleSheet">
+              <string notr="true">color: rgb(43,43,43);
+background-color: rgb(250, 250, 250);</string>
+             </property>
+             <property name="text">
+              <string/>
+             </property>
+             <property name="commands">
+              <stringlist>
+               <string>motor-expert-screen ${MOTOR}</string>
+              </stringlist>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="PyDMEnumButton" name="amplifier_set">
+             <property name="toolTip">
+              <string/>
              </property>
              <property name="alarmSensitiveContent">
               <bool>false</bool>
              </property>
              <property name="alarmSensitiveBorder">
-              <bool>false</bool>
+              <bool>true</bool>
              </property>
              <property name="PyDMToolTip">
-              <string>Move the motor by +TWV (tweak value)</string>
+              <string>Toggle the Amplifier Enable state. No moves can execute when disabled. See :STATE_RBV for more details on current amplifier state.</string>
              </property>
              <property name="monitorDisp">
               <bool>false</bool>
              </property>
              <property name="channel">
-              <string>ca://${motor}.TWF</string>
+              <string>ca://${motor}:SET_AMPLIFIER</string>
              </property>
-             <property name="PyDMIcon">
-              <string>plus</string>
+             <property name="items">
+              <stringlist/>
              </property>
-             <property name="PyDMIconColor">
-              <color>
-               <red>36</red>
-               <green>36</green>
-               <blue>36</blue>
-              </color>
-             </property>
-             <property name="passwordProtected">
+             <property name="useCustomOrder">
               <bool>false</bool>
              </property>
-             <property name="password">
-              <string/>
+             <property name="invertOrder">
+              <bool>true</bool>
              </property>
-             <property name="protectedPassword">
-              <string/>
+             <property name="customOrder" stdset="0">
+              <stringlist/>
              </property>
-             <property name="showConfirmDialog">
-              <bool>false</bool>
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
              </property>
-             <property name="confirmMessage">
-              <string>Are you sure you want to proceed?</string>
+             <property name="marginTop">
+              <number>0</number>
              </property>
-             <property name="pressValue">
-              <string>1</string>
+             <property name="marginBottom">
+              <number>0</number>
              </property>
-             <property name="releaseValue">
-              <string>None</string>
+             <property name="marginLeft">
+              <number>9</number>
              </property>
-             <property name="relativeChange">
-              <bool>false</bool>
+             <property name="marginRight">
+              <number>9</number>
              </property>
-             <property name="writeWhenRelease">
-              <bool>false</bool>
+             <property name="horizontalSpacing">
+              <number>6</number>
+             </property>
+             <property name="verticalSpacing">
+              <number>6</number>
+             </property>
+             <property name="checkable">
+              <bool>true</bool>
              </property>
             </widget>
            </item>
@@ -457,6 +360,67 @@
              </property>
             </widget>
            </item>
+           <item row="0" column="2" alignment="Qt::AlignLeft">
+            <widget class="PyDMByteIndicator" name="pos_HLS_led">
+             <property name="maximumSize">
+              <size>
+               <width>15</width>
+               <height>15</height>
+              </size>
+             </property>
+             <property name="toolTip">
+              <string/>
+             </property>
+             <property name="alarmSensitiveContent">
+              <bool>false</bool>
+             </property>
+             <property name="alarmSensitiveBorder">
+              <bool>true</bool>
+             </property>
+             <property name="PyDMToolTip">
+              <string>Hit High Limit Switch</string>
+             </property>
+             <property name="channel">
+              <string>ca://${motor}.HLS</string>
+             </property>
+             <property name="blinkOnChange">
+              <bool>false</bool>
+             </property>
+             <property name="toggleMode">
+              <bool>false</bool>
+             </property>
+             <property name="blinkInterval">
+              <number>99</number>
+             </property>
+             <property name="onColor">
+              <color>
+               <red>255</red>
+               <green>170</green>
+               <blue>0</blue>
+              </color>
+             </property>
+             <property name="showLabels">
+              <bool>false</bool>
+             </property>
+             <property name="bigEndian">
+              <bool>false</bool>
+             </property>
+             <property name="circles">
+              <bool>false</bool>
+             </property>
+             <property name="numBits">
+              <number>1</number>
+             </property>
+             <property name="shift">
+              <number>0</number>
+             </property>
+             <property name="labels">
+              <stringlist>
+               <string>Bit 0</string>
+              </stringlist>
+             </property>
+            </widget>
+           </item>
            <item row="2" column="1">
             <widget class="PyDMLineEdit" name="pos_tweak_set">
              <property name="toolTip">
@@ -488,6 +452,144 @@
              </property>
              <property name="channel">
               <string>ca://${motor}.TWV</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="0" alignment="Qt::AlignRight">
+            <widget class="PyDMByteIndicator" name="pos_LLS_led">
+             <property name="maximumSize">
+              <size>
+               <width>15</width>
+               <height>15</height>
+              </size>
+             </property>
+             <property name="toolTip">
+              <string/>
+             </property>
+             <property name="alarmSensitiveContent">
+              <bool>false</bool>
+             </property>
+             <property name="alarmSensitiveBorder">
+              <bool>true</bool>
+             </property>
+             <property name="PyDMToolTip">
+              <string>Hit Low Limit Switch</string>
+             </property>
+             <property name="channel">
+              <string>ca://${motor}.LLS</string>
+             </property>
+             <property name="blinkOnChange">
+              <bool>false</bool>
+             </property>
+             <property name="toggleMode">
+              <bool>false</bool>
+             </property>
+             <property name="blinkInterval">
+              <number>99</number>
+             </property>
+             <property name="onColor">
+              <color>
+               <red>255</red>
+               <green>170</green>
+               <blue>0</blue>
+              </color>
+             </property>
+             <property name="showLabels">
+              <bool>false</bool>
+             </property>
+             <property name="bigEndian">
+              <bool>false</bool>
+             </property>
+             <property name="circles">
+              <bool>false</bool>
+             </property>
+             <property name="numBits">
+              <number>1</number>
+             </property>
+             <property name="shift">
+              <number>0</number>
+             </property>
+             <property name="labels">
+              <stringlist>
+               <string>Bit 0</string>
+              </stringlist>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="2">
+            <widget class="PyDMPushButton" name="tweak_fwd">
+             <property name="minimumSize">
+              <size>
+               <width>50</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>0</width>
+               <height>25</height>
+              </size>
+             </property>
+             <property name="toolTip">
+              <string/>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>50</width>
+               <height>25</height>
+              </size>
+             </property>
+             <property name="alarmSensitiveContent">
+              <bool>false</bool>
+             </property>
+             <property name="alarmSensitiveBorder">
+              <bool>false</bool>
+             </property>
+             <property name="PyDMToolTip">
+              <string>Move the motor by +TWV (tweak value)</string>
+             </property>
+             <property name="monitorDisp">
+              <bool>false</bool>
+             </property>
+             <property name="channel">
+              <string>ca://${motor}.TWF</string>
+             </property>
+             <property name="PyDMIcon">
+              <string>plus</string>
+             </property>
+             <property name="PyDMIconColor">
+              <color>
+               <red>36</red>
+               <green>36</green>
+               <blue>36</blue>
+              </color>
+             </property>
+             <property name="passwordProtected">
+              <bool>false</bool>
+             </property>
+             <property name="password">
+              <string/>
+             </property>
+             <property name="protectedPassword">
+              <string/>
+             </property>
+             <property name="showConfirmDialog">
+              <bool>false</bool>
+             </property>
+             <property name="confirmMessage">
+              <string>Are you sure you want to proceed?</string>
+             </property>
+             <property name="pressValue">
+              <string>1</string>
+             </property>
+             <property name="releaseValue">
+              <string>None</string>
+             </property>
+             <property name="relativeChange">
+              <bool>false</bool>
+             </property>
+             <property name="writeWhenRelease">
+              <bool>false</bool>
              </property>
             </widget>
            </item>
@@ -531,108 +633,6 @@
              </property>
              <property name="enableRichText">
               <bool>false</bool>
-             </property>
-            </widget>
-           </item>
-           <item row="4" column="0">
-            <widget class="QLabel" name="amplifier_label">
-             <property name="text">
-              <string>Amplifier</string>
-             </property>
-            </widget>
-           </item>
-           <item row="4" column="1">
-            <widget class="PyDMEnumButton" name="amplifier_set">
-             <property name="toolTip">
-              <string/>
-             </property>
-             <property name="alarmSensitiveContent">
-              <bool>false</bool>
-             </property>
-             <property name="alarmSensitiveBorder">
-              <bool>true</bool>
-             </property>
-             <property name="PyDMToolTip">
-              <string>Toggle the Amplifier Enable state. No moves can execute when disabled. See :STATE_RBV for more details on current amplifier state.</string>
-             </property>
-             <property name="monitorDisp">
-              <bool>false</bool>
-             </property>
-             <property name="channel">
-              <string>ca://${motor}:SET_AMPLIFIER</string>
-             </property>
-             <property name="items">
-              <stringlist/>
-             </property>
-             <property name="useCustomOrder">
-              <bool>false</bool>
-             </property>
-             <property name="invertOrder">
-              <bool>true</bool>
-             </property>
-             <property name="customOrder" stdset="0">
-              <stringlist/>
-             </property>
-             <property name="orientation">
-              <enum>Qt::Horizontal</enum>
-             </property>
-             <property name="marginTop">
-              <number>0</number>
-             </property>
-             <property name="marginBottom">
-              <number>0</number>
-             </property>
-             <property name="marginLeft">
-              <number>9</number>
-             </property>
-             <property name="marginRight">
-              <number>9</number>
-             </property>
-             <property name="horizontalSpacing">
-              <number>6</number>
-             </property>
-             <property name="verticalSpacing">
-              <number>6</number>
-             </property>
-             <property name="checkable">
-              <bool>true</bool>
-             </property>
-            </widget>
-           </item>
-           <item row="4" column="2">
-            <widget class="PyDMShellCommand" name="PyDMShellCommand_expert">
-             <property name="sizePolicy">
-              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-               <horstretch>0</horstretch>
-               <verstretch>0</verstretch>
-              </sizepolicy>
-             </property>
-             <property name="minimumSize">
-              <size>
-               <width>30</width>
-               <height>0</height>
-              </size>
-             </property>
-             <property name="maximumSize">
-              <size>
-               <width>60</width>
-               <height>16777215</height>
-              </size>
-             </property>
-             <property name="toolTip">
-              <string/>
-             </property>
-             <property name="styleSheet">
-              <string notr="true">color: rgb(43,43,43);
-background-color: rgb(250, 250, 250);</string>
-             </property>
-             <property name="text">
-              <string/>
-             </property>
-             <property name="commands">
-              <stringlist>
-               <string>motor-expert-screen ${MOTOR}</string>
-              </stringlist>
              </property>
             </widget>
            </item>
@@ -718,188 +718,203 @@ background-color: rgb(250, 250, 250);</string>
           </layout>
          </item>
          <item row="2" column="0">
-          <layout class="QGridLayout" name="smaract_led_layout">
-           <item row="0" column="2">
-            <widget class="PyDMByteIndicator" name="referenced_bool">
-             <property name="sizePolicy">
-              <sizepolicy hsizetype="Fixed" vsizetype="Minimum">
-               <horstretch>0</horstretch>
-               <verstretch>0</verstretch>
-              </sizepolicy>
-             </property>
-             <property name="maximumSize">
-              <size>
-               <width>125</width>
-               <height>18</height>
-              </size>
-             </property>
-             <property name="toolTip">
-              <string/>
-             </property>
-             <property name="alarmSensitiveContent">
-              <bool>false</bool>
-             </property>
-             <property name="alarmSensitiveBorder">
-              <bool>true</bool>
-             </property>
-             <property name="PyDMToolTip">
-              <string>Positioner is homed</string>
-             </property>
-             <property name="channel">
-              <string>ca://${motor}:STATE_RBV.B7</string>
-             </property>
-             <property name="blinkOnChange">
-              <bool>false</bool>
-             </property>
-             <property name="toggleMode">
-              <bool>false</bool>
-             </property>
-             <property name="blinkInterval">
-              <number>99</number>
-             </property>
-             <property name="showLabels">
-              <bool>true</bool>
-             </property>
-             <property name="bigEndian">
-              <bool>false</bool>
-             </property>
-             <property name="circles">
-              <bool>false</bool>
-             </property>
-             <property name="numBits">
-              <number>1</number>
-             </property>
-             <property name="shift">
-              <number>0</number>
-             </property>
-             <property name="labels">
-              <stringlist>
-               <string>Homed</string>
-              </stringlist>
-             </property>
-            </widget>
-           </item>
-           <item row="0" column="1">
-            <widget class="PyDMByteIndicator" name="calibrated_bool">
-             <property name="sizePolicy">
-              <sizepolicy hsizetype="Fixed" vsizetype="Minimum">
-               <horstretch>0</horstretch>
-               <verstretch>0</verstretch>
-              </sizepolicy>
-             </property>
-             <property name="maximumSize">
-              <size>
-               <width>125</width>
-               <height>18</height>
-              </size>
-             </property>
-             <property name="toolTip">
-              <string/>
-             </property>
-             <property name="alarmSensitiveContent">
-              <bool>false</bool>
-             </property>
-             <property name="alarmSensitiveBorder">
-              <bool>true</bool>
-             </property>
-             <property name="PyDMToolTip">
-              <string>Encoder is calibrated</string>
-             </property>
-             <property name="channel">
-              <string>ca://${motor}:STATE_RBV.B6</string>
-             </property>
-             <property name="blinkOnChange">
-              <bool>false</bool>
-             </property>
-             <property name="toggleMode">
-              <bool>false</bool>
-             </property>
-             <property name="blinkInterval">
-              <number>99</number>
-             </property>
-             <property name="showLabels">
-              <bool>true</bool>
-             </property>
-             <property name="bigEndian">
-              <bool>false</bool>
-             </property>
-             <property name="circles">
-              <bool>false</bool>
-             </property>
-             <property name="numBits">
-              <number>1</number>
-             </property>
-             <property name="shift">
-              <number>0</number>
-             </property>
-             <property name="labels">
-              <stringlist>
-               <string>Calibrated</string>
-              </stringlist>
-             </property>
-            </widget>
-           </item>
-           <item row="0" column="0">
-            <widget class="PyDMByteIndicator" name="has_encoder_bool">
-             <property name="sizePolicy">
-              <sizepolicy hsizetype="Fixed" vsizetype="Minimum">
-               <horstretch>0</horstretch>
-               <verstretch>0</verstretch>
-              </sizepolicy>
-             </property>
-             <property name="maximumSize">
-              <size>
-               <width>125</width>
-               <height>18</height>
-              </size>
-             </property>
-             <property name="toolTip">
-              <string/>
-             </property>
-             <property name="alarmSensitiveContent">
-              <bool>false</bool>
-             </property>
-             <property name="alarmSensitiveBorder">
-              <bool>true</bool>
-             </property>
-             <property name="PyDMToolTip">
-              <string>Positioner has an encoder present</string>
-             </property>
-             <property name="channel">
-              <string>ca://${motor}:STATE_RBV.B5</string>
-             </property>
-             <property name="blinkOnChange">
-              <bool>false</bool>
-             </property>
-             <property name="toggleMode">
-              <bool>false</bool>
-             </property>
-             <property name="blinkInterval">
-              <number>99</number>
-             </property>
-             <property name="showLabels">
-              <bool>true</bool>
-             </property>
-             <property name="bigEndian">
-              <bool>false</bool>
-             </property>
-             <property name="circles">
-              <bool>false</bool>
-             </property>
-             <property name="numBits">
-              <number>1</number>
-             </property>
-             <property name="shift">
-              <number>0</number>
-             </property>
-             <property name="labels">
-              <stringlist>
-               <string>Encoder</string>
-              </stringlist>
-             </property>
-            </widget>
-           </item>
-          </layout>
+          <widget class="QWidget" name="smaract_led_widget" native="true">
+           <layout class="QGridLayout" name="smaract_led_layout">
+            <item row="0" column="3">
+             <widget class="PyDMByteIndicator" name="referenced_bool">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Minimum">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>125</width>
+                <height>15</height>
+               </size>
+              </property>
+              <property name="toolTip">
+               <string/>
+              </property>
+              <property name="alarmSensitiveContent">
+               <bool>false</bool>
+              </property>
+              <property name="alarmSensitiveBorder">
+               <bool>true</bool>
+              </property>
+              <property name="PyDMToolTip">
+               <string>Positioner is homed</string>
+              </property>
+              <property name="channel">
+               <string>ca://${MOTOR}:STATE_RBV.B7</string>
+              </property>
+              <property name="blinkOnChange">
+               <bool>false</bool>
+              </property>
+              <property name="toggleMode">
+               <bool>false</bool>
+              </property>
+              <property name="blinkInterval">
+               <number>99</number>
+              </property>
+              <property name="showLabels">
+               <bool>true</bool>
+              </property>
+              <property name="bigEndian">
+               <bool>false</bool>
+              </property>
+              <property name="circles">
+               <bool>false</bool>
+              </property>
+              <property name="numBits">
+               <number>1</number>
+              </property>
+              <property name="shift">
+               <number>0</number>
+              </property>
+              <property name="labels">
+               <stringlist>
+                <string>Homed</string>
+               </stringlist>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="2">
+             <widget class="PyDMByteIndicator" name="calibrated_bool">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Minimum">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>125</width>
+                <height>15</height>
+               </size>
+              </property>
+              <property name="toolTip">
+               <string/>
+              </property>
+              <property name="alarmSensitiveContent">
+               <bool>false</bool>
+              </property>
+              <property name="alarmSensitiveBorder">
+               <bool>true</bool>
+              </property>
+              <property name="PyDMToolTip">
+               <string>Encoder is calibrated</string>
+              </property>
+              <property name="channel">
+               <string>ca://${MOTOR}:STATE_RBV.B6</string>
+              </property>
+              <property name="blinkOnChange">
+               <bool>false</bool>
+              </property>
+              <property name="toggleMode">
+               <bool>false</bool>
+              </property>
+              <property name="blinkInterval">
+               <number>99</number>
+              </property>
+              <property name="showLabels">
+               <bool>true</bool>
+              </property>
+              <property name="bigEndian">
+               <bool>false</bool>
+              </property>
+              <property name="circles">
+               <bool>false</bool>
+              </property>
+              <property name="numBits">
+               <number>1</number>
+              </property>
+              <property name="shift">
+               <number>0</number>
+              </property>
+              <property name="labels">
+               <stringlist>
+                <string>Calibrated</string>
+               </stringlist>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="PyDMByteIndicator" name="has_encoder_bool">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Minimum">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>125</width>
+                <height>15</height>
+               </size>
+              </property>
+              <property name="toolTip">
+               <string/>
+              </property>
+              <property name="alarmSensitiveContent">
+               <bool>false</bool>
+              </property>
+              <property name="alarmSensitiveBorder">
+               <bool>true</bool>
+              </property>
+              <property name="PyDMToolTip">
+               <string>Positioner has an encoder present</string>
+              </property>
+              <property name="channel">
+               <string>ca://${MOTOR}:STATE_RBV.B5</string>
+              </property>
+              <property name="blinkOnChange">
+               <bool>false</bool>
+              </property>
+              <property name="toggleMode">
+               <bool>false</bool>
+              </property>
+              <property name="blinkInterval">
+               <number>99</number>
+              </property>
+              <property name="showLabels">
+               <bool>true</bool>
+              </property>
+              <property name="bigEndian">
+               <bool>false</bool>
+              </property>
+              <property name="circles">
+               <bool>false</bool>
+              </property>
+              <property name="numBits">
+               <number>1</number>
+              </property>
+              <property name="shift">
+               <number>0</number>
+              </property>
+              <property name="labels">
+               <stringlist>
+                <string>Encoder</string>
+               </stringlist>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="0">
+             <spacer name="horizontalSpacer_2">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </widget>
          </item>
         </layout>
        </widget>
