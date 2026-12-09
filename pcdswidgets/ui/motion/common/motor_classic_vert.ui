@@ -275,7 +275,11 @@ background-color: rgb(250, 250, 250);</string>
               <string/>
              </property>
              <property name="styleSheet">
-              <string notr="true">background-color: rgb(170, 0, 0);</string>
+              <string notr="true">background-color: rgb(170, 0, 0);
+color: rgb(255, 255, 255);</string>
+             </property>
+             <property name="text">
+              <string>Stop</string>
              </property>
              <property name="alarmSensitiveContent">
               <bool>false</bool>
@@ -293,7 +297,7 @@ background-color: rgb(250, 250, 250);</string>
               <string>ca://${MOTOR}.STOP</string>
              </property>
              <property name="PyDMIcon">
-              <string>stop</string>
+              <string/>
              </property>
              <property name="PyDMIconColor">
               <color>
