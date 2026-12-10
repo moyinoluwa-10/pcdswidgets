@@ -174,6 +174,12 @@ Tools: pcdswidgets/common/tools
    * - Widget
      - Function
      - Example
+   * - :any:`AlarmSummaryLED`
+     - | Status glyph showing the worst alarm severity across a list
+       | of PVs (``alarmChannels``). Each level has its own shape and
+       | colour. A disconnected PV counts as the worst state. Hover
+       | to list the PVs that aren't OK.
+     - .. image:: /_static/catalog/alarm_summary_led.png
    * - :any:`ExpandableByteIndicator`
      - | Compact row of bit indicators for a bitmask PV.
        | Click to open a popup listing each labeled bit.
@@ -281,11 +287,13 @@ Common: pcdswidgets/ui/motion/common
        | including motor temperature interlock
      - .. image:: /_static/catalog/motor_classic_row.png
    * - :any:`MotorTipTiltDouble`
-     - | Tip/tilt motion control for two motors. Set "motor_style" to
+     - | Tip/tilt motion control for two motors in the "double" layout.
+       | Same widget as MotorTipTiltFull. Set "motor_style" to
        | drive standard motor record or SmarAct step fields.
      - .. image:: /_static/catalog/motor_tip_tilt_double.png
    * - :any:`MotorTipTiltFull`
-     - | Full tip/tilt motion control layout. Set "motor_style" to
+     - | Tip/tilt motion control for two motors in the "full" layout.
+       | Same widget as MotorTipTiltDouble. Set "motor_style" to
        | drive standard motor record or SmarAct step fields.
      - .. image:: /_static/catalog/motor_tip_tilt_full.png
    * - :any:`SvgMultiStateLED`
@@ -301,7 +309,7 @@ Expert: pcdswidgets/ui/motion/expert
      - Function
      - Example
    * - :any:`MotorExpertScreenBeckhoff`
-     - Expert configuration options for Beckhoff motors.
+     - | Expert configuration and diagnostics for a Beckhoff (TwinCAT) motor.
      - .. image:: /_static/catalog/motor_expert_screen_beckhoff.png
 
 SmarAct: pcdswidgets/ui/motion/smaract

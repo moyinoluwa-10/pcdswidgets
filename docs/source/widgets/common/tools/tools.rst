@@ -9,6 +9,7 @@ These are in the `Common Tools` group in the designer widgets box.
 .. toctree::
     :maxdepth: 1
 
+    alarm_summary_led.rst
     feature_finder.rst
     view_saver.rst
     eps_byteindicator.rst
