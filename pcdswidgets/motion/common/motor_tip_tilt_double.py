@@ -1,8 +1,9 @@
-"""Module for MotorTipTiltDouble"""
+"""Tip/tilt motion control for two motor record or SmarAct axes, in the "double" layout."""
 # Originally generated from jinja template ui_main_widget.j2
 # This file can be safely edited to change the runtime behavior of the widget.
 
 import logging
+from functools import partial
 
 from qtpy.QtCore import Q_ENUMS
 
@@ -44,3 +45,21 @@ class MotorTipTiltDouble(MotorTipTiltMixin, MotorTipTiltDoubleBase):
         self._refresh_axis("horizontal")
 
     motor_style = pyqtProperty(MotorStyle, getMotorStyle, setMotorStyle)
+
+    def get_view_saver_properties(self) -> dict:
+        """Resolved ViewSaver getter/setter pairs for this widget's saved state.
+
+        getter returns a QSettings-storable value
+        setter accepts and applies raw stored value
+        """
+
+        return {
+            "horizontal_invert": (
+                partial(self._dump_checked, self.horizontal_invert),
+                partial(self._load_checked, self.horizontal_invert),
+            ),
+            "vertical_invert": (
+                partial(self._dump_checked, self.vertical_invert),
+                partial(self._load_checked, self.vertical_invert),
+            ),
+        }
