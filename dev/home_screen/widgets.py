@@ -1,22 +1,24 @@
 """
 The floor plan's clickable widgets: ``AreaButton`` (a station, area or rack) and ``IconButton`` (with its
 status dot), the menus they show (groups as sub-menus with "Open All", screens with the TabDock options,
-commands marked ↗), and the icons, by the names floorplan.yaml uses.
+commands marked ↗, a status dot on each entry that has status PVs), and the icons, by the names floorplan.yaml
+uses.
 """
 
 import functools
 import logging
+import re
 from pathlib import Path
 
 from pydm.utilities import IconFont
 from qtpy.QtCore import QEvent, QPoint, QRect, QRectF, QSize, Qt
 from qtpy.QtGui import QBrush, QColor, QIcon, QMouseEvent, QPainter, QPen
-from qtpy.QtWidgets import QMenu, QPushButton, QSizePolicy, QToolButton, QToolTip, QWidget
+from qtpy.QtWidgets import QAction, QMenu, QPushButton, QSizePolicy, QToolButton, QToolTip, QWidget
 
 import pcdswidgets
 from pcdswidgets.common.dock.tab_dock import TabDock
 
-from .alarm import PVAlarmCircle
+from .alarm import ALARM_COLORS, PVAlarmCircle
 from .openers import Opener
 
 logger = logging.getLogger(__name__)
@@ -81,9 +83,53 @@ def shutter_icon() -> QIcon:
 
 # Menus
 
+# Menu entry status dots: diameter, and the room kept for them. The room is the entry's shortcut column (the text
+# after a tab, here an em space), which QMenu and every Qt style size and right-align, stylesheet or not.
+MENU_DOT_SIZE = 9
+MENU_DOT_ROOM = "\t\u2003"
+MENU_DOT_COLORS = {level: QColor(*map(int, re.findall(r"\d+", rgba))) for level, rgba in ALARM_COLORS.items()}
+
 
 class ClickableSubmenuMenu(QMenu):
-    """A QMenu where clicking a sub-menu entry runs its default action (opens it in the dock)."""
+    """
+    A QMenu where clicking a sub-menu entry runs its default action (opens it in the dock), with a status dot on
+    each entry added with ``add_status``. The dots show the alarms of the button's status (``alarms``, shared
+    with its sub-menus), so opening a menu connects no PVs.
+    """
+
+    def __init__(self, *args, alarms: PVAlarmCircle | None = None):
+        super().__init__(*args)
+        self.alarms = alarms if alarms is not None else getattr(self.parent(), "alarms", None)
+        self.status_channels: dict[QAction, list[str]] = {}
+        if self.alarms is not None:
+            self.alarms.pv_alarm_changed.connect(self.update)
+
+    def add_status(self, action: QAction, opener: Opener):
+        """Show the worst alarm of everything ``opener`` watches on its entry, if the button watches any of it."""
+        channels = opener.all_channels()
+        if self.alarms is None or self.alarms.worst_alarm(channels) is None:
+            return
+        self.status_channels[action] = channels
+        action.setText(action.text() + MENU_DOT_ROOM)
+
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        if not self.status_channels:
+            return
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing)
+        painter.setPen(QPen(QColor(0, 0, 0), 1))
+        # The dot sits in the shortcut column, right of the text and left of the sub-menu arrow
+        right_margin = self.style().pixelMetric(self.style().PM_MenuHMargin, None, self) + 2 * MENU_DOT_SIZE + 4
+        for action, channels in self.status_channels.items():
+            level = self.alarms.worst_alarm(channels)
+            rect = self.actionGeometry(action)
+            if level is None or not rect.intersects(event.rect()):
+                continue
+            painter.setBrush(MENU_DOT_COLORS[level])
+            x = rect.right() - right_margin - MENU_DOT_SIZE
+            y = rect.center().y() - MENU_DOT_SIZE // 2
+            painter.drawEllipse(QRectF(x + 0.5, y + 0.5, MENU_DOT_SIZE, MENU_DOT_SIZE))
 
     def mousePressEvent(self, event: QMouseEvent) -> None:  # type: ignore
         if event.button() == Qt.LeftButton:
@@ -97,7 +143,7 @@ class ClickableSubmenuMenu(QMenu):
         super().mousePressEvent(event)
 
 
-def fill_menu(menu: QMenu, openers: list[Opener]):
+def fill_menu(menu: ClickableSubmenuMenu, openers: list[Opener]):
     """Add openers to a menu: groups become sub-menus, screens get the TabDock options."""
     for opener in openers:
         if opener.children:
@@ -110,12 +156,13 @@ def fill_menu(menu: QMenu, openers: list[Opener]):
                 action.setIcon(make_icon(opener.icon))
             action.setToolTip(opener.tooltip)
             action.triggered.connect(lambda _=False, o=opener: o.run())
+            menu.add_status(action, opener)
         else:
             menu.addAction(opener.title).setEnabled(False)
     menu.setToolTipsVisible(True)
 
 
-def add_group_menu(menu: QMenu, opener: Opener):
+def add_group_menu(menu: ClickableSubmenuMenu, opener: Opener):
     """A sub-menu for a group, with "Open All" at the top when there are several screens."""
     sub = ClickableSubmenuMenu(opener.title, menu)
     if opener.icon:
@@ -131,10 +178,10 @@ def add_group_menu(menu: QMenu, opener: Opener):
         sub.addMenu(many)
         sub.addSeparator()
     fill_menu(sub, opener.children)
-    menu.addMenu(sub)
+    menu.add_status(menu.addMenu(sub), opener)
 
 
-def add_dockable_menu(menu: QMenu, opener: Opener):
+def add_dockable_menu(menu: ClickableSubmenuMenu, opener: Opener):
     """A sub-menu with the TabDock options for one screen. Clicking the entry itself opens it in the dock."""
     sub = ClickableSubmenuMenu(opener.title, menu)
     if opener.icon:
@@ -146,7 +193,7 @@ def add_dockable_menu(menu: QMenu, opener: Opener):
     else:
         sub.addAction("Open in New Window").triggered.connect(lambda _=False, o=opener: show_floating(o))
     sub.setDefaultAction(sub.actions()[0])
-    menu.addMenu(sub)
+    menu.add_status(menu.addMenu(sub), opener)
 
 
 def show_floating(opener: Opener):
@@ -164,6 +211,8 @@ class OpenerButtonMixin:
 
     openers: list[Opener]
     menu_title: str = ""
+    # What the menu's status dots show (the button's status), or None for no dots
+    alarms: PVAlarmCircle | None = None
 
     def single(self) -> Opener | None:
         """The one thing a plain click opens, or None if a click should show a menu."""
@@ -172,8 +221,8 @@ class OpenerButtonMixin:
             return leaves[0]
         return None
 
-    def build_menu(self) -> QMenu:
-        menu = ClickableSubmenuMenu(self)
+    def build_menu(self) -> ClickableSubmenuMenu:
+        menu = ClickableSubmenuMenu(self, alarms=self.alarms)
         if self.menu_title:
             menu.addSection(self.menu_title)
         openers = self.openers
@@ -196,7 +245,9 @@ class OpenerButtonMixin:
         elif target is not None and target.command and button == Qt.LeftButton:
             target.run()
         else:
-            self.build_menu().exec_(global_pos)
+            menu = self.build_menu()
+            menu.exec_(global_pos)
+            menu.deleteLater()
 
     def mouseReleaseEvent(self, event: QMouseEvent) -> None:  # type: ignore
         if event.button() in (Qt.LeftButton, Qt.RightButton) and self.rect().contains(event.pos()):
@@ -246,6 +297,11 @@ class AreaButton(OpenerButtonMixin, QPushButton):
         self.setToolTip(tooltip or name)
         self.setFocusPolicy(Qt.NoFocus)
         self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Ignored)
+        # Areas show no status dot, but watch their devices' status PVs for the dots in their menu
+        channels = [ch for opener in openers for ch in opener.all_channels()]
+        if channels:
+            self.alarms = PVAlarmCircle(parent=self, channels=channels)
+            self.alarms.hide()
 
     def enterEvent(self, event):
         super().enterEvent(event)
@@ -314,6 +370,8 @@ class IconButton(OpenerButtonMixin, QToolButton):
             self.status.penStyle = Qt.SolidLine
             self.status.penColor = QColor(0, 0, 0)
             self.status.penWidth = 1
+        # The menu's status dots show the icon's status (none with ``status: false``)
+        self.alarms = self.status
         self.adjustSize()
 
     def all_leaves(self) -> list[Opener]:

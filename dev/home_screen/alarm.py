@@ -42,6 +42,8 @@ class PVAlarmCircle(PyDMDrawingCircle):
     """
 
     alarm_changed = QtCore.Signal(int)
+    # Any one watched PV's level changed (for views of a subset of the PVs, such as the menu dots)
+    pv_alarm_changed = QtCore.Signal()
 
     def __init__(self, parent: QWidget | None = None, channels: list[str] | None = None):
         super().__init__(parent)
@@ -78,17 +80,29 @@ class PVAlarmCircle(PyDMDrawingCircle):
         return list(self._pv_channels.values())
 
     def update_connection(self, connected: bool, addr: str):
+        before = self.alarm_for(addr)
         self._connected[addr] = connected
-        self.update_current_alarm()
+        self._pv_updated(addr, before)
 
     def update_severity(self, severity: int, addr: str):
+        before = self.alarm_for(addr)
         self._severity[addr] = severity
+        self._pv_updated(addr, before)
+
+    def _pv_updated(self, addr: str, before: AlarmLevel):
+        if self.alarm_for(addr) != before:
+            self.pv_alarm_changed.emit()
         self.update_current_alarm()
 
     def alarm_for(self, addr: str) -> AlarmLevel:
         if not self._connected.get(addr, False):
             return AlarmLevel.DISCONNECTED
         return AlarmLevel(self._severity.get(addr, AlarmLevel.INVALID))
+
+    def worst_alarm(self, addresses: list[str]) -> AlarmLevel | None:
+        """The worst level of those of ``addresses`` this circle watches; None if it watches none of them."""
+        levels = [self.alarm_for(addr) for addr in addresses if addr in self._pv_channels]
+        return max(levels) if levels else None
 
     def update_current_alarm(self):
         if not self._pv_channels:
