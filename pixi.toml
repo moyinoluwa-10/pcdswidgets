@@ -7,6 +7,10 @@ exclude-newer = "7d"
 test = "./pixi_scripts/test.sh"
 install = "./pixi_scripts/install.sh"
 
+[tasks.test-ethercat-core]
+cmd = "python -m pytest -q pcdswidgets/tests/common/ethercat"
+env = { QT_QPA_PLATFORM = "offscreen" }
+
 [activation]
 scripts = ["./pixi_scripts/env_setup.sh"]
 
