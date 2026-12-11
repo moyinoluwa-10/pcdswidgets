@@ -1,24 +1,25 @@
 """
 The floor plan's clickable widgets: ``AreaButton`` (a station, area or rack) and ``IconButton`` (with its
 status dot), the menus they show (groups as sub-menus with "Open All", screens with the TabDock options,
-commands marked ↗, a status dot on each entry that has status PVs), and the icons, by the names floorplan.yaml
+commands marked ↗, a status glyph on each entry that has status PVs), and the icons, by the names floorplan.yaml
 uses.
 """
 
 import functools
 import logging
-import re
 from pathlib import Path
 
 from pydm.utilities import IconFont
 from qtpy.QtCore import QEvent, QPoint, QRect, QRectF, QSize, Qt
 from qtpy.QtGui import QBrush, QColor, QIcon, QMouseEvent, QPainter, QPen
+from qtpy.QtSvg import QSvgRenderer
 from qtpy.QtWidgets import QAction, QMenu, QPushButton, QSizePolicy, QToolButton, QToolTip, QWidget
 
 import pcdswidgets
 from pcdswidgets.common.dock.tab_dock import TabDock
+from pcdswidgets.common.tools.alarm_summary_led import AlarmLevel, AlarmSummaryLED
+from pcdswidgets.icons import glyphs
 
-from .alarm import ALARM_COLORS, PVAlarmCircle
 from .openers import Opener
 
 logger = logging.getLogger(__name__)
@@ -83,34 +84,53 @@ def shutter_icon() -> QIcon:
 
 # Menus
 
-# Menu entry status dots: diameter, and the room kept for them. The room is the entry's shortcut column (the text
-# after a tab, here an em space), which QMenu and every Qt style size and right-align, stylesheet or not.
-MENU_DOT_SIZE = 9
-MENU_DOT_ROOM = "\t\u2003"
-MENU_DOT_COLORS = {level: QColor(*map(int, re.findall(r"\d+", rgba))) for level, rgba in ALARM_COLORS.items()}
+# Menu entry status glyphs (AlarmSummaryLED's, one shape per level): size, and the room kept for them. The room is
+# the entry's shortcut column (the text after a tab, here an em space), which QMenu and every Qt style size and
+# right-align, stylesheet or not.
+MENU_GLYPH_SIZE = 14
+MENU_GLYPH_ROOM = "\t\u2003"
+MENU_GLYPHS = {
+    AlarmLevel.NO_ALARM: glyphs.OK,
+    AlarmLevel.MINOR: glyphs.WARNING,
+    AlarmLevel.MAJOR: glyphs.ERROR,
+    AlarmLevel.INVALID: glyphs.INVALID,
+    AlarmLevel.DISCONNECTED: glyphs.DISCONNECTED,
+}
+
+
+@functools.lru_cache(maxsize=None)
+def glyph_renderer(level: AlarmLevel) -> QSvgRenderer:
+    return QSvgRenderer(MENU_GLYPHS[level])
 
 
 class ClickableSubmenuMenu(QMenu):
     """
-    A QMenu where clicking a sub-menu entry runs its default action (opens it in the dock), with a status dot on
-    each entry added with ``add_status``. The dots show the alarms of the button's status (``alarms``, shared
-    with its sub-menus), so opening a menu connects no PVs.
+    A QMenu where clicking a sub-menu entry runs its default action (opens it in the dock), with a status glyph on
+    each entry added with ``add_status``. The glyphs show the levels of the button's status PVs (``alarms``,
+    shared with its sub-menus), so opening a menu connects no PVs.
     """
 
-    def __init__(self, *args, alarms: PVAlarmCircle | None = None):
+    def __init__(self, *args, alarms: AlarmSummaryLED | None = None):
         super().__init__(*args)
         self.alarms = alarms if alarms is not None else getattr(self.parent(), "alarms", None)
+        self.watched = set(self.alarms.readAlarmChannels()) if self.alarms is not None else set()
         self.status_channels: dict[QAction, list[str]] = {}
         if self.alarms is not None:
-            self.alarms.pv_alarm_changed.connect(self.update)
+            # Repaints when the button's worst level changes: an entry's level can change without it, until the
+            # widget signals each PV's changes
+            self.alarms.alarmLevelChanged.connect(self.update)
+
+    def worst_alarm(self, channels: list[str]) -> AlarmLevel | None:
+        """The worst level of those of ``channels`` the button watches; None if it watches none of them."""
+        return max((self.alarms.alarm_for(ch) for ch in channels if ch in self.watched), default=None)
 
     def add_status(self, action: QAction, opener: Opener):
         """Show the worst alarm of everything ``opener`` watches on its entry, if the button watches any of it."""
         channels = opener.all_channels()
-        if self.alarms is None or self.alarms.worst_alarm(channels) is None:
+        if self.worst_alarm(channels) is None:
             return
         self.status_channels[action] = channels
-        action.setText(action.text() + MENU_DOT_ROOM)
+        action.setText(action.text() + MENU_GLYPH_ROOM)
 
     def paintEvent(self, event):
         super().paintEvent(event)
@@ -118,18 +138,16 @@ class ClickableSubmenuMenu(QMenu):
             return
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing)
-        painter.setPen(QPen(QColor(0, 0, 0), 1))
-        # The dot sits in the shortcut column, right of the text and left of the sub-menu arrow
-        right_margin = self.style().pixelMetric(self.style().PM_MenuHMargin, None, self) + 2 * MENU_DOT_SIZE + 4
+        # The glyph sits in the shortcut column, right of the text and left of the sub-menu arrow
+        right_margin = self.style().pixelMetric(self.style().PM_MenuHMargin, None, self) + 26
         for action, channels in self.status_channels.items():
-            level = self.alarms.worst_alarm(channels)
+            level = self.worst_alarm(channels)
             rect = self.actionGeometry(action)
             if level is None or not rect.intersects(event.rect()):
                 continue
-            painter.setBrush(MENU_DOT_COLORS[level])
-            x = rect.right() - right_margin - MENU_DOT_SIZE
-            y = rect.center().y() - MENU_DOT_SIZE // 2
-            painter.drawEllipse(QRectF(x + 0.5, y + 0.5, MENU_DOT_SIZE, MENU_DOT_SIZE))
+            x = rect.right() - right_margin - MENU_GLYPH_SIZE
+            y = rect.center().y() - MENU_GLYPH_SIZE / 2
+            glyph_renderer(level).render(painter, QRectF(x, y, MENU_GLYPH_SIZE, MENU_GLYPH_SIZE))
 
     def mousePressEvent(self, event: QMouseEvent) -> None:  # type: ignore
         if event.button() == Qt.LeftButton:
@@ -212,7 +230,7 @@ class OpenerButtonMixin:
     openers: list[Opener]
     menu_title: str = ""
     # What the menu's status dots show (the button's status), or None for no dots
-    alarms: PVAlarmCircle | None = None
+    alarms: AlarmSummaryLED | None = None
 
     def single(self) -> Opener | None:
         """The one thing a plain click opens, or None if a click should show a menu."""
@@ -300,8 +318,9 @@ class AreaButton(OpenerButtonMixin, QPushButton):
         # Areas show no status dot, but watch their devices' status PVs for the dots in their menu
         channels = [ch for opener in openers for ch in opener.all_channels()]
         if channels:
-            self.alarms = PVAlarmCircle(parent=self, channels=channels)
+            self.alarms = AlarmSummaryLED(parent=self)
             self.alarms.hide()
+            self.alarms.setAlarmChannels(channels)
 
     def enterEvent(self, event):
         super().enterEvent(event)
@@ -338,9 +357,10 @@ class AreaButton(OpenerButtonMixin, QPushButton):
 
 
 class IconButton(OpenerButtonMixin, QToolButton):
-    """A small labeled icon placed on the floor plan, with an optional status dot."""
+    """A small labeled icon placed on the floor plan, with an optional status glyph."""
 
     icon_size = 22
+    status_size = 12
     # Below this drawing scale the label is dropped and only the icon is shown
     label_min_scale = 0.75
 
@@ -363,14 +383,12 @@ class IconButton(OpenerButtonMixin, QToolButton):
         self.status = None
         channels = [ch for opener in openers for ch in opener.all_channels()]
         if status and channels:
-            self.status = PVAlarmCircle(parent=self, channels=channels)
-            self.status.setFixedSize(10, 10)
+            self.status = AlarmSummaryLED(parent=self)
+            # The smallest size at which every glyph stays readable
+            self.status.setFixedSize(self.status_size, self.status_size)
             self.status.setAttribute(Qt.WA_TransparentForMouseEvents)
-            # Black outline so the dot stays visible on the white icon background (e.g. when disconnected)
-            self.status.penStyle = Qt.SolidLine
-            self.status.penColor = QColor(0, 0, 0)
-            self.status.penWidth = 1
-        # The menu's status dots show the icon's status (none with ``status: false``)
+            self.status.setAlarmChannels(channels)
+        # The menu's status glyphs show the icon's status PVs (none with ``status: false``)
         self.alarms = self.status
         self.adjustSize()
 
@@ -378,12 +396,10 @@ class IconButton(OpenerButtonMixin, QToolButton):
         return [leaf for opener in self.openers for leaf in opener.leaves()]
 
     def event(self, event):
-        # The status dot is transparent to the mouse, so its alarm details are shown in the icon's tooltip
-        if event.type() == QEvent.ToolTip and self.status is not None:
-            alarms = self.status.alarm_tooltip()
-            if alarms:
-                QToolTip.showText(event.globalPos(), f"{self.toolTip()}\n\n{alarms}", self)
-                return True
+        # The status glyph is transparent to the mouse, so its alarm details are shown in the icon's tooltip
+        if event.type() == QEvent.ToolTip and self.status is not None and self.status.level != AlarmLevel.NO_ALARM:
+            QToolTip.showText(event.globalPos(), f"{self.toolTip()}\n\n{self.status.summary_text()}", self)
+            return True
         return super().event(event)
 
     def set_scale(self, scale: float):
@@ -415,4 +431,4 @@ class IconButton(OpenerButtonMixin, QToolButton):
     def resizeEvent(self, event):
         super().resizeEvent(event)
         if self.status is not None:
-            self.status.move(self.width() - 11, 1)
+            self.status.move(self.width() - self.status_size - 1, 1)

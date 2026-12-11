@@ -12,7 +12,7 @@ or icon (widgets.py) does this with them:
 - one external opener: click runs the command (EDM and other standalone tools)
 - anything else: click shows a menu with a sub-menu per opener
 
-The rest of the package: devices.py (happi entries and device screens), alarm.py (status dots).
+The rest of the package: devices.py (happi entries and device screens), pcdswidgets' AlarmSummaryLED (status glyphs).
 """
 
 import logging
