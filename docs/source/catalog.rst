@@ -336,6 +336,9 @@ Expert: pcdswidgets/ui/motion/expert
    * - :any:`MotorExpertScreenBeckhoff`
      - | Expert configuration and diagnostics for a Beckhoff (TwinCAT) motor.
      - .. image:: /_static/catalog/motor_expert_screen_beckhoff.png
+   * - :any: `MotorExpertScreenSmaract`
+     - | Expert configuration and diagnostics for MCS2 SmarAct motors
+     - .. image:: /_static/catalog/motor_expert_screen_smaract.gif
 
 SmarAct: pcdswidgets/ui/motion/smaract
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

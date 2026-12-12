@@ -32,7 +32,6 @@ class MotorClassicRowBase(DesignerWidget):
     Form: "QtWidgets.QWidget"
     PyDMByteIndicator: "PyDMByteIndicator"
     PyDMByteIndicator_2: "PyDMByteIndicator"
-    PyDMByteIndicator_mvn: "PyDMByteIndicator"
     PyDMLabel: "PyDMLabel"
     PyDMLabel_name: "PyDMLabel"
     PyDMLabel_rbv: "PyDMLabel"
@@ -43,22 +42,23 @@ class MotorClassicRowBase(DesignerWidget):
     PyDMPushButton_twkR: "PyDMPushButton"
     PyDMShellCommand: "PyDMShellCommand"
     main_frame: "QtWidgets.QFrame"
+    msta_led: "SvgMultiStateLED"
 
     ui_form = Ui_Form
     _macro_to_widget = {
         "MOTOR": [
-            "PyDMLineEdit_setpoint",
-            "PyDMShellCommand",
             "PyDMByteIndicator",
-            "PyDMLabel_name",
-            "PyDMPushButton_twkR",
+            "PyDMPushButton_twkL",
             "PyDMLabel",
-            "PyDMPushButton_stop",
-            "PyDMLabel_rbv",
-            "PyDMByteIndicator_mvn",
             "PyDMByteIndicator_2",
             "PyDMLineEdit",
-            "PyDMPushButton_twkL",
+            "PyDMLineEdit_setpoint",
+            "PyDMLabel_rbv",
+            "PyDMShellCommand",
+            "PyDMPushButton_stop",
+            "PyDMLabel_name",
+            "PyDMPushButton_twkR",
+            "msta_led",
         ],
     }
     _widget_to_macro = {
@@ -66,9 +66,6 @@ class MotorClassicRowBase(DesignerWidget):
             "MOTOR",
         ],
         "PyDMByteIndicator_2": [
-            "MOTOR",
-        ],
-        "PyDMByteIndicator_mvn": [
             "MOTOR",
         ],
         "PyDMLabel": [
@@ -98,6 +95,9 @@ class MotorClassicRowBase(DesignerWidget):
         "PyDMShellCommand": [
             "MOTOR",
         ],
+        "msta_led": [
+            "MOTOR",
+        ],
     }
     _widget_to_pre_template = {
         "PyDMByteIndicator": [
@@ -105,9 +105,6 @@ class MotorClassicRowBase(DesignerWidget):
         ],
         "PyDMByteIndicator_2": [
             ("channel", """ca://${MOTOR}.HLS"""),
-        ],
-        "PyDMByteIndicator_mvn": [
-            ("channel", """ca://${MOTOR}.MOVN"""),
         ],
         "PyDMLabel": [
             ("channel", """ca://${MOTOR}.EGU"""),
@@ -140,6 +137,10 @@ class MotorClassicRowBase(DesignerWidget):
                     """motor-expert-screen ${MOTOR}""",
                 ],
             ),
+        ],
+        "msta_led": [
+            ("channel", """ca://${MOTOR}.MSTA"""),
+            ("motor", """${MOTOR}"""),
         ],
     }
 

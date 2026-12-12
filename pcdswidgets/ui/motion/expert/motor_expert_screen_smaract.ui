@@ -1,0 +1,4173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>527</width>
+    <height>348</height>
+   </rect>
+  </property>
+  <property name="sizePolicy">
+   <sizepolicy hsizetype="MinimumExpanding" vsizetype="MinimumExpanding">
+    <horstretch>0</horstretch>
+    <verstretch>0</verstretch>
+   </sizepolicy>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>527</width>
+    <height>348</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <widget class="QTabWidget" name="tabWidget">
+   <property name="geometry">
+    <rect>
+     <x>9</x>
+     <y>9</y>
+     <width>511</width>
+     <height>341</height>
+    </rect>
+   </property>
+   <property name="sizePolicy">
+    <sizepolicy hsizetype="MinimumExpanding" vsizetype="Expanding">
+     <horstretch>0</horstretch>
+     <verstretch>0</verstretch>
+    </sizepolicy>
+   </property>
+   <property name="currentIndex">
+    <number>0</number>
+   </property>
+   <widget class="QWidget" name="open_loop_tab">
+    <attribute name="title">
+     <string>Open-loop</string>
+    </attribute>
+    <layout class="QVBoxLayout" name="verticalLayout">
+     <item>
+      <layout class="QGridLayout" name="gridLayout">
+       <item row="1" column="4">
+        <widget class="PyDMLabel" name="total_step_count_get">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Total count of open-loop steps commanded</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:TOTAL_STEP_COUNT</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="5">
+        <widget class="PyDMPushButton" name="jog_fwd_button">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>75</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>25</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>false</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Jog forward</string>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:STEP_FORWARD</string>
+         </property>
+         <property name="PyDMIcon">
+          <string>caret-square-right</string>
+         </property>
+         <property name="passwordProtected">
+          <bool>false</bool>
+         </property>
+         <property name="password">
+          <string/>
+         </property>
+         <property name="protectedPassword">
+          <string/>
+         </property>
+         <property name="showConfirmDialog">
+          <bool>false</bool>
+         </property>
+         <property name="confirmMessage">
+          <string>Are you sure you want to proceed?</string>
+         </property>
+         <property name="pressValue">
+          <string>1</string>
+         </property>
+         <property name="releaseValue">
+          <string>None</string>
+         </property>
+         <property name="relativeChange">
+          <bool>false</bool>
+         </property>
+         <property name="writeWhenRelease">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="6">
+        <spacer name="horizontalSpacer_2">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::MinimumExpanding</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>5</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item row="2" column="0">
+        <spacer name="horizontalSpacer_3">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::MinimumExpanding</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item row="2" column="4">
+        <widget class="PyDMLineEdit" name="step_count_set">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Number of open-loop steps to jog</string>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:STEP_COUNT</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="QLabel" name="jog_bwd_label">
+         <property name="text">
+          <string>Backward</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="2">
+        <widget class="PyDMPushButton" name="jog_bwd_button">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>75</width>
+           <height>30</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>25</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>false</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Jog backwards</string>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:STEP_REVERSE</string>
+         </property>
+         <property name="PyDMIcon">
+          <string>caret-square-left</string>
+         </property>
+         <property name="passwordProtected">
+          <bool>false</bool>
+         </property>
+         <property name="password">
+          <string/>
+         </property>
+         <property name="protectedPassword">
+          <string/>
+         </property>
+         <property name="showConfirmDialog">
+          <bool>false</bool>
+         </property>
+         <property name="confirmMessage">
+          <string>Are you sure you want to proceed?</string>
+         </property>
+         <property name="pressValue">
+          <string>1</string>
+         </property>
+         <property name="releaseValue">
+          <string>None</string>
+         </property>
+         <property name="relativeChange">
+          <bool>false</bool>
+         </property>
+         <property name="writeWhenRelease">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="5">
+        <widget class="QLabel" name="jog_fwd_label">
+         <property name="text">
+          <string>Forward</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLabel" name="jog_label">
+         <property name="text">
+          <string>Jog</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="4">
+        <layout class="QHBoxLayout" name="horizontalLayout">
+         <item>
+          <widget class="QLabel" name="clear_step_count_label">
+           <property name="text">
+            <string>Clear Step Count</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_5">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeType">
+            <enum>QSizePolicy::MinimumExpanding</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="PyDMPushButton" name="step_clear_cmd_button">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>25</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>25</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>false</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:CLEAR_COUNT.PROC</string>
+           </property>
+           <property name="PyDMIcon">
+            <string>eraser</string>
+           </property>
+           <property name="PyDMIconColor">
+            <color>
+             <red>255</red>
+             <green>85</green>
+             <blue>255</blue>
+            </color>
+           </property>
+           <property name="passwordProtected">
+            <bool>false</bool>
+           </property>
+           <property name="password">
+            <string/>
+           </property>
+           <property name="protectedPassword">
+            <string/>
+           </property>
+           <property name="showConfirmDialog">
+            <bool>true</bool>
+           </property>
+           <property name="confirmMessage">
+            <string>Are you sure you want to clear the total step count?</string>
+           </property>
+           <property name="pressValue">
+            <string>1</string>
+           </property>
+           <property name="releaseValue">
+            <string>None</string>
+           </property>
+           <property name="relativeChange">
+            <bool>false</bool>
+           </property>
+           <property name="writeWhenRelease">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="horizontalSpacer_4">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeType">
+            <enum>QSizePolicy::MinimumExpanding</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>5</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QGridLayout" name="gridLayout_2">
+       <item row="2" column="1">
+        <widget class="PyDMLabel" name="open_loop_scan_pos_get">
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>21</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Scan position value. Used when doing an open-loop move that is within 1 step.</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:SCAN_POS</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="0">
+        <widget class="QLabel" name="open_loop_step_volt_label">
+         <property name="text">
+          <string>Step Voltage</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="PyDMLabel" name="open_loop_step_freq_get">
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Open-loop step frequency. Functionally affects the speed of an open-loop move. Default: 1 kHz</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:STEP_FREQ</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="open_loop_step_freq_label">
+         <property name="text">
+          <string>Step Frequency</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="3">
+        <spacer name="horizontalSpacer">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>5</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item row="2" column="2">
+        <widget class="PyDMSlider" name="open_loop_scan_pos_set">
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>false</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Scan position value. Used when doing an open-loop move that is within 1 step.</string>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:SCAN_MOVE</string>
+         </property>
+         <property name="tracking">
+          <bool>true</bool>
+         </property>
+         <property name="ignoreMouseWheel">
+          <bool>true</bool>
+         </property>
+         <property name="showLimitLabels">
+          <bool>true</bool>
+         </property>
+         <property name="showValueLabel">
+          <bool>true</bool>
+         </property>
+         <property name="userDefinedLimits">
+          <bool>true</bool>
+         </property>
+         <property name="userMinimum">
+          <double>0.000000000000000</double>
+         </property>
+         <property name="userMaximum">
+          <double>65535.000000000000000</double>
+         </property>
+         <property name="num_steps" stdset="0">
+          <number>99</number>
+         </property>
+         <property name="step_size_channel" stdset="0">
+          <string/>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="PyDMLineEdit" name="open_loop_step_volt_set">
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Set the open-loop step voltage. Typ. 100 V</string>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:STEP_VOLTAGE</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="PyDMLineEdit" name="open_loop_step_freq_set">
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Set the open-loop step frequency. Functionally affects the speed of an open-loop move. Default: 1 kHz</string>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:STEP_FREQ</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="PyDMLabel" name="open_loop_step_volt_get">
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>true</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Open-loop step voltage. Typ. 100 V</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:STEP_VOLTAGE</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="open_loop_scan_pos_label">
+         <property name="text">
+          <string>Scan Voltage</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="3">
+        <widget class="PyDMPushButton" name="PyDMPushButton">
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="text">
+          <string>Zero </string>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>30</width>
+           <height>20</height>
+          </size>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>false</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Force the SCAN_POS to 0 % output.</string>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:SCAN_TO_ZERO</string>
+         </property>
+         <property name="PyDMIcon">
+          <string>power-off</string>
+         </property>
+         <property name="PyDMIconColor">
+          <color>
+           <red>255</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </property>
+         <property name="passwordProtected">
+          <bool>false</bool>
+         </property>
+         <property name="password">
+          <string/>
+         </property>
+         <property name="protectedPassword">
+          <string/>
+         </property>
+         <property name="showConfirmDialog">
+          <bool>false</bool>
+         </property>
+         <property name="confirmMessage">
+          <string>Are you sure you want to proceed?</string>
+         </property>
+         <property name="pressValue">
+          <string>1</string>
+         </property>
+         <property name="releaseValue">
+          <string>None</string>
+         </property>
+         <property name="relativeChange">
+          <bool>false</bool>
+         </property>
+         <property name="writeWhenRelease">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <spacer name="verticalSpacer">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>40</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QWidget" name="closed_loop_tab">
+    <attribute name="title">
+     <string>Closed-loop</string>
+    </attribute>
+    <layout class="QVBoxLayout" name="verticalLayout_2">
+     <item>
+      <layout class="QGridLayout" name="gridLayout_5">
+       <item row="0" column="1">
+        <widget class="QLabel" name="home_label">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Home</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <layout class="QHBoxLayout" name="home_reverse_layout">
+         <property name="sizeConstraint">
+          <enum>QLayout::SetNoConstraint</enum>
+         </property>
+         <item>
+          <spacer name="home_reverse_h_spacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeType">
+            <enum>QSizePolicy::MinimumExpanding</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>5</width>
+             <height>25</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="PyDMPushButton" name="home_reverse_button">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>75</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>25</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>false</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}.HOMR</string>
+           </property>
+           <property name="PyDMIcon">
+            <string>fast-backward</string>
+           </property>
+           <property name="passwordProtected">
+            <bool>false</bool>
+           </property>
+           <property name="password">
+            <string/>
+           </property>
+           <property name="protectedPassword">
+            <string/>
+           </property>
+           <property name="showConfirmDialog">
+            <bool>true</bool>
+           </property>
+           <property name="confirmMessage">
+            <string>Are you sure you want to proceed? This will move your stage until it reaches the next reference position</string>
+           </property>
+           <property name="pressValue">
+            <string>1</string>
+           </property>
+           <property name="releaseValue">
+            <string>None</string>
+           </property>
+           <property name="relativeChange">
+            <bool>false</bool>
+           </property>
+           <property name="writeWhenRelease">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="home_reverse_label">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Reverse</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="0" column="4">
+        <layout class="QHBoxLayout" name="home_forward_layout">
+         <item>
+          <widget class="QLabel" name="home_forward_label">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Forward</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="PyDMPushButton" name="home_forward_button">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>75</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>25</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>false</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}.HOMF</string>
+           </property>
+           <property name="PyDMIcon">
+            <string>fast-forward</string>
+           </property>
+           <property name="passwordProtected">
+            <bool>false</bool>
+           </property>
+           <property name="password">
+            <string/>
+           </property>
+           <property name="protectedPassword">
+            <string/>
+           </property>
+           <property name="showConfirmDialog">
+            <bool>true</bool>
+           </property>
+           <property name="confirmMessage">
+            <string>Are you sure you want to proceed? This will move your stage until it reaches the next reference position</string>
+           </property>
+           <property name="pressValue">
+            <string>1</string>
+           </property>
+           <property name="releaseValue">
+            <string>None</string>
+           </property>
+           <property name="relativeChange">
+            <bool>false</bool>
+           </property>
+           <property name="writeWhenRelease">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="home_forward_h_spacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item row="0" column="3">
+        <spacer name="home_h_spacer_center">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item row="0" column="5">
+        <spacer name="home_h_spacer_right">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::MinimumExpanding</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item row="0" column="0">
+        <spacer name="home_h_spacer_left">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::Fixed</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <layout class="QGridLayout" name="closed_loop_grid_layout">
+       <item row="5" column="0" alignment="Qt::AlignLeft">
+        <widget class="QLabel" name="acceleration_label">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Acceleration</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0" alignment="Qt::AlignLeft">
+        <widget class="QLabel" name="velocity_label">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Velocity</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="0" alignment="Qt::AlignLeft">
+        <widget class="QLabel" name="velocity_max_label">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Max Velocity</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="0" alignment="Qt::AlignLeft">
+        <widget class="QLabel" name="curr_pos_label">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Current Position</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="2">
+        <widget class="PyDMLineEdit" name="velocity_set">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string/>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}.VELO</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="PyDMLineEdit" name="home_velocity_set">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string/>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}.HVEL</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="PyDMLabel" name="velocity_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>true</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Velocity for closed loop moves</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}.VELO</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="0" alignment="Qt::AlignLeft">
+        <widget class="QLabel" name="closed_loop_freq_max_label">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Closed Loop Frequency Max</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="1">
+        <widget class="PyDMLabel" name="closed_loop_freq_max_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Maximum closed loop frequency in Hz. Sets an upper threshold on the velocity of a stage. Setting &gt; 5 kHz can affect piezo health</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:MAX_CLF_RBV</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0" alignment="Qt::AlignLeft">
+        <widget class="QLabel" name="home_velocity_label">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Home Velocity</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0" alignment="Qt::AlignLeft">
+        <widget class="QLabel" name="velocity_base_label">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Base Velocity</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="PyDMLabel" name="velocity_base_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>true</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Base (minimum) velocity</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}.VBAS</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="2">
+        <widget class="PyDMLineEdit" name="velocity_max_set">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string/>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}.VMAX</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="PyDMLabel" name="curr_pos_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>true</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string/>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}.RBV</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="PyDMLabel" name="home_velocity_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>true</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Velocity of Homing sequence</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}.HVEL</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <widget class="PyDMLabel" name="acceleration_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Acceleration of the closed loop move</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}.ACCL</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="3">
+        <spacer name="horizontalSpacer_6">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::MinimumExpanding</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>5</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item row="3" column="2">
+        <widget class="PyDMLineEdit" name="velocity_base_set">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string/>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}.VBAS</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="PyDMLineEdit" name="target_pos_set">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string/>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}.VAL</string>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="2">
+        <widget class="PyDMLineEdit" name="closed_loop_freq_max_set">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string/>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:MAX_CLF</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="2">
+        <widget class="PyDMLineEdit" name="acceleration_set">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string/>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}.ACCL</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="PyDMLabel" name="velocity_max_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>true</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Maximum velocity</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}.VMAX</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <spacer name="verticalSpacer_2">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>40</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QWidget" name="diagnostics_tab">
+    <attribute name="title">
+     <string>Diagnostics</string>
+    </attribute>
+    <layout class="QVBoxLayout" name="verticalLayout_3">
+     <item>
+      <layout class="QGridLayout" name="diagnostics_grid_layout">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <property name="verticalSpacing">
+        <number>2</number>
+       </property>
+       <item row="3" column="0" alignment="Qt::AlignLeft">
+        <widget class="QLabel" name="motor_load_label">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>Motor Load</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="2">
+        <widget class="PyDMLineEdit" name="diag_closed_loop_timebase_set">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Timebase for measuring CLF diagnostics</string>
+         </property>
+         <property name="monitorDisp">
+          <bool>false</bool>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:DIAG_CLF_TIMEBASE</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="PyDMLabel" name="chan_error_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Most recent channel error</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:CHAN_ERR</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+         <property name="displayFormat">
+          <enum>PyDMLabel::Hex</enum>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="0">
+        <widget class="QLabel" name="diag_closed_loop_freq_timebase_label">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string>Timebase for measuring CLF diagnostics</string>
+         </property>
+         <property name="text">
+          <string>DCLF Timebase</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <widget class="PyDMLabel" name="diag_closed_loop_freq_max_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Max CLF measured in 2 s interval</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:DIAG_CLF_MAX</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="QLabel" name="channel_temp_units">
+         <property name="text">
+          <string>Celsius</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="PyDMLabel" name="module_temp_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>true</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string/>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:MODTEMP</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="2">
+        <widget class="QLabel" name="module_temp_units">
+         <property name="text">
+          <string>Celsius</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="PyDMLabel" name="channel_temp_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>true</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string/>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:CHANTEMP</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="0">
+        <widget class="QLabel" name="diag_closed_loop_freq_avg_label">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string>Avg CLF measured in 2 s interval</string>
+         </property>
+         <property name="text">
+          <string>DCLF Avg</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="3">
+        <spacer name="horizontalSpacer_7">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+         </property>
+         <property name="sizeType">
+          <enum>QSizePolicy::MinimumExpanding</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>5</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item row="2" column="0" alignment="Qt::AlignLeft">
+        <widget class="QLabel" name="module_temp_label">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>Module Temp.</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="6" column="1">
+        <widget class="PyDMLabel" name="diag_closed_loop_freq_avg_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Avg CLF measured in 2 s interval</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:DIAG_CLF_AVG</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="2">
+        <widget class="QLabel" name="motor_load_units">
+         <property name="text">
+          <string>%</string>
+         </property>
+        </widget>
+       </item>
+       <item row="5" column="0">
+        <widget class="QLabel" name="diag_closed_loop_freq_max_label">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="toolTip">
+          <string>Max CLF measured in 2 s interval</string>
+         </property>
+         <property name="text">
+          <string>DCLF Max</string>
+         </property>
+        </widget>
+       </item>
+       <item row="8" column="1">
+        <spacer name="diagnostics_spacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item row="3" column="1">
+        <widget class="PyDMLabel" name="motor_load_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>thermal load as a %</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:MOTOR_LOAD</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="7" column="1">
+        <widget class="PyDMLabel" name="diag_closed_loop_freq_timebase_rbv">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>25</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="styleSheet">
+          <string notr="true"/>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="precision">
+          <number>0</number>
+         </property>
+         <property name="showUnits">
+          <bool>false</bool>
+         </property>
+         <property name="precisionFromPV">
+          <bool>true</bool>
+         </property>
+         <property name="alarmSensitiveContent">
+          <bool>false</bool>
+         </property>
+         <property name="alarmSensitiveBorder">
+          <bool>true</bool>
+         </property>
+         <property name="PyDMToolTip">
+          <string>Timebase for measuring CLF diagnostics</string>
+         </property>
+         <property name="channel">
+          <string>ca://${motor}:DIAG_CLF_TIMEBASE_RBV</string>
+         </property>
+         <property name="enableRichText">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0" alignment="Qt::AlignLeft">
+        <widget class="QLabel" name="channel_temp_label">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>Channel Temp.</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="0">
+        <widget class="QLabel" name="chan_error_label">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="text">
+          <string>Channel Error</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_2">
+         <property name="text">
+          <string>Channel States</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="ExpandableByteIndicator" name="chan_state_rbv">
+         <property name="toolTip">
+          <string/>
+         </property>
+         <property name="numBits">
+          <number>22</number>
+         </property>
+         <property name="labels">
+          <stringlist>
+           <string>Actively Moving</string>
+           <string>Closed Loop Active</string>
+           <string>Calibrating</string>
+           <string>Referencing</string>
+           <string>Move Delayed</string>
+           <string>Sensor Present</string>
+           <string>Is Calibrated</string>
+           <string>Is Referenced</string>
+           <string>End Stop Reached</string>
+           <string>Range Limit Reached</string>
+           <string>Following Limit Reached</string>
+           <string>Movement Failed</string>
+           <string>Is Streaming</string>
+           <string>Positioner Overload</string>
+           <string>Over Temperature</string>
+           <string>Reference Mark</string>
+           <string>Is Phased (Magnetic Only)</string>
+           <string>Positioner Fault (Scanner, Magnetic)</string>
+           <string>Amplifier Enabled</string>
+           <string>In Position</string>
+           <string>Brake Enabled (Magnetic Only)</string>
+           <string>Tactile Sensing Triggered (Scanner Only)</string>
+          </stringlist>
+         </property>
+         <property name="prefix">
+          <string>${motor}</string>
+         </property>
+         <property name="suffix">
+          <string>:STATE_RBV</string>
+         </property>
+         <property name="detailTitle">
+          <string>Chanel Status Flags</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QWidget" name="config_tab">
+    <attribute name="title">
+     <string>Configuration</string>
+    </attribute>
+    <widget class="QScrollArea" name="config_scroll_area">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>10</y>
+       <width>491</width>
+       <height>292</height>
+      </rect>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <widget class="QWidget" name="config_scroll_contents">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>-175</y>
+        <width>501</width>
+        <height>478</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="MinimumExpanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>350</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_8">
+       <property name="leftMargin">
+        <number>9</number>
+       </property>
+       <property name="topMargin">
+        <number>9</number>
+       </property>
+       <property name="rightMargin">
+        <number>9</number>
+       </property>
+       <property name="bottomMargin">
+        <number>9</number>
+       </property>
+       <item>
+        <layout class="QGridLayout" name="config_grid_layout">
+         <property name="horizontalSpacing">
+          <number>6</number>
+         </property>
+         <item row="6" column="1">
+          <widget class="PyDMLabel" name="ttzv_rbv">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string>Closed-loop ONLY: Whether TTZV is enabled or not</string>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:TTZV_MODE_RBV</string>
+           </property>
+           <property name="enableRichText">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="2">
+          <widget class="PyDMLineEdit" name="egu_set">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string>Set the EGU for the motor. Should be either &quot;mm&quot; or &quot;deg&quot;</string>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}.EGU</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="3">
+          <spacer name="horizontalSpacer_8">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeType">
+            <enum>QSizePolicy::MinimumExpanding</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>13</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item row="0" column="0" alignment="Qt::AlignLeft">
+          <widget class="QLabel" name="desc_label">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Description</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="10" column="0" alignment="Qt::AlignLeft">
+          <widget class="QLabel" name="def_range_min_label">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="MinimumExpanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string>Default minimum range for logical scale. Non-volatile.</string>
+           </property>
+           <property name="text">
+            <string>Default Range Min</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="2">
+          <widget class="PyDMLineEdit" name="desc_set">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string>Set the DESC field for the motor</string>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}.DESC</string>
+           </property>
+          </widget>
+         </item>
+         <item row="8" column="2">
+          <widget class="PyDMLineEdit" name="log_scale_offset_set">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:SET_LSCO</string>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="0" alignment="Qt::AlignLeft">
+          <widget class="QLabel" name="label">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>TTZV Threshold</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="0" alignment="Qt::AlignLeft">
+          <widget class="QLabel" name="ttzv_label">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Target to Zero Voltage</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0" alignment="Qt::AlignLeft">
+          <widget class="QLabel" name="pos_type_label">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>PTYPE</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <layout class="QGridLayout" name="calib_led_grid_layout">
+           <item row="0" column="2">
+            <spacer name="horizontalSpacer_9">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::MinimumExpanding</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>80</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item row="0" column="1" alignment="Qt::AlignLeft">
+            <widget class="PyDMByteIndicator" name="needs_calib_led">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="minimumSize">
+              <size>
+               <width>55</width>
+               <height>25</height>
+              </size>
+             </property>
+             <property name="font">
+              <font>
+               <pointsize>9</pointsize>
+              </font>
+             </property>
+             <property name="toolTip">
+              <string/>
+             </property>
+             <property name="alarmSensitiveContent">
+              <bool>false</bool>
+             </property>
+             <property name="alarmSensitiveBorder">
+              <bool>true</bool>
+             </property>
+             <property name="PyDMToolTip">
+              <string/>
+             </property>
+             <property name="channel">
+              <string>ca://${motor}:NEED_CALIB</string>
+             </property>
+             <property name="onColor">
+              <color>
+               <red>255</red>
+               <green>255</green>
+               <blue>0</blue>
+              </color>
+             </property>
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="showLabels">
+              <bool>true</bool>
+             </property>
+             <property name="bigEndian">
+              <bool>false</bool>
+             </property>
+             <property name="circles">
+              <bool>true</bool>
+             </property>
+             <property name="numBits">
+              <number>1</number>
+             </property>
+             <property name="shift">
+              <number>0</number>
+             </property>
+             <property name="labels">
+              <stringlist>
+               <string></string>
+              </stringlist>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="0">
+            <spacer name="horizontalSpacer_10">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeType">
+              <enum>QSizePolicy::Expanding</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>90</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </item>
+         <item row="4" column="2">
+          <widget class="PyDMLineEdit" name="low_limit_set">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}.LLM</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="PyDMLabel" name="low_limit_rbv">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}.LLM</string>
+           </property>
+           <property name="enableRichText">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="PyDMLabel" name="egu_rbv">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}.EGU</string>
+           </property>
+           <property name="enableRichText">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="2">
+          <widget class="PyDMLineEdit" name="high_limit_set">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}.HLM</string>
+           </property>
+          </widget>
+         </item>
+         <item row="12" column="1">
+          <widget class="PyDMLabel" name="dist_code_inversion_rbv">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string>Sets the distance code inversion flag. Non-volatile.</string>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:DCIN_RBV</string>
+           </property>
+           <property name="enableRichText">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="2">
+          <widget class="PyDMEnumComboBox" name="ttzv_set">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>100</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string>Closed-loop ONLY: toggle TTZV state</string>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:TTZV_MODE</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0" alignment="Qt::AlignLeft">
+          <widget class="QLabel" name="high_limit_label">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>High Limit</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="9" column="1">
+          <widget class="PyDMLabel" name="log_scale_inversion_rbv">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string>Invert the logical scale. Must home after changing to take effect. Non-volatile.</string>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:LSCI_RBV</string>
+           </property>
+           <property name="enableRichText">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0" alignment="Qt::AlignLeft">
+          <widget class="QLabel" name="low_limit_label">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Low Limit</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="12" column="0" alignment="Qt::AlignLeft">
+          <widget class="QLabel" name="dist_code_inversion_label">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="MinimumExpanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string>Sets the distance code inversion flag. Non-volatile.</string>
+           </property>
+           <property name="text">
+            <string>Distance Code Inversion</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="8" column="1">
+          <widget class="PyDMLabel" name="log_scale_offset_rbv">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>true</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string>Shift the logical scale in mm. Non-volatile.</string>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:LSCO</string>
+           </property>
+           <property name="enableRichText">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="1">
+          <widget class="PyDMLabel" name="ttzv_threshold_rbv">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string>Current TTZV position threshold in encoder ticks (pm or ndeg)</string>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:TTZ_THRESHOLD_RBV</string>
+           </property>
+           <property name="enableRichText">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="10" column="2">
+          <widget class="PyDMLineEdit" name="def_range_min_set">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:SET_DRMIN</string>
+           </property>
+          </widget>
+         </item>
+         <item row="11" column="0" alignment="Qt::AlignLeft">
+          <widget class="QLabel" name="def_range_max_label">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="MinimumExpanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Default Range Max</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="12" column="2">
+          <widget class="PyDMEnumComboBox" name="dist_code_inversion_set">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>100</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:SET_DCIN</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0" alignment="Qt::AlignLeft">
+          <widget class="QLabel" name="egu_label">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>EGU</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="11" column="1">
+          <widget class="PyDMLabel" name="def_range_max_rbv">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string>Default maximum range for logical scale. Non-volatile.</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>true</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string>Default maximum range for logical scale. Non-volatile.</string>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:DRMAX</string>
+           </property>
+           <property name="enableRichText">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="2">
+          <widget class="PyDMPushButton" name="do_calib_button">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="font">
+            <font>
+             <pointsize>10</pointsize>
+             <weight>75</weight>
+             <bold>true</bold>
+            </font>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="text">
+            <string>Calibrate</string>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>25</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>false</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:DO_CALIB.PROC</string>
+           </property>
+           <property name="PyDMIcon">
+            <string>sync</string>
+           </property>
+           <property name="PyDMIconColor">
+            <color>
+             <red>0</red>
+             <green>85</green>
+             <blue>255</blue>
+            </color>
+           </property>
+           <property name="passwordProtected">
+            <bool>false</bool>
+           </property>
+           <property name="password">
+            <string/>
+           </property>
+           <property name="protectedPassword">
+            <string/>
+           </property>
+           <property name="showConfirmDialog">
+            <bool>false</bool>
+           </property>
+           <property name="confirmMessage">
+            <string>Are you sure you want to proceed?</string>
+           </property>
+           <property name="pressValue">
+            <string>1</string>
+           </property>
+           <property name="releaseValue">
+            <string>None</string>
+           </property>
+           <property name="relativeChange">
+            <bool>false</bool>
+           </property>
+           <property name="writeWhenRelease">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="9" column="2">
+          <widget class="PyDMEnumComboBox" name="log_scale_inversion_set">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>100</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:SET_LSCI</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="PyDMLabel" name="pos_type_rbv">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:PTYPE_RBV</string>
+           </property>
+           <property name="enableRichText">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="9" column="0" alignment="Qt::AlignLeft">
+          <widget class="QLabel" name="log_scale_inversion_label">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string>Invert the logical scale. Must home after changing to take effect. Non-volatile.</string>
+           </property>
+           <property name="text">
+            <string>Logical Scale Inversion</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="8" column="0" alignment="Qt::AlignLeft">
+          <widget class="QLabel" name="log_scale_offset_label">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Fixed" vsizetype="MinimumExpanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string>Shift the logical scale in mm. Non-volatile.</string>
+           </property>
+           <property name="autoFillBackground">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Logical Scale Offset</string>
+           </property>
+           <property name="scaledContents">
+            <bool>false</bool>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+           <property name="margin">
+            <number>0</number>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="2">
+          <widget class="PyDMLineEdit" name="pos_type_set">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:PTYPE</string>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="2">
+          <widget class="PyDMLineEdit" name="ttzv_threshold_set">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string>TTZV position threshold in encoder ticks (pm or ndeg). Range: 0 - 1E7</string>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:TTZ_THRESHOLD</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0" alignment="Qt::AlignLeft">
+          <widget class="QLabel" name="need_calib_label">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="text">
+            <string>Needs Calibration</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="PyDMLabel" name="desc_rbv">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}.DESC</string>
+           </property>
+           <property name="enableRichText">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="10" column="1">
+          <widget class="PyDMLabel" name="def_range_min_rbv">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>true</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string>Default minimum range for logical scale. Non-volatile.</string>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:DRMIN</string>
+           </property>
+           <property name="enableRichText">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="PyDMLabel" name="high_limit_rbv">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}.HLM</string>
+           </property>
+           <property name="enableRichText">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="11" column="2">
+          <widget class="PyDMLineEdit" name="def_range_max_set">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>25</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string/>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+           <property name="precision">
+            <number>0</number>
+           </property>
+           <property name="showUnits">
+            <bool>false</bool>
+           </property>
+           <property name="precisionFromPV">
+            <bool>true</bool>
+           </property>
+           <property name="alarmSensitiveContent">
+            <bool>false</bool>
+           </property>
+           <property name="alarmSensitiveBorder">
+            <bool>true</bool>
+           </property>
+           <property name="PyDMToolTip">
+            <string/>
+           </property>
+           <property name="monitorDisp">
+            <bool>false</bool>
+           </property>
+           <property name="channel">
+            <string>ca://${motor}:SET_DRMAX</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <spacer name="config_spacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>453</width>
+           <height>37</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>PyDMEnumComboBox</class>
+   <extends>QComboBox</extends>
+   <header>pydm.widgets.enum_combo_box</header>
+  </customwidget>
+  <customwidget>
+   <class>PyDMLineEdit</class>
+   <extends>QLineEdit</extends>
+   <header>pydm.widgets.line_edit</header>
+  </customwidget>
+  <customwidget>
+   <class>PyDMPushButton</class>
+   <extends>QPushButton</extends>
+   <header>pydm.widgets.pushbutton</header>
+  </customwidget>
+  <customwidget>
+   <class>PyDMSlider</class>
+   <extends>QFrame</extends>
+   <header>pydm.widgets.slider</header>
+  </customwidget>
+  <customwidget>
+   <class>PyDMByteIndicator</class>
+   <extends>QWidget</extends>
+   <header>pydm.widgets.byte</header>
+  </customwidget>
+  <customwidget>
+   <class>PyDMLabel</class>
+   <extends>QLabel</extends>
+   <header>pydm.widgets.label</header>
+  </customwidget>
+  <customwidget>
+   <class>ExpandableByteIndicator</class>
+   <extends>PyDMByteIndicator</extends>
+   <header>pcdswidgets.common.tools.expandable_byte_indicator</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

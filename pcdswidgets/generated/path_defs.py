@@ -82,6 +82,7 @@ WIDGET_PATHS = {
     "MotorClassicRow": "pcdswidgets.motion.common.motor_classic_row:MotorClassicRow",
     "MotorClassicVert": "pcdswidgets.motion.common.motor_classic_vert:MotorClassicVert",
     "MotorExpertScreenBeckhoff": "pcdswidgets.motion.expert.motor_expert_screen_beckhoff:MotorExpertScreenBeckhoff",
+    "MotorExpertScreenSmaract": "pcdswidgets.motion.expert.motor_expert_screen_smaract:MotorExpertScreenSmaract",
     "MotorStateMover": "pcdswidgets.motion.common.motor_state_mover:MotorStateMover",
     "MotorStateMoverExpanded": "pcdswidgets.motion.common.motor_state_mover_expanded:MotorStateMoverExpanded",
     "MotorStateMoverExpandedPMPS": "pcdswidgets.motion.common.motor_state_mover_expanded:MotorStateMoverExpandedPMPS",
