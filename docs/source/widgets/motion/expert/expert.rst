@@ -10,3 +10,4 @@ These are in the `Motion Expert` group in the designer widgets box.
     :maxdepth: 1
 
     motor_expert_screen_beckhoff.rst
+    motor_expert_screen_smaract.rst
