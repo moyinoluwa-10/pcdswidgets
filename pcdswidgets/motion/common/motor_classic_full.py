@@ -21,6 +21,7 @@ class MotorTypes:
     IMS = 1
     BECKHOFF = 2
     BECKHOFF_LEGACY = 3
+    SMARACT = 4
 
 
 class MotorClassicFull(MotorClassicFullBase):
@@ -35,12 +36,13 @@ class MotorClassicFull(MotorClassicFullBase):
 
     - Error reset PV and value
 
-    There are four options:
+    There are five options:
 
     - GENERIC: default, no error reset.
     - IMS: standard IMS IOC (not motor record).
     - BECKHOFF: Motor that uses the 2026+ version of our TwinCAT motion libraries.
     - BECKHOFF_LEGACY: uses the pre-2026 version of the above.
+    - SMARACT: SmarActs controlled by MCS2 using ioc-common-smaract.
     """
 
     designer_options = DesignerOptions(
@@ -50,7 +52,7 @@ class MotorClassicFull(MotorClassicFullBase):
     )
     # Expose motor_type as a dropdown in the Core Settings editor
     editable_choice_properties = {
-        "motor_type": {"GENERIC": 0, "IMS": 1, "BECKHOFF": 2, "BECKHOFF_LEGACY": 3},
+        "motor_type": {"GENERIC": 0, "IMS": 1, "BECKHOFF": 2, "BECKHOFF_LEGACY": 3, "SMARACT": 4},
     }
     # Boilerplate to make the enum property work
     from PyQt5.QtCore import Q_ENUM
@@ -61,6 +63,7 @@ class MotorClassicFull(MotorClassicFullBase):
     IMS = MotorTypes.IMS
     BECKHOFF = MotorTypes.BECKHOFF
     BECKHOFF_LEGACY = MotorTypes.BECKHOFF_LEGACY
+    SMARACT = MotorTypes.SMARACT
 
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
@@ -69,6 +72,18 @@ class MotorClassicFull(MotorClassicFullBase):
         self._expert_command = "motor-expert-screen {motor}"
         self.PyDMPushButton_clear_error.hide()
         self.PyDMShellCommand_expert.hide()
+        # SmarAct specific widgets
+        self.toggle_smaract_widgets(show=False)
+
+    def toggle_smaract_widgets(self, show: bool = False):
+        """Simple wrapper for hiding/showing SmarAct widgets"""
+        for prop in ["smaract_led_widget", "amplifier_set", "amplifier_label"]:
+            if hasattr(self, prop):
+                widget = getattr(self, prop)
+                if show:
+                    widget.show()
+                else:
+                    widget.hide()
 
     def after_set_macro(self, macro_name: str, value: str):
         """Puts motor prefix into error reset PV and expert screen command."""
@@ -88,19 +103,27 @@ class MotorClassicFull(MotorClassicFullBase):
                 self.PyDMPushButton_clear_error.show()
                 self.new_expert_command_template("motor-expert-screen {motor}")
                 self.PyDMShellCommand_expert.show()
+                self.toggle_smaract_widgets(show=False)
             case MotorTypes.BECKHOFF:
                 self.new_clear_error_suffix(":bReset")
                 self.PyDMPushButton_clear_error.setPressValue(1)
                 self.PyDMPushButton_clear_error.show()
                 self.new_expert_command_template("pcdswidgets-show MotorExpertScreenBeckhoff --motor {motor}")
                 self.PyDMShellCommand_expert.show()
+                self.toggle_smaract_widgets(show=False)
             case MotorTypes.BECKHOFF_LEGACY:
                 self.new_clear_error_suffix(":PLC:bReset")
                 self.PyDMPushButton_clear_error.setPressValue(1)
                 self.PyDMPushButton_clear_error.show()
                 self.new_expert_command_template("pcdswidgets-show MotorExpertScreenBeckhoff --motor {motor}")
                 self.PyDMShellCommand_expert.show()
+                self.toggle_smaract_widgets(show=False)
+            case MotorTypes.SMARACT:
+                self.toggle_smaract_widgets(show=True)
+                self.new_expert_command_template("pcdswidgets-show MotorExpertScreenSmaract --motor {motor}")
+                self.PyDMShellCommand_expert.show()
             case _:
+                self.toggle_smaract_widgets(show=False)
                 self.PyDMPushButton_clear_error.hide()
                 self.PyDMShellCommand_expert.hide()
 
