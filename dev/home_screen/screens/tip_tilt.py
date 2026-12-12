@@ -9,18 +9,12 @@ Macros:
     NAME   title (default: TIP)
 """
 
-from pathlib import Path
-
 from pydm import Display
 from qtpy.QtCore import Qt
 from qtpy.QtWidgets import QLabel, QVBoxLayout
 
-import pcdswidgets
 from pcdswidgets.motion.common.motor_style import MotorStyle
 from pcdswidgets.motion.common.motor_tip_tilt_double import MotorTipTiltDouble
-
-# The widget's related-display paths are relative to pcdswidgets' parent directory (pcdswidgets/ui/...)
-PCDSWIDGETS_ROOT = Path(pcdswidgets.__file__).resolve().parents[1]
 
 
 class TipTiltScreen(Display):
@@ -33,8 +27,6 @@ class TipTiltScreen(Display):
         self.tip_tilt = MotorTipTiltDouble()
         self.tip_tilt.motor_style = MotorStyle.Smaract
         self.tip_tilt.set_motors(horizontal_motor=macros["TIP"], vertical_motor=macros["TILT"])
-        # for button in (self.tip_tilt.vertical_expert_screen_smaract, self.tip_tilt.horizontal_expert_screen_smaract):
-        #     button.filenames = [str(PCDSWIDGETS_ROOT / f) for f in button.filenames]
 
         title = QLabel(name)
         title.setStyleSheet("font-weight: bold")

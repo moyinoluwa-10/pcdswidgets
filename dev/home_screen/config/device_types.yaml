@@ -6,7 +6,8 @@
 #   that can raise an alarm (the IOC heartbeat covers a dead IOC). Rerunning the tool undoes the trim: keep this list.
 # template_kwargs: happi kwargs the class needs to be built (e.g. tip_pv); they are also {...} templates.
 #
-# SmarAct and QminiSpectrometer use their IOC release's own screens (common/smaract R4.0.0, common/qmini R3.1.2).
+# SmarAct uses pcdswidgets' MotorClassicVert (screens/smaract.py).
+# QminiSpectrometer uses its IOC release's own screen (common/qmini R3.1.2, through screens/qmini.py).
 # Tip/tilt stages use pcdswidgets' MotorTipTiltDouble (screens/tip_tilt.py).
 # Elliptecs use their IOC release's expert screen (common/thorlabs-ell R1.3.1, through screens/elliptec.py);
 # STAGE picks the sections their IOC records have.
