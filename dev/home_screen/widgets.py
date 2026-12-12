@@ -115,10 +115,15 @@ class ClickableSubmenuMenu(QMenu):
         self.alarms = alarms if alarms is not None else getattr(self.parent(), "alarms", None)
         self.watched = set(self.alarms.readAlarmChannels()) if self.alarms is not None else set()
         self.status_channels: dict[QAction, list[str]] = {}
+        # Every PV shown on one of this menu's entries
+        self.shown: set[str] = set()
         if self.alarms is not None:
-            # Repaints when the button's worst level changes: an entry's level can change without it, until the
-            # widget signals each PV's changes
-            self.alarms.alarmLevelChanged.connect(self.update)
+            self.alarms.pvAlarmChanged.connect(self.pv_alarm_changed)
+
+    def pv_alarm_changed(self, address: str, level: int):
+        """Repaint, live while the menu is open, when a PV shown on one of its entries changes level."""
+        if address in self.shown:
+            self.update()
 
     def worst_alarm(self, channels: list[str]) -> AlarmLevel | None:
         """The worst level of those of ``channels`` the button watches; None if it watches none of them."""
@@ -130,6 +135,7 @@ class ClickableSubmenuMenu(QMenu):
         if self.worst_alarm(channels) is None:
             return
         self.status_channels[action] = channels
+        self.shown.update(channels)
         action.setText(action.text() + MENU_GLYPH_ROOM)
 
     def paintEvent(self, event):

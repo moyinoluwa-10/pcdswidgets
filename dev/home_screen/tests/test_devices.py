@@ -47,7 +47,7 @@ def test_templates_fill_macros_and_status_pvs():
     camera = DeviceInfo(name="cam", device_class="x.LasBasler", prefix="LAS:CAM:01:")
     dtype = types["pcdsdevices.areadetector.detectors.LasBasler"]
     assert dtype.macros_for(camera)["CAM"] == "LAS:CAM:01"
-    assert "ca://LAS:CAM:01:DetectorState_RBV" in dtype.indicator_channels_for(camera)
+    assert "ca://LAS:CAM:01:DetectorState_RBV" in dtype.status_channels_for(camera)
     tip_tilt = DeviceInfo(
         name="mr1",
         device_class="pcdsdevices.epics_motor.SmarActTipTilt",
@@ -56,7 +56,7 @@ def test_templates_fill_macros_and_status_pvs():
     )
     dtype = types["pcdsdevices.epics_motor.SmarActTipTilt"]
     assert dtype.macros_for(tip_tilt)["TIP"] == "LM1K4:OPA_MP1_MR1_TIP1"
-    assert "ca://LM1K4:OPA_MP1_MR1_TILT1.RBV" in dtype.indicator_channels_for(tip_tilt)
+    assert "ca://LM1K4:OPA_MP1_MR1_TILT1.RBV" in dtype.status_channels_for(tip_tilt)
     elliptec = DeviceInfo(
         name="wp1", device_class="pcdsdevices.device_types.Ell9", prefix="LM1K4:EJX:ELL:1", kwargs={"channel": "3"}
     )
@@ -70,7 +70,7 @@ def test_every_device_type_screen_is_in_the_package():
     # The BTPS opens through the LAS toolbar and has no status dot, so it has no device type
     assert "pcdsdevices.lasers.btps.BtpsState" not in types
     for dtype in types.values():
-        assert dtype.indicator_pvs, dtype.device_class
+        assert dtype.status_pvs, dtype.device_class
         if dtype.screen_path():
             path = Path(dtype.screen_path())
             assert path.is_file() and path.is_relative_to(PACKAGE_DIR / "screens"), dtype.device_class

@@ -1,19 +1,19 @@
 """
-Regenerate the ``indicator_pvs`` lists in config/device_types.yaml.
+Regenerate the ``status_pvs`` lists in config/device_types.yaml.
 
 This is a maintenance tool and the only part of the package that imports ophyd and pcdsdevices.
 The runtime screens only read the YAML this writes.
 
 LUCID's grid uses a TyphosAlarmCircle per device, which watches the device's
 hinted signals if it has any, otherwise its hinted + normal signals.
-We reproduce that selection here so the PV-only indicator watches the same PVs.
+We reproduce that selection here so the status glyph watches the same PVs.
 Non-EPICS signals are skipped: typhos registers them as local signals that are
 always connected with no alarm, so they never change the summary color.
 
 Usage (with the shared pcds conda python, nothing is installed or modified)::
 
-    python dev/home_screen/tools/gen_indicator_pvs.py            # rewrite config/device_types.yaml
-    python dev/home_screen/tools/gen_indicator_pvs.py --dry-run  # print counts only
+    python dev/home_screen/tools/gen_status_pvs.py            # rewrite config/device_types.yaml
+    python dev/home_screen/tools/gen_status_pvs.py --dry-run  # print counts only
 """
 
 import argparse
@@ -34,7 +34,7 @@ os.environ.update(EPICS_CA_AUTO_ADDR_LIST="NO", EPICS_CA_ADDR_LIST="127.0.0.1")
 PREFIX_TEMPLATE = "{prefix}"
 
 
-def indicator_pvs_for_class(device_class: str, template_kwargs: list[str] | None = None) -> list[str]:
+def status_pvs_for_class(device_class: str, template_kwargs: list[str] | None = None) -> list[str]:
     from ophyd import Kind
     from ophyd.signal import EpicsSignalBase
 
@@ -76,12 +76,12 @@ def main():
 
     for device_class, cfg in types.items():
         try:
-            pvs = indicator_pvs_for_class(device_class, cfg.get("template_kwargs"))
+            pvs = status_pvs_for_class(device_class, cfg.get("template_kwargs"))
         except Exception as ex:
             print(f"{device_class}: FAILED, keeping the old list ({type(ex).__name__}: {ex})")
             continue
-        print(f"{device_class}: {len(pvs)} indicator PVs")
-        cfg["indicator_pvs"] = pvs
+        print(f"{device_class}: {len(pvs)} status PVs")
+        cfg["status_pvs"] = pvs
 
     if not args.dry_run:
         with open(args.types_file, "w") as fd:

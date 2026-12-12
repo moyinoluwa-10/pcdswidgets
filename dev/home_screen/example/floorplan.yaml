@@ -84,7 +84,7 @@ racks:
 
 # Small icons on the areas. in: the area's name. at: [x %, y %] of that area (the icon's center).
 # icon: camera, smaract, thermometer, shutter, spectrometer, elliptec, power-meter, wavefront, btps, pdu, or any
-# FontAwesome 5 name. opens: as in "areas:". status: false hides the status dot (default: worst alarm of what it opens).
+# FontAwesome 5 name. opens: as in "areas:". status: false hides the status glyph (default: worst alarm of what it opens).
 icons:
   - { in: Bay 1, at: [20, 10], icon: thermometer, label: T/H, opens: [{ device: las_lhn_bay1_env_sens_1 }] }
   - { in: Bay 1, at: [50, 30], icon: camera, label: Cameras, opens: [{ devices: { location_group: [Bay 1], functional_group: [cameras] } }] }

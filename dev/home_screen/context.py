@@ -96,7 +96,7 @@ class FloorPlanContext:
 
     def status_channels(self, device: DeviceInfo, dtype: DeviceType | None) -> list[str]:
         """What a device's status dot watches: its class's status PVs, then its IOC's heartbeat."""
-        channels = dtype.indicator_channels_for(device) if dtype is not None else []
+        channels = dtype.status_channels_for(device) if dtype is not None else []
         heartbeat = self.heartbeats.get(device.ioc_name)
         return [*channels, f"ca://{heartbeat}"] if heartbeat else channels
 

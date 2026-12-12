@@ -77,7 +77,7 @@ class DeviceType:
     device_class: str
     screen: str = ""
     macros: dict[str, str] = field(default_factory=dict)
-    indicator_pvs: list[str] = field(default_factory=list)
+    status_pvs: list[str] = field(default_factory=list)
 
     def screen_path(self) -> str:
         """Absolute path to the screen file, or "" if there is none. Relative paths are relative to screens/."""
@@ -92,10 +92,10 @@ class DeviceType:
         values = device.template_values()
         return {key: str(val).format(**values) for key, val in self.macros.items()}
 
-    def indicator_channels_for(self, device: DeviceInfo) -> list[str]:
+    def status_channels_for(self, device: DeviceInfo) -> list[str]:
         values = device.template_values()
         channels = []
-        for pv in self.indicator_pvs:
+        for pv in self.status_pvs:
             address = pv.format(**values)
             if "://" not in address:
                 address = "ca://" + address
@@ -112,7 +112,7 @@ def load_device_types(path: str | os.PathLike = DEFAULT_TYPES_FILE) -> dict[str,
             device_class=device_class,
             screen=cfg.get("screen") or "",
             macros=dict(cfg.get("macros") or {}),
-            indicator_pvs=list(cfg.get("indicator_pvs") or []),
+            status_pvs=list(cfg.get("status_pvs") or []),
         )
         for device_class, cfg in raw.items()
     }
