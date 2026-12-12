@@ -7,7 +7,6 @@ Macros:
     TIP    tip axis PV, e.g. LM2K4:COM_MP2_MR4_TIP1 (happi prefix + tip_pv)
     TILT   tilt axis PV
     NAME   title (default: TIP)
-    STYLE  Smaract (open-loop step fields, the default) or MotorRecord (closed-loop motor records)
 """
 
 from pathlib import Path
@@ -32,10 +31,10 @@ class TipTiltScreen(Display):
         self.setWindowTitle(name)
 
         self.tip_tilt = MotorTipTiltDouble()
-        self.tip_tilt.motor_style = MotorStyle[macros.get("STYLE", "Smaract")]
+        self.tip_tilt.motor_style = MotorStyle.Smaract
         self.tip_tilt.set_motors(horizontal_motor=macros["TIP"], vertical_motor=macros["TILT"])
-        for button in (self.tip_tilt.vertical_expert_screen_smaract, self.tip_tilt.horizontal_expert_screen_smaract):
-            button.filenames = [str(PCDSWIDGETS_ROOT / f) for f in button.filenames]
+        # for button in (self.tip_tilt.vertical_expert_screen_smaract, self.tip_tilt.horizontal_expert_screen_smaract):
+        #     button.filenames = [str(PCDSWIDGETS_ROOT / f) for f in button.filenames]
 
         title = QLabel(name)
         title.setStyleSheet("font-weight: bold")
