@@ -52,11 +52,7 @@ class MotorClassicVert(MotorClassicVertBase):
     )
     # Expose motor_type as a dropdown in the Core Settings editor
     editable_choice_properties = {
-        "motor_type": {"GENERIC": 0,
-                       "IMS": 1,
-                       "BECKHOFF": 2,
-                       "BECKHOFF_LEGACY": 3,
-                       "SMARACT": 4},
+        "motor_type": {"GENERIC": 0, "IMS": 1, "BECKHOFF": 2, "BECKHOFF_LEGACY": 3, "SMARACT": 4},
     }
     # Boilerplate to make the enum property work
     from PyQt5.QtCore import Q_ENUM
@@ -77,9 +73,9 @@ class MotorClassicVert(MotorClassicVertBase):
         # SmarAct specific widgets
         self.toggle_smaract_widgets(show=False)
 
-    def toggle_smaract_widgets(self, show: bool=False):
+    def toggle_smaract_widgets(self, show: bool = False):
         """Simple wrapper for hiding/showing SmarAct widgets"""
-        for prop in ['smaract_led_widget', 'amplifier_set', 'amplifier_label']:
+        for prop in ["smaract_led_widget", "amplifier_set", "amplifier_label"]:
             if hasattr(self, prop):
                 widget = getattr(self, prop)
                 if show:
