@@ -10,7 +10,14 @@ from test_config import area_openers, leaves
 
 
 def test_every_location_has_a_snapshot():
-    assert {location.name for location in LOCATIONS} >= {"las", "mods_ip1", "mods_ip2", "mods_qrix", "mods_crix"}
+    assert {location.name for location in LOCATIONS} >= {
+        "las",
+        "mods_ip1",
+        "mods_ip2",
+        "mods_qrix",
+        "mods_crix",
+        "mods_3rix",
+    }
     for location in LOCATIONS:
         assert snapshot(location).is_file(), location.name
 

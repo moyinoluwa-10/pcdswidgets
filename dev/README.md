@@ -12,9 +12,10 @@ The floor-plan screens (`las` and the `mods_*` hutches) are **one package, [home
 | [mods_ip2](mods_ip2/README.md) | `mods_ip2` (LUCID, `IP2_MODS`, LM2K4) | IP2 table (INJ → COM → HRM → ATM → EJX) | `dev/mods_ip2/mods_ip2_home.sh` |
 | [mods_qrix](mods_qrix/README.md) | `mods_qrix` (LUCID, `QRIX_MODS`, LM1K2) | QRIX table (INJ → COM → ATM → OPA → EJX) | `dev/mods_qrix/mods_qrix_home.sh` |
 | [mods_crix](mods_crix/README.md) | `mods_crix` (LUCID, `CRIX_MODS`, LM2K2) | CRIX table (INJ → COM → ATM → HRM → EJX) | `dev/mods_crix/mods_crix_home.sh` |
+| [mods_3rix](mods_3rix/README.md) | (new: `3RIX_MODS`, LM3K2) | 3RIX table (INJ → ATM → EJX) | `dev/mods_3rix/mods_3rix_home.sh` |
 | [v1](v1/README.md) | `las` (LUCID), in LUCID's own style | LUCID look-alike: auto-generated device grid (location × function) + toolbar + TabDock. Standalone (its own copies of the device code and screens) | `dev/v1/las_home.sh` |
 
-Each location has a `floorplan.png` screenshot of its floor plan; `v1` has `grid.png`, its device grid. All five floor-plan locations have been tested against live IOCs.
+Each location has a `floorplan.png` screenshot of its floor plan; `v1` has `grid.png`, its device grid. The first five floor-plan locations have been tested against live IOCs; `mods_3rix` has not yet.
 
 ## Making another one
 
