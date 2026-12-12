@@ -32,7 +32,6 @@ class MotorClassicFullBase(DesignerWidget):
     Form: "QtWidgets.QWidget"
     PyDMByteIndicator_hls: "PyDMByteIndicator"
     PyDMByteIndicator_lls: "PyDMByteIndicator"
-    PyDMByteIndicator_mvn: "PyDMByteIndicator"
     PyDMLabel_egu: "PyDMLabel"
     PyDMLabel_name: "PyDMLabel"
     PyDMLabel_rbv: "PyDMLabel"
@@ -43,23 +42,35 @@ class MotorClassicFullBase(DesignerWidget):
     PyDMPushButton_twkL: "PyDMPushButton"
     PyDMPushButton_twkR: "PyDMPushButton"
     PyDMShellCommand_expert: "PyDMShellCommand"
+    amplifier_label: "QtWidgets.QLabel"
+    amplifier_set: "PyDMEnumComboBox"
+    amplifier_widget: "QtWidgets.QWidget"
+    calibrated_bool: "PyDMByteIndicator"
     gridFrame: "QtWidgets.QFrame"
+    has_encoder_bool: "PyDMByteIndicator"
+    msta_led: "SvgMultiStateLED"
+    referenced_bool: "PyDMByteIndicator"
+    smaract_led_widget: "QtWidgets.QWidget"
 
     ui_form = Ui_Form
     _macro_to_widget = {
         "MOTOR": [
-            "PyDMPushButton_twkL",
-            "PyDMLineEdit_twVal",
-            "PyDMPushButton_twkR",
             "PyDMByteIndicator_lls",
             "PyDMLabel_rbv",
             "PyDMLabel_egu",
             "PyDMByteIndicator_hls",
-            "PyDMLabel_name",
             "PyDMLineEdit_setpoint",
-            "PyDMByteIndicator_mvn",
+            "PyDMLabel_name",
+            "PyDMPushButton_twkL",
+            "PyDMLineEdit_twVal",
+            "PyDMPushButton_twkR",
+            "msta_led",
+            "referenced_bool",
+            "has_encoder_bool",
+            "calibrated_bool",
             "PyDMPushButton_stop",
             "PyDMShellCommand_expert",
+            "amplifier_set",
         ],
     }
     _widget_to_macro = {
@@ -67,9 +78,6 @@ class MotorClassicFullBase(DesignerWidget):
             "MOTOR",
         ],
         "PyDMByteIndicator_lls": [
-            "MOTOR",
-        ],
-        "PyDMByteIndicator_mvn": [
             "MOTOR",
         ],
         "PyDMLabel_egu": [
@@ -99,6 +107,21 @@ class MotorClassicFullBase(DesignerWidget):
         "PyDMShellCommand_expert": [
             "MOTOR",
         ],
+        "amplifier_set": [
+            "MOTOR",
+        ],
+        "calibrated_bool": [
+            "MOTOR",
+        ],
+        "has_encoder_bool": [
+            "MOTOR",
+        ],
+        "msta_led": [
+            "MOTOR",
+        ],
+        "referenced_bool": [
+            "MOTOR",
+        ],
     }
     _widget_to_pre_template = {
         "PyDMByteIndicator_hls": [
@@ -106,9 +129,6 @@ class MotorClassicFullBase(DesignerWidget):
         ],
         "PyDMByteIndicator_lls": [
             ("channel", """ca://${MOTOR}.LLS"""),
-        ],
-        "PyDMByteIndicator_mvn": [
-            ("channel", """ca://${MOTOR}.MOVN"""),
         ],
         "PyDMLabel_egu": [
             ("channel", """ca://${MOTOR}.EGU"""),
@@ -141,6 +161,22 @@ class MotorClassicFullBase(DesignerWidget):
                     """pcdswidgets-show MotorExpertScreenBeckhoff --motor ${MOTOR}""",
                 ],
             ),
+        ],
+        "amplifier_set": [
+            ("channel", """ca://${MOTOR}:SET_AMPLIFIER"""),
+        ],
+        "calibrated_bool": [
+            ("channel", """ca://${MOTOR}:STATE_RBV.B6"""),
+        ],
+        "has_encoder_bool": [
+            ("channel", """ca://${MOTOR}:STATE_RBV.B5"""),
+        ],
+        "msta_led": [
+            ("channel", """ca://${MOTOR}.MSTA"""),
+            ("motor", """${MOTOR}"""),
+        ],
+        "referenced_bool": [
+            ("channel", """ca://${MOTOR}:STATE_RBV.B7"""),
         ],
     }
 
