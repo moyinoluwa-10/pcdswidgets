@@ -66,6 +66,9 @@ class AlarmSummaryLED(PyDMSymbol, DesignerWidget):
 
     #: Emitted with the new ``AlarmLevel`` (as an int) when the worst level changes.
     alarmLevelChanged = Signal(int)
+    #: Emitted with a PV's address and new ``AlarmLevel`` (as an int) when that PV's level changes,
+    #: e.g. for a per-PV menu entry. Not emitted when ``alarmChannels`` is replaced; rebuild views then.
+    pvAlarmChanged = Signal(str, int)
 
     def __init__(self, parent: QWidget | None = None, init_channel: str | None = None):
         self._macro_values = {}
@@ -73,7 +76,8 @@ class AlarmSummaryLED(PyDMSymbol, DesignerWidget):
         # Our own channels/PVs
         self._alarm_channels: list[PyDMChannel] = []
         self._alarm_connected: dict[str, bool] = {}
-        self._alarm_severity: dict[str, int] = {}
+        # None until the PV's first severity arrives.
+        self._alarm_severity: dict[str, int | None] = {}
         self._level = AlarmLevel.DISCONNECTED
 
         super().__init__(parent, init_channel=init_channel)
@@ -122,7 +126,7 @@ class AlarmSummaryLED(PyDMSymbol, DesignerWidget):
             self._channels.remove(channel)
         self._alarm_channels.clear()
         self._alarm_connected = dict.fromkeys(self._addresses, False)
-        self._alarm_severity = dict.fromkeys(self._addresses, int(AlarmLevel.INVALID))
+        self._alarm_severity = dict.fromkeys(self._addresses)
 
         # Designer stays offline unless PYDM_DESIGNER_ONLINE is set.
         if not is_qt_designer() or pydm_config.DESIGNER_ONLINE:
@@ -140,20 +144,34 @@ class AlarmSummaryLED(PyDMSymbol, DesignerWidget):
         self._update_level()
 
     def _alarm_connection_changed(self, connected: bool, address: str) -> None:
+        before = self.alarm_for(address)
         self._alarm_connected[address] = connected
-        self._update_level()
+        self._pv_updated(address, before)
 
     def _alarm_severity_changed(self, severity: int, address: str) -> None:
+        before = self.alarm_for(address)
         self._alarm_severity[address] = severity
+        self._pv_updated(address, before)
+
+    def _pv_updated(self, address: str, before: AlarmLevel) -> None:
+        # Overall level first, so pvAlarmChanged handlers that read it see the new value.
         self._update_level()
+        level = self.alarm_for(address)
+        if level != before:
+            self.pvAlarmChanged.emit(address, int(level))
 
     def alarm_for(self, address: str) -> AlarmLevel:
-        """The level of one tracked PV (DISCONNECTED if it isn't tracked or isn't connected)."""
+        """The level of one tracked PV.
+
+        DISCONNECTED if it isn't tracked, isn't connected, or hasn't sent its
+        first severity yet (so connecting doesn't flash INVALID).
+        """
         address = address.strip()
-        if not self._alarm_connected.get(address, False):
+        severity = self._alarm_severity.get(address)
+        if not self._alarm_connected.get(address, False) or severity is None:
             return AlarmLevel.DISCONNECTED
         try:
-            return AlarmLevel(self._alarm_severity[address])
+            return AlarmLevel(severity)
         except ValueError:
             return AlarmLevel.INVALID
 
