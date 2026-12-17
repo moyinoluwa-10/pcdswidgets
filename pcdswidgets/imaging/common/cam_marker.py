@@ -199,7 +199,7 @@ class CamMarker:
 
     def _rebuild(self) -> None:
         """Recreate graphic items for the current style, on every attached ViewBox."""
-        for attachment in self._attachments:
+        for attachment in list(self._attachments):
             self._rebuild_attachment(attachment)
 
     def _rebuild_attachment(self, attachment: dict) -> None:

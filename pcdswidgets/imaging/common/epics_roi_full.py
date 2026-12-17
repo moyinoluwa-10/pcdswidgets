@@ -110,7 +110,7 @@ class EpicsRoiFull(EpicsRoiFullBase):
         self.visibility_button.setCheckable(True)
 
         # mode select toggles
-        self.draw_roi_button.clicked.connect(self._on_draw_toggle)
+        self.draw_roi_button.toggled.connect(self._on_draw_toggle)
         self.select_center_button.toggled.connect(self._on_centering_toggle)
         self.move_enabled_button.toggled.connect(self._on_move_toggle)
 
