@@ -1,4 +1,5 @@
 import gc
+import json
 
 import numpy as np
 import pytest
@@ -120,3 +121,33 @@ def test_user_drag_emits_once(control: ColormapIntesityControlFull, qtbot: QtBot
     qtbot.wait(1)
     assert emissions == []
     assert (control._image_view.cm_min, control._image_view.cm_max) == (25.0, 75.0)
+
+
+def test_restored_gradient_edit_reaches_both_views(qtbot: QtBot):
+    """
+    A saved gradient edit is shown on the primary and secondary views.
+
+    ViewSaver can restore before the parent links the control to its views,
+    so the edit must survive linking, and it must reach the secondary view
+    even though the histogram is bound only to the primary one.
+    """
+    parent = _ImageParent()
+    parent.secondary_image_view = PyDMImageView(parent=parent)
+    qtbot.addWidget(parent)
+    widget = ColormapIntesityControlFull(parent)
+
+    # an edit to the default colormap whose lowest stop was recolored green
+    name = widget.colormap_combo.currentText()
+    state = {"mode": "rgb", "ticks": [[0.0, [0, 255, 0, 255]], [1.0, [255, 255, 255, 255]]], "ticksVisible": True}
+    _, setter = widget.get_view_saver_properties()["gradient_edits"]
+    setter(json.dumps({name: state}))
+    widget.link_parent_widgets(parent)
+
+    for image_view in (parent.image_view, parent.secondary_image_view):
+        lut = image_view.getImageItem().lut
+        assert tuple(int(c) for c in lut[0][:3]) == (0, 255, 0)
+
+    parent.close()
+    parent.deleteLater()
+    qtbot.wait(10)
+    gc.collect()
