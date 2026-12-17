@@ -47,6 +47,11 @@ class ColormapIntesityControlFull(ColormapIntesityControlFullBase):
         self._image_stream_paused = False
         self._graph_press_active = False
         self._user_level_drag = False
+        # User edits to colormap gradients, keyed by colormap name.
+        # Values are pyqtgraph GradientEditorItem.saveState() dicts.
+        self._gradient_edits: dict[str, dict] = {}
+        # True while the gradient is changed programmatically, so it isn't mistaken for a user edit.
+        self._applying_gradient = False
 
         for cmap_enum in _COLORMAP_ORDER:
             self.colormap_combo.addItem(cmap_names[cmap_enum], cmap_enum)
@@ -60,6 +65,7 @@ class ColormapIntesityControlFull(ColormapIntesityControlFullBase):
         )
         self._histogram.setFocusPolicy(QtCore.Qt.StrongFocus)
         layout.addWidget(self._histogram)
+        self._histogram.item.gradient.sigGradientChangeFinished.connect(self._on_gradient_edited)
 
         # link callbacks for ui
         self.colormap_combo.currentIndexChanged.connect(self._on_colormap_changed)
@@ -139,11 +145,32 @@ class ColormapIntesityControlFull(ColormapIntesityControlFullBase):
         self._user_level_drag = False
 
     def _sync_histogram_gradient(self, cmap_enum) -> None:
-        """Set the histogram gradient to match the given colormap."""
-        cm_colors = cmaps[cmap_enum]
-        pos = np.linspace(0.0, 1.0, num=len(cm_colors))
-        colormap = ColorMap(pos, cm_colors)
-        self._histogram.item.gradient.setColorMap(colormap)
+        """Set the histogram gradient to the given colormap, including any saved user edits."""
+        gradient = self._histogram.item.gradient
+        self._applying_gradient = True
+        try:
+            edited_state = self._gradient_edits.get(cmap_names.get(cmap_enum))
+            if edited_state is not None:
+                gradient.restoreState(edited_state)
+            else:
+                cm_colors = cmaps[cmap_enum]
+                pos = np.linspace(0.0, 1.0, num=len(cm_colors))
+                gradient.setColorMap(ColorMap(pos, cm_colors))
+        finally:
+            self._applying_gradient = False
+
+    def _current_colormap_name(self) -> str | None:
+        return cmap_names.get(self.colormap_combo.currentData())
+
+    def _on_gradient_edited(self, gradient) -> None:
+        """Record a user edit of the gradient (tick moved, recolored, added or removed)."""
+        if self._applying_gradient:
+            return
+        name = self._current_colormap_name()
+        if name is None:
+            return
+        self._gradient_edits[name] = gradient.saveState()
+        self.state_changed.emit()
 
     def _linked_image_views(self):
         """The primary image view plus the secondary one, if linked."""
@@ -193,6 +220,15 @@ class ColormapIntesityControlFull(ColormapIntesityControlFullBase):
         for image_view in self._linked_image_views():
             image_view.setColorMapLimits(mn, mx)
 
+    def get_gradient_edits(self) -> dict[str, dict]:
+        """Return user gradient edits keyed by colormap name, for persistence."""
+        return {name: dict(state) for name, state in self._gradient_edits.items()}
+
+    def set_gradient_edits(self, edits: dict[str, dict]) -> None:
+        """Apply previously saved gradient edits and refresh the current colormap."""
+        self._gradient_edits = {name: dict(state) for name, state in edits.items()}
+        self._on_colormap_changed(self.colormap_combo.currentIndex())
+
     def get_view_saver_properties(self) -> dict:
         """Resolved ViewSaver getter/setter pairs for this widget's saved state.
 
@@ -211,5 +247,9 @@ class ColormapIntesityControlFull(ColormapIntesityControlFullBase):
             "levels": (
                 lambda: json.dumps(self.get_levels()),
                 lambda raw: self.set_levels(*json.loads(raw)),
+            ),
+            "gradient_edits": (
+                lambda: json.dumps(self.get_gradient_edits(), sort_keys=True),
+                lambda raw: self.set_gradient_edits(json.loads(raw)),
             ),
         }
