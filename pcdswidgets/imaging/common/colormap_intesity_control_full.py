@@ -65,7 +65,11 @@ class ColormapIntesityControlFull(ColormapIntesityControlFullBase):
         )
         self._histogram.setFocusPolicy(QtCore.Qt.StrongFocus)
         layout.addWidget(self._histogram)
-        self._histogram.item.gradient.sigGradientChangeFinished.connect(self._on_gradient_edited)
+        gradient = self._histogram.item.gradient
+        gradient.sigGradientChangeFinished.connect(self._on_gradient_edited)
+        # right-click on the gradient bar: let the user undo their color edits
+        gradient.menu.addSeparator()
+        gradient.menu.addAction("Reset colormap colors", self.reset_gradient)
 
         # link callbacks for ui
         self.colormap_combo.currentIndexChanged.connect(self._on_colormap_changed)
@@ -178,6 +182,13 @@ class ColormapIntesityControlFull(ColormapIntesityControlFullBase):
         self._gradient_edits[name] = gradient.saveState()
         self._push_gradient_to_views()
         self.state_changed.emit()
+
+    def reset_gradient(self) -> None:
+        """Discard user edits to the current colormap and restore its stock colors."""
+        name = self._current_colormap_name()
+        if self._gradient_edits.pop(name, None) is not None:
+            self._on_colormap_changed(self.colormap_combo.currentIndex())
+            self.state_changed.emit()
 
     def _linked_image_views(self):
         """The primary image view plus the secondary one, if linked."""
