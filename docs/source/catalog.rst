@@ -243,7 +243,7 @@ Common: pcdswidgets/ui/imaging/common
    * - :any:`AcquisitionControlFull`
      - | A panel for controlling camera acquisition, including
        | starting/stopping acquisition and setting the capture mode.
-     - N/a
+     - .. image:: /_static/catalog/acquisition_control_full.png
    * - :any:`CameraViewerStretch`
      - | Top-level camera viewer that displays the live image alongside a
        | sidebar of collapsible control panels. Acts as a container: any
@@ -252,19 +252,23 @@ Common: pcdswidgets/ui/imaging/common
        | connect to the camera preview.
      - .. image:: /_static/catalog/camera_viewer_stretch.png
    * - :any:`CentroidTrackerFull`
-     - N/a
-     - N/a
+     - | Shows the live beam centroid and sigma from a Stats plugin and
+       | marks the centroid on the camera image. Sets the centroid
+       | threshold (raw, % of max, or 1/e² of max), and can push an ROI
+       | sized to a number of beam widths around the centroid.
+     - .. image:: /_static/catalog/centroid_tracker_full.png
    * - :any:`ColormapIntesityControlFull`
      - | A panel for selecting the colormap and adjusting image intensity
-       | levels via a histogram.
-     - N/a
+       | levels via a histogram, with optional auto-normalization. Colors
+       | can be edited on the gradient bar (right-click it to reset).
+     - .. image:: /_static/catalog/colormap_intesity_control_full.png
    * - :any:`EpicsRoiFull`
      - A panel for drawing, moving, and locking a region-of-interest box
        that syncs its geometry to EPICS PVs.
      - .. image:: /_static/catalog/epics_roi_full.png
    * - :any:`ExposureTimingControlFull`
-     - A panel for adjusting exposure time and acquisition timing/rate.
-     - N/a
+     - A panel for adjusting exposure time, acquisition period, and gain.
+     - .. image:: /_static/catalog/exposure_timing_control_full.png
    * - :any:`MarkerSelectionFull`
      - | A widget for placing and configuring up to four crosshair markers
        | (position, color, style, visibility) on the camera viewer image.
