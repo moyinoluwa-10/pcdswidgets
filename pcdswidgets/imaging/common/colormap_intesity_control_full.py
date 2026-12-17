@@ -159,17 +159,24 @@ class ColormapIntesityControlFull(ColormapIntesityControlFullBase):
         finally:
             self._applying_gradient = False
 
+    def _push_gradient_to_views(self) -> None:
+        """Apply the histogram's current gradient to every linked image view."""
+        colormap = self._histogram.item.gradient.colorMap()
+        for image_view in self._linked_image_views():
+            image_view.setColorMap(colormap)
+
     def _current_colormap_name(self) -> str | None:
         return cmap_names.get(self.colormap_combo.currentData())
 
     def _on_gradient_edited(self, gradient) -> None:
-        """Record a user edit of the gradient (tick moved, recolored, added or removed)."""
+        """Record a user edit of the gradient (tick moved, recolored, added or removed) and apply it."""
         if self._applying_gradient:
             return
         name = self._current_colormap_name()
         if name is None:
             return
         self._gradient_edits[name] = gradient.saveState()
+        self._push_gradient_to_views()
         self.state_changed.emit()
 
     def _linked_image_views(self):
@@ -185,6 +192,9 @@ class ColormapIntesityControlFull(ColormapIntesityControlFullBase):
         for image_view in self._linked_image_views():
             image_view._setColorMap(cmap_enum)
         self._sync_histogram_gradient(cmap_enum)
+        if cmap_names.get(cmap_enum) in self._gradient_edits:
+            # _setColorMap applied the stock colors; override them with the edited gradient
+            self._push_gradient_to_views()
 
     def _on_normalize_toggled(self, checked: bool) -> None:
         if self._image_view is None:
